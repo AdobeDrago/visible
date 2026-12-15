@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-bento",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Rounded promo tiles in a bento grid (two per row on tablet/desktop, stacked on mobile)",
+    "description": "Promo bento - Visible+ Pro / iPhone: Two equal rounded promo cards side by side (black card, white/light-grey card); stack on mobile.\nPromo bento - Google/Samsung / free trial: Two dark navy (#05012f) rounded promo cards side by side, image top then H2, text and CTA.\nPromo bento - college sports / Back Market: Two dark navy rounded promo cards; left card text top + tall image bottom (eyebrow 'Official wireless partner'), right card image top + text.\nAwards, reviews and app: Rounded bordered bento cards: one full-width horizontal card (badge image left, H2 + text right), then two cards (Trustpilot, app) with image top and light lavender (#ebedf8) text area."
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cells: image cell (one picture, or 2-3 pictures as responsive alternatives desktop, tablet, mobile) and text cell (optional eyebrow paragraph, heading, text, CTA links). Authored cell order is kept: put the image cell first for image-on-top, last for image-on-bottom. Cards without an image use a single text cell",
+    "description": "Two bento promo cards: eyebrow, H2, text, pill CTA and a large image (Visible+ Pro 50% off; iPhone 18 Pro $480 back)\nTwo bento promo cards: image, H2, text, CTA ($480 off Google & Samsung phones; 15-day free trial)\nTwo bento promo cards: eyebrow, H2, text, CTA, image (NCAA college sports; Back Market)\nTwo cards: Trustpilot score image + H2 + text + 'Read the reviews'; app image + H2 + 'Get the iOS App' / 'Get the Android App'"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Pairs of promotional tiles (device offers, partner promos, reviews/app tiles).",
+  "reuseGuidance": "Use for 2-up promo tiles with image + copy. For a single full-width image|text card use columns-media-banner."
+}

@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-plan-facts",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Per-plan FCC Broadband Facts items: plan heading, description and a bordered facts label of label/value rows",
+    "description": "Broadband facts: Centered H2 + intro; three items each with H3 plan name, short paragraph and an FCC Broadband Facts label (black bordered label with label/value rows); 'Back to top' outline button."
+  },
+  "contentPattern": {
+    "structure": "One row per plan. Two cells: intro (plan-name heading, short paragraph) | facts label (headings, paragraphs and lists; a paragraph or list item starting with bold text followed by more text becomes a label/value row). One cell is also accepted: the heading and the first paragraph after it form the intro and the rest is the label",
+    "description": "Three plan fact items: H3, description, Broadband Facts label (monthly price, charges, speeds, links)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Broadband facts transparency section.",
+  "reuseGuidance": "Use for any regulatory or spec label made of label/value rows."
+}

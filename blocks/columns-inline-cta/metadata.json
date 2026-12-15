@@ -1,0 +1,23 @@
+{
+  "variantName": "columns-inline-cta",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "One-line strip with a heading (optionally preceded by a logo) on the left and CTA button(s) on the right",
+    "description": "Latest phones: H2 left and pill 'Shop phones' button right on one line.\nBest Buy banner: Dark-blue (#0c0172) full-width strip: Best Buy logo, white H2 and white pill 'Learn more' on one row."
+  },
+  "contentPattern": {
+    "structure": "One row with two cells: heading cell (optional logo picture, heading) | action cell (CTA link(s)). A single cell with trailing link-only paragraphs is also split into heading and action",
+    "description": "H2 'Get the latest phones from Apple, Samsung, Motorola & Google' | 'Shop phones' button\nBest Buy logo + H2 'Visible, now available at Best Buy' | 'Learn more' CTA"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "\"Get the latest phones\" strip and the Best Buy banner.",
+  "reuseGuidance": "Use for any heading + button strip. Put dark backgrounds on the section style, not the block.",
+  "sectionMetadata": [
+    {
+      "style": "dark-blue"
+    }
+  ]
+}

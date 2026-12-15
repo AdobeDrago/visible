@@ -1,273 +1,323 @@
-/* header and nav layout */
+/* Visible header — mobile first; desktop layout from 1024px (source breakpoint) */
+
 header .nav-wrapper {
-  background-color: var(--background-color);
-  width: 100%;
-  z-index: 2;
-  position: fixed;
+  position: relative;
+  z-index: 100;
+  border-bottom: 1px solid rgb(0 0 0 / 20%);
+  background-color: var(--color-white);
 }
 
 header nav {
   box-sizing: border-box;
-  display: grid;
-  grid-template:
-    'hamburger brand tools' var(--nav-height)
-    'sections sections sections' 1fr / auto 1fr auto;
+  display: flex;
   align-items: center;
-  gap: 0 24px;
-  margin: auto;
-  max-width: 1248px;
-  height: var(--nav-height);
-  padding: 0 24px;
+  gap: 48px;
+  height: calc(var(--nav-height) - 1px);
+  padding: 0 16px;
   font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
 }
 
-header nav[aria-expanded='true'] {
-  grid-template:
-    'hamburger brand' var(--nav-height)
-    'sections sections' 1fr
-    'tools tools' var(--nav-height) / auto 1fr;
-  overflow-y: auto;
-  min-height: 100dvh;
-}
-
-@media (width >= 900px) {
-  header .nav-wrapper {
-    position: relative;
-  }
-
-  header nav {
-    display: flex;
-    justify-content: space-between;
-    gap: 0 32px;
-    max-width: 1264px;
-    padding: 0 32px;
-  }
-}
-
-header nav p {
-  margin: 0;
-  line-height: 1;
-}
-
-header nav a:any-link {
-  color: currentcolor;
-}
-
-/* hamburger */
-header nav .nav-hamburger {
-  grid-area: hamburger;
-  height: 22px;
+/* brand */
+header nav .nav-brand {
   display: flex;
   align-items: center;
 }
 
-header nav .nav-hamburger button {
-  height: 22px;
-  margin: 0;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  background-color: var(--background-color);
-  color: inherit;
-  overflow: initial;
-  text-overflow: initial;
-  white-space: initial;
-}
-
-header nav .nav-hamburger-icon,
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  box-sizing: border-box;
+header nav .nav-brand-link {
   display: block;
-  position: relative;
-  width: 20px;
-}
-
-header nav .nav-hamburger-icon::before,
-header nav .nav-hamburger-icon::after {
-  content: '';
-  position: absolute;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon,
-header nav[aria-expanded='false'] .nav-hamburger-icon::before,
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  height: 2px;
-  border-radius: 2px;
-  background: currentcolor;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::before {
-  top: -6px;
-}
-
-header nav[aria-expanded='false'] .nav-hamburger-icon::after {
-  top: 6px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon {
-  height: 22px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::before,
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: 3px;
-  left: 1px;
-  transform: rotate(45deg);
-  transform-origin: 2px 1px;
-  width: 24px;
-  height: 2px;
-  border-radius: 2px;
-}
-
-header nav[aria-expanded='true'] .nav-hamburger-icon::after {
-  top: unset;
-  bottom: 3px;
-  transform: rotate(-45deg);
-}
-
-@media (width >= 900px) {
-  header nav .nav-hamburger {
-    display: none;
-    visibility: hidden;
-  }
-}
-
-/* brand */
-header .nav-brand {
-  grid-area: brand;
-  flex-basis: 128px;
-  font-size: var(--heading-font-size-s);
-  font-weight: 700;
-  line-height: 1;
+  line-height: 0;
 }
 
 header nav .nav-brand img {
-  width: 128px;
-  height: auto;
-}
-
-/* sections */
-header nav .nav-sections {
-  grid-area: sections;
-  flex: 1 1 auto;
-  display: none;
-  visibility: hidden;
-}
-
-header nav[aria-expanded='true'] .nav-sections {
   display: block;
-  visibility: visible;
-  align-self: start;
+  width: 94px;
+  height: auto;
+  aspect-ratio: 356 / 160; /* reserve the logo's space before it loads */
 }
 
-header nav .nav-sections ul {
-  list-style: none;
-  padding-left: 0;
-  font-size: var(--body-font-size-s);
-}
-
-header nav .nav-sections ul > li {
-  font-weight: 500;
-}
-
-header nav .nav-sections .nav-drop > button {
-  all: unset;
-  display: inline-block;
-  position: relative;
-  padding-right: 16px;
+/* hamburger (mobile): icon swap menu <-> close, no animation (as on source) */
+header nav .nav-hamburger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
-header nav .nav-sections .nav-drop > button::after {
-  content: '';
-  position: absolute;
-  top: 0.5em;
-  right: 2px;
-  transform: rotate(135deg);
-  width: 6px;
-  height: 6px;
-  border: 2px solid currentcolor;
-  border-radius: 0 1px 0 0;
-  border-width: 2px 2px 0 0;
+header nav .nav-hamburger-icon {
+  display: block;
+  width: 28px;
+  height: 28px;
+  background: url('../../icons/menu.svg') center / 28px 28px no-repeat;
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='true']::after {
-  top: unset;
-  bottom: 0.5em;
-  transform: rotate(315deg);
+header nav[aria-expanded="true"] .nav-hamburger-icon {
+  background-image: url('../../icons/close.svg');
 }
 
-header nav .nav-sections .nav-drop > button:focus-visible {
-  outline: 2px solid currentcolor;
-  outline-offset: 2px;
+/* mobile bar tools (Sign in next to the hamburger) */
+header nav .nav-bar-tools {
+  display: flex;
+  gap: 24px;
 }
 
-header nav .nav-sections ul > li > ul {
-  margin-top: 0;
-}
-
-header nav .nav-sections ul > li > ul > li {
+header nav a.nav-tool-link:any-link {
+  display: inline-block;
+  color: #000;
   font-weight: 400;
+  line-height: 24px;
+  text-decoration: none;
 }
 
-header nav .nav-sections .nav-drop > button[aria-expanded='false'] + ul {
+/* menu (mobile: fixed full-screen panel below the bar) */
+header nav .nav-menu {
+  display: none;
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  box-sizing: border-box;
+  padding: 24px 16px;
+  overflow-y: auto;
+  background-color: var(--color-white);
+}
+
+header nav[aria-expanded="true"] .nav-menu {
+  display: block;
+}
+
+header nav .nav-list,
+header nav .nav-drop-list,
+header nav .nav-tool-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+header nav .nav-item + .nav-item {
+  margin-top: 24px;
+}
+
+header nav .nav-drop-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-promo-ink);
+  font: inherit;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+header nav .nav-drop-trigger::after {
+  content: '';
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background: url('../../icons/chevron-right.svg') center / 16px 16px no-repeat;
+}
+
+/* mobile sub-panel: slides in over the menu with a back row */
+header nav .nav-drop-panel {
   display: none;
 }
 
-@media (width >= 900px) {
-  header nav .nav-sections {
-    display: block;
-    visibility: visible;
-    white-space: nowrap;
+header nav .nav-item.is-open .nav-drop-panel {
+  display: block;
+  position: fixed;
+  inset: var(--nav-height) 0 0;
+  z-index: 1;
+  box-sizing: border-box;
+  padding: 0 16px 24px;
+  overflow-y: auto;
+  background-color: var(--color-white);
+  animation: nav-panel-slide-in 0.2s ease-out;
+}
+
+header nav .nav-drop-back {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 60px;
+  margin: 8px 0 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-promo-ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+header nav .nav-drop-back::before {
+  content: '';
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  background: url('../../icons/chevron-right.svg') center / 24px 24px no-repeat;
+  transform: scaleX(-1);
+}
+
+header nav .nav-hamburger:focus-visible,
+header nav .nav-drop-trigger:focus-visible,
+header nav .nav-drop-back:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 2px;
+}
+
+header nav .nav-drop-list li + li {
+  margin-top: 24px;
+}
+
+header nav a.nav-drop-link:any-link,
+header nav a.nav-link:any-link {
+  color: var(--color-promo-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* divider, then the tool links at the bottom of the mobile menu */
+header nav .nav-tools {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(0 0 0 / 20%);
+}
+
+header nav .nav-tools a.nav-tool-link:any-link {
+  color: var(--color-promo-ink);
+  font-weight: 500;
+}
+
+body.nav-menu-open {
+  overflow: hidden;
+}
+
+/* breakpoint-exception: the source header switches to its desktop layout at 1024px */
+@media (width >= 1024px) {
+  header .nav-wrapper {
+    border-bottom: 0;
+    box-shadow: 0 4px 10px 0 rgb(0 0 0 / 10%);
   }
 
-  header nav .nav-sections ul {
-    display: flex;
-    gap: 24px;
-    margin: 0;
+  header nav {
+    gap: 0;
+    height: var(--nav-height);
+    padding: 24px max(24px, calc((100% - 1232px) / 2));
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li {
-    flex: 0 1 auto;
-    position: relative;
+  header nav .nav-brand img {
+    width: 120px;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul {
+  header nav .nav-hamburger,
+  header nav .nav-bar-tools,
+  header nav .nav-drop-back {
     display: none;
-    position: relative;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > button[aria-expanded='true'] + ul {
+  header nav .nav-menu,
+  header nav[aria-expanded="true"] .nav-menu {
+    display: flex;
+    position: static;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: 40px;
+    padding: 0;
+    overflow: visible;
+    background: none;
+  }
+
+  header nav .nav-list {
+    display: flex;
+    gap: 32px;
+  }
+
+  header nav .nav-item + .nav-item {
+    margin-top: 0;
+  }
+
+  header nav .nav-drop-trigger {
     display: block;
-    position: absolute;
-    left: -24px;
-    width: 200px;
-    top: 150%;
-    padding: 16px;
-    background-color: var(--light-color);
-    white-space: initial;
+    width: auto;
+    min-height: 0;
+    padding: 1px 6px;
+    border-bottom: 2px solid transparent;
+    color: #000;
+    font-weight: 400;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
-    content: '';
-    position: absolute;
-    top: -8px;
-    left: 16px;
-    width: 0;
-    height: 0;
-    border-left: 8px solid transparent;
-    border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--light-color);
+  header nav .nav-drop-trigger::after {
+    content: none;
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
-    padding: 8px 0;
+  header nav .nav-drop-trigger[aria-expanded="true"] {
+    border-bottom-color: var(--color-promo-ink);
+  }
+
+  /* full-width dropdown; links line up with the first trigger */
+  header nav .nav-item.is-open .nav-drop-panel {
+    position: absolute;
+    top: calc(100% - 2px);
+    bottom: auto;
+    z-index: auto;
+    padding: 32px 0 32px calc(max(24px, (100% - 1232px) / 2) + 160px);
+    overflow: visible;
+    background-color: rgb(255 255 255 / 95%);
+    animation: nav-drop-fade 0.2s ease-out;
+  }
+
+  header nav .nav-tools {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  header nav .nav-tools a.nav-tool-link:any-link {
+    color: #000;
+    font-weight: 400;
+  }
+
+  body.nav-menu-open {
+    overflow: visible;
   }
 }
 
-/* tools */
-header nav .nav-tools {
-  grid-area: tools;
+@keyframes nav-panel-slide-in {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
+@keyframes nav-drop-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-item.is-open .nav-drop-panel {
+    animation: none;
+  }
 }

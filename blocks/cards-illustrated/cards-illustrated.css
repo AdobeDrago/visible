@@ -1,0 +1,103 @@
+/* cards-illustrated: "All plans include" illustrated feature tiles
+ * Values from source computed styles (visible.com card-group, content-card). */
+
+.cards-illustrated ul:has(> .cards-illustrated-card) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cards-illustrated .cards-illustrated-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 16px 16px 24px;
+  color: var(--heading-color);
+}
+
+.cards-illustrated .cards-illustrated-card-image {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 128px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+/* source crops the illustration at the bottom: the img stays top-aligned in the 128px box */
+.cards-illustrated .cards-illustrated-card-image picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cards-illustrated .cards-illustrated-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px 16px 0 0;
+}
+
+.cards-illustrated .cards-illustrated-card-body {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 16px 32px;
+  text-align: center;
+}
+
+.cards-illustrated .cards-illustrated-card-body :is(h2, h3, h4, p) {
+  margin: 0;
+}
+
+.cards-illustrated .cards-illustrated-card-body :is(h2, h3, h4) {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--heading-color);
+}
+
+.cards-illustrated .cards-illustrated-card-body sup {
+  font-size: 12px;
+  line-height: 6px;
+  vertical-align: super;
+}
+
+@media (width >= 768px) {
+  .cards-illustrated {
+    width: min(1184px, 100% - 32px);
+    margin-inline: auto;
+  }
+
+  .cards-illustrated ul:has(> .cards-illustrated-card) {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .cards-illustrated .cards-illustrated-card {
+    flex: 1 1 0%;
+    padding: 12px 6px 28px;
+  }
+
+  .cards-illustrated .cards-illustrated-card-body {
+    padding: 24px 24px 32px;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-illustrated {
+    width: min(1184px, 100%);
+  }
+
+  .cards-illustrated .cards-illustrated-card-body {
+    padding-bottom: 48px;
+  }
+}
