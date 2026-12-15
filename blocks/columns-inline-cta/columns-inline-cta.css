@@ -1,0 +1,207 @@
+/*
+ * columns-inline-cta
+ * Default look ("Get the latest phones"): heading | blue pill CTA (source .prodgrid-cta-banner-wrapper).
+ * In a dark-blue section ("Best Buy banner"): logo + white heading | white pill CTA (source .cta-banner).
+ */
+
+/* ---- layout (mobile first) ---- */
+.columns-inline-cta .columns-inline-cta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.columns-inline-cta .columns-inline-cta-text {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+}
+
+.columns-inline-cta .columns-inline-cta-text p {
+  margin: 0;
+}
+
+.columns-inline-cta .columns-inline-cta-text h2 {
+  min-width: 0;
+  margin: 0.83em 0;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  overflow-wrap: break-word;
+}
+
+.columns-inline-cta .columns-inline-cta-text .columns-inline-cta-logo {
+  flex: 0 0 auto;
+  margin: 0 24px 0 0;
+  line-height: 0;
+}
+
+.columns-inline-cta .columns-inline-cta-logo img {
+  display: block;
+  width: auto;
+  height: 75px;
+}
+
+.columns-inline-cta .columns-inline-cta-action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.columns-inline-cta .columns-inline-cta-action p {
+  max-width: 100%;
+  margin: 0;
+}
+
+/* ---- CTA: blue pill (source .phonegrid-btn a.btn) ---- */
+main .columns-inline-cta .columns-inline-cta-action a:any-link {
+  box-sizing: border-box;
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  border: 0;
+  border-radius: 50px;
+  padding: 11px 30px;
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: normal;
+}
+
+main .columns-inline-cta .columns-inline-cta-action a:hover {
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+/* ---- dark-blue section: Best Buy banner (source .cta-banner) ---- */
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
+  align-items: flex-start;
+  gap: 20px;
+  padding: 0 16px;
+}
+
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-text h2 {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 30px;
+  line-height: 38px;
+  text-align: center;
+}
+
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-action {
+  align-self: stretch;
+  padding-top: 12px;
+}
+
+/* source button-module primary on dark */
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-white);
+  border-radius: var(--button-radius);
+  padding: 11px 23px;
+  background-color: var(--color-white);
+  color: var(--color-brand-blue);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: normal;
+}
+
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:hover {
+  color: var(--color-brand-blue);
+}
+
+main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+@media (width >= 768px) {
+  .columns-inline-cta .columns-inline-cta-row {
+    flex-direction: row;
+  }
+
+  /* tablet: heading fills, CTA column is 20% (at least the button) with the button centred */
+  .columns-inline-cta .columns-inline-cta-text {
+    flex: 1 1 0;
+    align-self: auto;
+  }
+
+  .columns-inline-cta .columns-inline-cta-action {
+    flex: 0 0 20%;
+    min-width: max-content;
+  }
+
+  .columns-inline-cta .columns-inline-cta-text h2 {
+    font-size: 30px;
+    line-height: 38px;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
+    flex-direction: column;
+    gap: 24px;
+    max-width: 720px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-text {
+    flex: 0 1 auto;
+    align-self: stretch;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-action {
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-start;
+    padding-top: 0;
+  }
+}
+
+@media (width >= 1024px) {
+  /* desktop: heading 10/13, CTA 3/13 (source 12-col grid), content max 1232px */
+  .columns-inline-cta .columns-inline-cta-row {
+    max-width: 1232px;
+    margin-inline: auto;
+  }
+
+  .columns-inline-cta .columns-inline-cta-text {
+    flex: 10 1 0;
+  }
+
+  .columns-inline-cta .columns-inline-cta-action {
+    flex: 3 1 0;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1184px;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-text {
+    flex: 0 1 auto;
+    align-self: auto;
+  }
+
+  main .section.dark-blue .columns-inline-cta .columns-inline-cta-action {
+    flex: 0 0 auto;
+    align-self: auto;
+  }
+}

@@ -1,0 +1,83 @@
+/*
+ * Visible brand tokens, extracted from https://www.visible.com/m/home
+ * (computed styles; see migration-work/brand.json).
+ */
+
+:root {
+  /* brand palette */
+  --color-brand-blue: #1800ff;
+  --color-navy: #05012f;
+  --color-dark-blue: #0c0172;
+  --color-cyan: #0ef;
+  --color-lavender: #ebedf8;
+  --color-promo-ink: #000330;
+  --color-ink: #1e1e1e;
+  --color-white: #fff;
+  --color-grey-hover: #747676;
+  --color-glow: rgb(255 93 182 / 75%);
+  --color-glow-soft: rgb(255 93 182 / 50%);
+
+  /* semantic colors */
+  --background-color: var(--color-white);
+  --light-color: var(--color-lavender);
+  --dark-color: var(--color-navy);
+  --text-color: #202020;
+  --heading-color: var(--color-ink);
+  --link-color: #2020e0;
+  --link-hover-color: #2020e0;
+
+  /* fonts */
+  --body-font-family: aeonik, aeonik-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --heading-font-family: aeonik, aeonik-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+
+  /* body sizes (mobile first) */
+  --body-font-size-l: 18px;
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+  --body-line-height: 24px;
+
+  /* heading sizes (mobile first) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 30px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* buttons */
+  --button-radius: 9999px;
+  --button-padding: 11px 23px;
+  --button-font-size: 14px;
+  --button-line-height: 20px;
+  --button-glow: 0 1px 4px 0 var(--color-glow), 0 6px 10px 0 var(--color-glow-soft);
+
+  /* layout */
+  --content-max-width: 1284px;
+  --content-padding: 16px;
+  --section-spacing: 32px;
+  --panel-radius: 24px;
+
+  /* nav height (source header: 74px mobile, 111px desktop) */
+  --nav-height: 74px;
+}
+
+@media (width >= 768px) {
+  :root {
+    --content-padding: 24px;
+  }
+}
+
+@media (width >= 1024px) {
+  :root {
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 48px;
+    --heading-font-size-xl: 48px;
+    --heading-font-size-l: 30px;
+    --heading-font-size-m: 24px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 18px;
+    --body-font-size-l: 24px;
+    --nav-height: 111px;
+  }
+}

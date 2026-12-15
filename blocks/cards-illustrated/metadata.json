@@ -1,0 +1,18 @@
+{
+  "variantName": "cards-illustrated",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Centered feature tiles: illustration above a short heading",
+    "description": "All plans include: Centered H2, then three illustrated feature tiles (367x142 illustration above an H3 with footnote superscripts)."
+  },
+  "contentPattern": {
+    "structure": "One row per tile. Cells: illustration picture | text (heading with optional footnote superscripts, optional paragraph). A single cell with the picture first is also accepted",
+    "description": "Three feature items: illustration + H3 (Unlimited data, talk, text & hotspot; Same payment every month; Verizon 5G & 4G LTE coverage)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "\"All plans include\" feature list.",
+  "reuseGuidance": "Use for 3-4 icon/illustration + heading features without CTAs."
+}

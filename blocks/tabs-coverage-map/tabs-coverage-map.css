@@ -1,0 +1,268 @@
+/*
+ * tabs-coverage-map: white card with a segmented pill toggle, coverage map,
+ * "Coverage details" tooltip and legend.
+ * Values from https://www.visible.com/m/home (.coverage-map-wrapper).
+ */
+
+/* card */
+main .tabs-coverage-map.block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+/* segmented toggle */
+.tabs-coverage-map .tabs-coverage-map-list {
+  position: relative;
+  display: flex;
+  width: 100%;
+  border: 1px solid var(--color-brand-blue);
+  border-radius: 9999px;
+  box-sizing: border-box;
+}
+
+.tabs-coverage-map .tabs-coverage-map-list.has-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: calc(100% / var(--tcm-count, 1));
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--color-brand-blue);
+  transform: translateX(calc(100% * var(--tcm-index, 0)));
+  pointer-events: none;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1 1 0%;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: var(--color-ink);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tab-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tab[aria-selected='true'] {
+  color: var(--color-white);
+  cursor: default;
+}
+
+/* no JS indicator: fill the selected pill itself */
+.tabs-coverage-map .tabs-coverage-map-list:not(.has-indicator) .tabs-coverage-map-tab[aria-selected='true'] {
+  background-color: var(--color-brand-blue);
+}
+
+.tabs-coverage-map .tabs-coverage-map-tab:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 3px;
+}
+
+/* panels */
+.tabs-coverage-map .tabs-coverage-map-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tabs-coverage-map .tabs-coverage-map-panel[aria-hidden='true'] {
+  display: none;
+}
+
+.tabs-coverage-map .tabs-coverage-map-panel p,
+.tabs-coverage-map .tabs-coverage-map-panel ul {
+  margin: 0;
+}
+
+/* map: natural size (588px preset), shrinks to the card, centered */
+.tabs-coverage-map .tabs-coverage-map-map {
+  margin: 0;
+  padding-bottom: 6px;
+  line-height: 0;
+  text-align: center;
+}
+
+.tabs-coverage-map .tabs-coverage-map-map picture {
+  display: block;
+}
+
+.tabs-coverage-map .tabs-coverage-map-map img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* "Coverage details" + tooltip */
+main .tabs-coverage-map p.tabs-coverage-map-details {
+  position: relative;
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip-anchor {
+  display: inline;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip-trigger {
+  display: inline-block;
+  margin: 0;
+  padding: 0 3px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip-trigger:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 1px;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  z-index: 100;
+  box-sizing: content-box;
+  width: max-content;
+  max-width: min(296px, calc(100vw - 80px));
+  padding: 24px;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  box-shadow: rgb(0 0 0 / 12%) 0 2px 4px 0, rgb(0 0 0 / 6%) 0 6px 12px 0;
+  color: #000;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip-anchor .tabs-coverage-map-tip:hover,
+.tabs-coverage-map .tabs-coverage-map-tip-trigger:hover + .tabs-coverage-map-tip,
+.tabs-coverage-map .tabs-coverage-map-tip-trigger:focus + .tabs-coverage-map-tip {
+  opacity: 1;
+  visibility: visible;
+}
+
+.tabs-coverage-map .tabs-coverage-map-tip-anchor.is-dismissed .tabs-coverage-map-tip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* legend */
+.tabs-coverage-map .tabs-coverage-map-legend {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .tabs-coverage-map .tabs-coverage-map-legend li {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: max-content;
+  margin: 0;
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.tabs-coverage-map .tabs-coverage-map-legend li:not(:has(.tabs-coverage-map-swatch))::before {
+  content: '';
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-radius: 4px;
+  background-color: rgb(0 0 0 / 20%);
+}
+
+.tabs-coverage-map .tabs-coverage-map-legend li:nth-child(1)::before {
+  background-color: #c1f4ea;
+}
+
+.tabs-coverage-map .tabs-coverage-map-legend li:nth-child(2)::before {
+  background-color: var(--color-brand-blue);
+}
+
+.tabs-coverage-map .tabs-coverage-map-swatch,
+.tabs-coverage-map .tabs-coverage-map-swatch img {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+
+/* source: label weight 700 and 180px pills from 768px; full-width toggle below */
+@media (width >= 768px) {
+  .tabs-coverage-map .tabs-coverage-map-list {
+    width: max-content;
+    max-width: 100%;
+  }
+
+  .tabs-coverage-map .tabs-coverage-map-tab {
+    min-width: 180px;
+    font-weight: 700;
+  }
+}
+
+/* desktop: tooltip centred on the info button (it fits beside the card) */
+@media (width >= 1024px) {
+  .tabs-coverage-map .tabs-coverage-map-tip-anchor {
+    position: relative;
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs-coverage-map .tabs-coverage-map-list.has-indicator::before {
+    transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), width 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}

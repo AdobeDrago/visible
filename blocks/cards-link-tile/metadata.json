@@ -1,0 +1,23 @@
+{
+  "variantName": "cards-link-tile",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Compact clickable tiles, each a short title with a trailing arrow",
+    "description": "Three ways to get started: Inner .multi-action-wrapper paints a full-bleed light lavender-grey (#ebedf8) band, but the visual tree records the section as not colored. H2 on the left, three white link tiles with arrow icons on the right. Corrected: section style light-grey applied (band spans the full section)."
+  },
+  "contentPattern": {
+    "structure": "One row per tile, one text cell containing a link (the link text is the tile title). An optional leading icon cell is supported. The whole tile becomes the link",
+    "description": "Three link tiles: Select a plan, Bring a phone, Shop phones (title + arrow)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "\"Three ways to get started\" navigation tiles in a light-grey split section.",
+  "reuseGuidance": "Use for 2-4 short navigational links shown as tiles.",
+  "sectionMetadata": [
+    {
+      "style": "light-grey, split"
+    }
+  ]
+}

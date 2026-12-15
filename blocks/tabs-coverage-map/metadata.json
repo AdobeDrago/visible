@@ -1,0 +1,23 @@
+{
+  "variantName": "tabs-coverage-map",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Pill toggle inside a card switching between coverage map images with a legend",
+    "description": "Nationwide 5G coverage: Dark-blue (#0c0172) rounded panel; H2 + paragraph + white pill 'Learn more' on the left; white card on the right with a pill toggle (Visible / Visible+, Visible+ Pro) switching the coverage map image, plus a legend."
+  },
+  "contentPattern": {
+    "structure": "One row per tab. Cell 1: tab label. Cell 2: panel content (map picture, optional \"Coverage details\" text paragraph followed by its tooltip paragraph, legend as a list; an icon at the start of a list item becomes its swatch)",
+    "description": "Coverage map toggle: tab 'Visible' (visible_coverage map) and tab 'Visible+, Visible+ Pro' (visible_plus_coverage map), each with 'Coverage details' and legend (5G Ultra Wideband / 5G + 4G LTE / No coverage)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Coverage map card on the right of a dark-blue split section with default-content copy on the left.",
+  "reuseGuidance": "Use for toggling between alternative images with a caption/legend.",
+  "sectionMetadata": [
+    {
+      "style": "dark-blue, split"
+    }
+  ]
+}

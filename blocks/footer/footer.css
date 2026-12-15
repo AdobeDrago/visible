@@ -1,20 +1,313 @@
+/* Visible footer — mobile first; desktop layout above 1024px (source breakpoint) */
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--color-white);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer {
+  font-family: arial, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  color: #202020;
 }
 
-footer .footer p {
+footer .footer p,
+footer .footer ul {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+footer .footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer a:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+}
+
+footer .footer .footer-bar-logo a {
+  display: block;
+  line-height: 0;
+}
+
+footer .footer .footer-main {
+  display: flex;
+  flex-direction: column;
+  padding: 100px 20px 0;
+}
+
+/* sidebar: heading, social icons, badge */
+footer .footer .footer-label {
+  margin: 15px 0 20px;
+  color: #000;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 27px;
+}
+
+footer .footer .footer-social {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+footer .footer .footer-social a {
+  display: block;
+  height: 34px;
+}
+
+footer .footer .footer-social img {
+  display: block;
+  width: 24px;
+  height: auto;
+  max-height: 27px;
+}
+
+/* the badge's top margin collapses with the icons' 40px bottom margin */
+footer .footer .footer-badge {
+  margin-top: 60px;
+}
+
+footer .footer .footer-badge a {
+  display: inline-block;
+}
+
+footer .footer .footer-badge img {
+  display: block;
+  width: 312px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* link columns */
+footer .footer .footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 20px;
+  margin: 47px 0 40px;
+}
+
+footer .footer .footer-group-title {
+  margin-bottom: 15px;
+  color: #000;
+  font-weight: 700;
+}
+
+footer .footer .footer-group-title strong {
+  font-weight: inherit;
+}
+
+footer .footer .footer-group-list {
+  margin-bottom: 35px;
+}
+
+footer .footer .footer-group-list:last-child {
+  margin-bottom: 0;
+}
+
+footer .footer .footer-group-list li {
+  line-height: 28px;
+}
+
+footer .footer .footer-group-list a:any-link {
+  color: #4a4a4a;
+  font-size: 14px;
+  line-height: 28px;
+  text-decoration: none;
+}
+
+footer .footer .footer-group-list a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* legal row */
+footer .footer .footer-legal {
+  padding: 30px 0 20px;
+  border-top: 1px solid #eee;
+}
+
+footer .footer .footer-legal-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+footer .footer .footer-legal-list li {
+  display: flex;
+  align-items: center;
+  margin: 0 4px;
+  font-size: 11px;
+}
+
+footer .footer .footer-legal-list li::after {
+  content: '|';
+  position: relative;
+  top: 6px;
+  padding: 0 10px;
+  color: #ccc;
+}
+
+footer .footer .footer-legal-list li:last-child::after {
+  content: none;
+}
+
+footer .footer .footer-legal-list a:any-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px 17px;
+  color: #6a6a6a;
+  font-size: 11px;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+footer .footer .footer-legal-list a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+footer .footer .footer-legal-list img {
+  width: 30px;
+  height: 14px;
+}
+
+/* brand bar */
+footer .footer .footer-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  margin-top: 40px;
+  padding: 40px 0 60px;
+  background-color: var(--color-brand-blue);
+  text-align: center;
+}
+
+footer .footer .footer-bar-logo img {
+  display: block;
+  width: 84px;
+  height: auto;
+}
+
+footer .footer .footer-copyright {
+  color: var(--color-white);
+  font-size: 14px;
+  line-height: 23px;
+}
+
+footer .footer .footer-bar a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* breakpoint-exception: the source footer switches to its tablet layout at 768px */
+@media (width >= 768px) {
+  footer .footer .footer-main {
+    padding: 100px 64px 0;
+  }
+
+  footer .footer .footer-sidebar {
+    width: 320px;
+    margin-left: 96px;
+  }
+
+  footer .footer .footer-badge {
+    margin-top: 120px;
+  }
+
+  /* Apps+Shop | Plans+Deals (side by side) | Services, then Company */
+  footer .footer .footer-columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    margin: 71px 64px 94px 80px;
+  }
+
+  footer .footer .footer-column:nth-child(2) {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    column-gap: 30px;
+  }
+
+  footer .footer .footer-column:nth-child(2) .footer-group-list {
+    margin-bottom: 0;
+  }
+
+  footer .footer .footer-legal {
+    padding: 0 0 16px;
+    border-top: 0;
+  }
+
+  footer .footer .footer-bar {
+    flex-direction: row;
+    gap: 24px;
+    min-height: 87px;
+    margin: 40px 64px 0;
+    padding: 0;
+    text-align: start;
+  }
+
+  footer .footer .footer-copyright {
+    margin-top: 32px;
+  }
+}
+
+/* breakpoint-exception: the source footer switches to its desktop layout above 1024px */
+@media (width >= 1025px) {
+  footer .footer .footer-main {
+    flex-direction: row;
+    padding: 60px max(0px, calc((100% - 1232px) / 2)) 0;
+  }
+
+  footer .footer .footer-badge {
+    margin-top: 0;
+  }
+
+  footer .footer .footer-column:nth-child(2) {
+    display: block;
+  }
+
+  footer .footer .footer-column:nth-child(2) .footer-group-list {
+    margin-bottom: 35px;
+  }
+
+  footer .footer .footer-column:nth-child(2) .footer-group-list:last-child {
+    margin-bottom: 0;
+  }
+
+  footer .footer .footer-bar {
+    margin: 15px 0 0;
+    padding: 0 0 0 120px;
+  }
+
+  footer .footer .footer-sidebar {
+    flex: 0 0 360px;
+    box-sizing: border-box;
+    width: auto;
+    margin-left: 0;
+    padding-right: 40px;
+  }
+
+  footer .footer .footer-right {
+    flex: 1;
+    min-width: 0;
+  }
+
+  footer .footer .footer-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 30px;
+    margin: 0 0 60px;
+  }
+
+  footer .footer .footer-legal {
+    padding: 40px 0 0;
+    border-top: 1px solid #eee;
+  }
+
+  footer .footer .footer-legal-list {
+    justify-content: flex-start;
   }
 }

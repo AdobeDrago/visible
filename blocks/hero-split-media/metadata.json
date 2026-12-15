@@ -1,0 +1,18 @@
+{
+  "variantName": "hero-split-media",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Full-bleed promotional hero split into a media half (looping video or image) and a text half with eyebrow, heading, body, CTA and optional small print",
+    "description": "Hero - Get Visible for $19/mo: Full-bleed dark navy (#05012f) band painted by inner .hero-banner-custom-updated; looping background video on the left half, cyan eyebrow + H1 + paragraph + white pill CTA on the right. Visual tree: not colored; the band belongs to the hero block.\nSweepstakes banner: Full-bleed dark navy (#05012f) band (inner .hero-banner-custom-updated, same component as section 2); image left half, cyan eyebrow + H1 + text + legal small print right. Visual tree: not colored."
+  },
+  "contentPattern": {
+    "structure": "Row 1: media cell (picture(s) and/or video link(s) to .mp4/.webm or scene7 /is/content/; multiple items are responsive alternatives in the order desktop, tablet, mobile; a picture next to a video link is the poster). Row 2: content cell (optional eyebrow paragraph, heading, text, CTA link paragraph, optional small-print paragraphs after the CTA). One row with two cells (media | content) is also accepted",
+    "description": "Split hero: autoplay video left; eyebrow 'Use code HOLIDAYHACK', H1 'Get Visible for $19/mo for 1yr', body text, 'Pick a plan' CTA right\nImage left; eyebrow 'Text Visible to 23955 to enter', heading 'Score a VIP trip to the WM Phoenix Open!', text, rules small print right"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Page-top offer hero and sweepstakes/promo banners with media on the left and copy on the right.",
+  "reuseGuidance": "Use for any two-part promo band with one media item and one copy column. For an image-only background hero use the base hero block."
+}

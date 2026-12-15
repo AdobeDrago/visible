@@ -1,0 +1,107 @@
+/*
+ * cards-link-tile: white link tiles with a trailing arrow
+ * (source: visible.com multi-action-card / vvo-tilelet, measured at 390, 800 and 1440px)
+ */
+.cards-link-tile ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* two per row on phones (the third fills the row), three per row from 516px of block width */
+.cards-link-tile .cards-link-tile-card {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+
+.cards-link-tile .cards-link-tile-link {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  height: 100%;
+  min-height: 123px;
+  box-sizing: border-box;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cards-link-tile a.cards-link-tile-link:any-link,
+.cards-link-tile a.cards-link-tile-link:hover {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+/* keyboard focus: 1px dashed ring 2px outside the tile (source focus ring) */
+.cards-link-tile a.cards-link-tile-link:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: 2px;
+}
+
+.cards-link-tile .cards-link-tile-icon {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.cards-link-tile .cards-link-tile-icon img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.cards-link-tile .cards-link-tile-body {
+  min-width: 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 28px;
+}
+
+.cards-link-tile .cards-link-tile-body p,
+.cards-link-tile .cards-link-tile-body :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+/* right-arrow icon (source vvo right-arrow glyph, 16px, current text colour) */
+.cards-link-tile .cards-link-tile-arrow {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.6 21.6'%3E%3Cpath d='M10.71933,19.8l-.817-.80985,7.683-7.61765H1.8v-1.145H17.58533l-7.683-7.61765.817-.80985L19.8,10.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* hover lift (mouse only) and press, as on the source tiles */
+@media (prefers-reduced-motion: no-preference) {
+  .cards-link-tile .cards-link-tile-link {
+    transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .cards-link-tile a.cards-link-tile-link:active {
+    transform: scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .cards-link-tile a.cards-link-tile-link:hover:not(:active) {
+    transform: scale(1.02);
+  }
+}
+
+@media (width >= 1024px) {
+  .cards-link-tile .cards-link-tile-link {
+    min-height: 110px;
+  }
+}

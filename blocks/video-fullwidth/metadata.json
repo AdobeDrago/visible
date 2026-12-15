@@ -1,0 +1,23 @@
+{
+  "variantName": "video-fullwidth",
+  "baseBlock": "video",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Full container-width video player with controls and an optional poster image",
+    "description": "Brand video: Centered H2 over a full-width (1280px) video player with controls and poster."
+  },
+  "contentPattern": {
+    "structure": "One row, one cell: link to the video (MP4, YouTube or Vimeo) and an optional poster picture. Option autoplay plays muted and looping",
+    "description": "Full-width video player (visible_maze 30s spot, MP4 on scene7) with controls and poster image"
+  },
+  "options": [
+    {
+      "class": "autoplay",
+      "label": "Autoplay (muted, looping)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Brand spot video under a default-content heading.",
+  "reuseGuidance": "Use for any single inline video. Keep the section heading as default content above the block."
+}

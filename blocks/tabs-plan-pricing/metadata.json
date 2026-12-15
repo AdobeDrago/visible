@@ -1,0 +1,18 @@
+{
+  "variantName": "tabs-plan-pricing",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Segmented toggle (Pay monthly / Pay annually) switching panels that each hold a row of plan cards",
+    "description": "Plans and pricing: White section; centered H2 + intro; US News badge; pill segmented toggle (Pay monthly / Pay annually) above three plan cards with blue gradient headers and white icon feature lists; centered link and H3 below."
+  },
+  "contentPattern": {
+    "structure": "One row per tab. Cell 1: tab label. Cells 2..n: one plan card per cell (optional badge paragraph, plan-name heading, price and period, promo text, links, Select CTA, then a feature list; an icon at the start of a list item becomes its feature icon). A single content cell is split into cards at each h2-h4 heading",
+    "description": "Pay monthly / Pay annually toggle; each panel holds three plan cards (Visible, Visible+, Visible+ Pro): badge, price + period, promo pill, Full details link, Select CTA, icon feature list"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/home",
+  "usage": "Plans and pricing comparison with billing-period toggle.",
+  "reuseGuidance": "Use for any toggle between sets of side-by-side cards. For a simple tabbed content area use a generic tabs block."
+}
