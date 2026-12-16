@@ -105,6 +105,14 @@ main .columns-media-banner.dark a.button:any-link {
   color: var(--color-brand-blue);
 }
 
+/* option plain: buttons follow the theme variants (strong = primary, em = secondary) and the section
+   surface (white pill on navy / dark-blue), instead of the card's fixed blue pill */
+main .columns-media-banner.plain a.button:any-link {
+  border-color: var(--btn-border, currentcolor);
+  background-color: var(--btn-bg, transparent);
+  color: var(--btn-label, inherit);
+}
+
 main .columns-media-banner a.button:any-link:hover,
 main .columns-media-banner a.button:any-link:focus-visible {
   box-shadow: var(--button-glow);
@@ -203,5 +211,230 @@ main .columns-media-banner.dark a.button:any-link:focus-visible {
   .columns-media-banner .columns-media-banner-text-col h3 {
     font-size: 36px;
     line-height: 44px;
+  }
+}
+
+/* option plain (source .content-banner on /m/plans/base, /m/about-us): no card fill, border
+   or radius, copy in the section colours (ink on white, white on navy). Rows abut; the copy
+   padding sets the rhythm (source 32/16 -> 64/24 -> 80/24). Mobile and tablet stack in the
+   authored cell order; from 1024px image (42.45%) and copy sit side by side. Children carry
+   the 24px rhythm as margin-bottom, so the bottom padding is 24px short (WYSIWYG-safe). */
+.columns-media-banner.plain {
+  gap: 0;
+}
+
+.columns-media-banner.plain .columns-media-banner-row {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: inherit;
+}
+
+.columns-media-banner.plain .columns-media-banner-img-col {
+  border-radius: 0;
+}
+
+.columns-media-banner.plain .columns-media-banner-img-col img {
+  object-fit: cover;
+}
+
+.columns-media-banner.plain .columns-media-banner-text-col {
+  justify-content: center;
+  padding: 2rem 1rem 0.5rem;
+}
+
+.columns-media-banner.plain .columns-media-banner-text-col :is(h2, h3, p) {
+  margin: 0 0 1.5rem;
+  color: var(--heading-color, inherit);
+}
+
+.columns-media-banner.plain .columns-media-banner-text-col :is(h2, h3) {
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+}
+
+/* mobile CTA: centred, 32px below the copy (source) */
+.columns-media-banner.plain .columns-media-banner-text-col p.columns-media-banner-cta {
+  margin: 0.5rem 0 1.5rem;
+  text-align: center;
+}
+
+main .columns-media-banner.plain a.button:any-link:is(:hover, :focus-visible) {
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  main .columns-media-banner.plain a.button:any-link:is(.primary, .accent):hover:not(:active) {
+    box-shadow: var(--button-glow);
+  }
+}
+
+/* option background-image (source .price-banner on /m/shop/home-internet): the image cell is
+   the row backdrop (decorative, cover, 24px radius) under white copy; the dark default
+   (dark-blue fill) stays underneath as the contrast fallback while the image loads.
+   Cells stack centred below 1024px and sit side by side (64px apart) from 1024px. */
+.columns-media-banner.background-image .columns-media-banner-has-bg {
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  border: 0;
+}
+
+.columns-media-banner .columns-media-banner-has-bg > .columns-media-banner-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 0;
+}
+
+.columns-media-banner .columns-media-banner-has-bg > .columns-media-banner-bg picture {
+  width: 100%;
+  height: 100%;
+}
+
+.columns-media-banner .columns-media-banner-has-bg > .columns-media-banner-bg picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col {
+  padding: 2rem 1rem 1rem;
+}
+
+/* highlight cell (first of two text cells): centred lines 16px apart, bold text as the figure */
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight {
+  align-items: center;
+  text-align: center;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col p {
+  margin: 0 0 1rem;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight p:has(strong) {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.375rem;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight strong {
+  font-size: 9rem;
+  font-weight: 700;
+  line-height: 8.5rem;
+}
+
+/* check-mark list (e.g. what a bundle includes): items 32px apart, 31x23 tick 24px before the text */
+.columns-media-banner.background-image .columns-media-banner-has-bg .columns-media-banner-text-col :is(h2, h3) {
+  margin: 0 0 2.5rem;
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col li {
+  position: relative;
+  margin: 0 0 2rem;
+  padding-left: 3.4375rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col li::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.9375rem;
+  height: 1.4375rem;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 23'%3E%3Cpath d='M10.33 22.89 0 12.57l2.24-2.24 8.09 8.09L28.74 0l2.24 2.24z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+@media (width >= 768px) {
+  /* plain stays stacked on tablet (source) */
+  .columns-media-banner.plain .columns-media-banner-row {
+    flex-direction: column;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-row > div {
+    flex: none;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-text-col {
+    padding: 4rem 1.5rem 2.5rem;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-text-col :is(h2, h3) {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-text-col p.columns-media-banner-cta {
+    margin: 0 0 1.5rem;
+    text-align: left;
+  }
+
+  .columns-media-banner .columns-media-banner-bg:not(:has(.columns-media-banner-image-tablet)) .columns-media-banner-image-desktop {
+    display: block;
+  }
+
+  .columns-media-banner.background-image .columns-media-banner-has-bg {
+    flex-direction: column;
+  }
+
+  .columns-media-banner.background-image .columns-media-banner-has-bg > div {
+    flex: none;
+  }
+
+  .columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col li {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight p:has(strong) {
+    font-size: 3rem;
+    line-height: 3.75rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .columns-media-banner.plain .columns-media-banner-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-text-col {
+    padding: 5rem 1.5rem 3.5rem;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-row > .columns-media-banner-img-col {
+    flex: 0 0 42.45%;
+  }
+
+  .columns-media-banner.plain .columns-media-banner-row > .columns-media-banner-text-col {
+    flex: 1 1 0;
+  }
+
+  .columns-media-banner.background-image .columns-media-banner-has-bg {
+    flex-direction: row;
+    gap: 4rem;
+    padding: 0 1.5rem;
+  }
+
+  .columns-media-banner.background-image .columns-media-banner-has-bg > .columns-media-banner-text-col {
+    flex: 1 1 0;
+  }
+
+  .columns-media-banner .columns-media-banner-has-bg .columns-media-banner-text-col:not(.columns-media-banner-highlight) {
+    align-self: stretch;
+    justify-content: center;
   }
 }

@@ -8,6 +8,11 @@
  *          desktop, tablet, mobile (two items = desktop, mobile).
  *   Row 2: content cell - optional eyebrow paragraph, heading, text, CTA link(s), small print.
  *   A single row with two cells (media | content) is also accepted.
+ *
+ * Option `background-image`: the FIRST row holds 1-3 background pictures
+ * (desktop, tablet, mobile; two = desktop, mobile) drawn behind the whole banner.
+ * The remaining rows follow the contract above. If the first row is not
+ * picture-only, the option is ignored and the block renders as without it.
  */
 
 const MOBILE_QUERY = '(max-width: 767px)';
@@ -146,8 +151,37 @@ function decorateMedia(cell) {
   cell.replaceChildren(wrapper);
 }
 
+/*
+ * A cell that starts with a bare picture (a Dynamic Media link unwrapped by scripts.js)
+ * is wrapped whole in one <p> by aem.js wrapTextNodes, nesting the heading and text
+ * inside it. Lift block children back out; inline runs (the picture) keep a <p> each.
+ */
+function unwrapNestedParagraphs(cell) {
+  const BLOCK_TAGS = /^(H[1-6]|P|UL|OL|DIV)$/;
+  [...cell.querySelectorAll(':scope > p')].forEach((p) => {
+    if (![...p.children].some((child) => BLOCK_TAGS.test(child.tagName))) return;
+    const nodes = [];
+    let run = null;
+    [...p.childNodes].forEach((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE && BLOCK_TAGS.test(node.tagName)) {
+        run = null;
+        nodes.push(node);
+        return;
+      }
+      if (!run) {
+        if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
+        run = document.createElement('p');
+        nodes.push(run);
+      }
+      run.append(node);
+    });
+    p.replaceWith(...nodes);
+  });
+}
+
 function decorateContent(cell) {
   cell.className = 'hero-split-media-content';
+  unwrapNestedParagraphs(cell);
   const heading = cell.querySelector('h1, h2, h3, h4, h5, h6');
 
   // eyebrow: paragraph(s) before the heading
@@ -167,10 +201,16 @@ function decorateContent(cell) {
       if (ctaFound) p.classList.add('hero-split-media-fineprint');
       return;
     }
+    // whitespace between links ("<strong><a/></strong> <em><a/></em>") still counts as links only
+    const squash = (text) => text.replace(/\s+/g, '');
     const linkText = [...links].reduce((acc, a) => acc + a.textContent, '');
-    if (p.textContent.trim() === linkText.trim()) {
+    if (squash(p.textContent) === squash(linkText)) {
       p.classList.add('hero-split-media-cta');
-      links.forEach((a) => a.classList.add('button'));
+      links.forEach((a) => {
+        a.classList.add('button');
+        // EDS convention: <em> link = secondary (outline) button
+        if (a.closest('em') && !a.closest('strong')) a.classList.add('secondary');
+      });
       ctaFound = true;
     } else if (ctaFound) {
       p.classList.add('hero-split-media-fineprint');
@@ -178,7 +218,42 @@ function decorateContent(cell) {
   });
 }
 
+function isPictureOnlyRow(row) {
+  if (!row || !row.querySelector('picture, img')) return false;
+  if (row.querySelector('h1, h2, h3, h4, h5, h6, a')) return false;
+  return !row.textContent.trim();
+}
+
+/* option background-image: decorative pictures behind the whole banner */
+function buildBackground(row) {
+  const pictures = [...row.querySelectorAll('picture')];
+  const looseImgs = [...row.querySelectorAll('img')].filter((img) => !img.closest('picture'));
+  const media = [...pictures, ...looseImgs];
+  const slots = deviceSlots(media.length);
+  const background = document.createElement('div');
+  background.className = 'hero-split-media-background';
+  background.setAttribute('aria-hidden', 'true');
+  media.slice(0, slots.length).forEach((el, i) => {
+    let picture = el;
+    if (el.tagName === 'IMG') {
+      picture = document.createElement('picture');
+      picture.append(el);
+    }
+    picture.classList.add(`hero-split-media-background-${slots[i]}`);
+    picture.querySelector('img')?.setAttribute('alt', '');
+    background.append(picture);
+  });
+  row.remove();
+  return background;
+}
+
 export default function decorate(block) {
+  let background;
+  if (block.classList.contains('background-image') && block.children.length > 1
+    && isPictureOnlyRow(block.firstElementChild)) {
+    background = buildBackground(block.firstElementChild);
+  }
+
   const cells = [...block.children].flatMap((row) => [...row.children]);
   if (!cells.length) return;
 
@@ -199,5 +274,10 @@ export default function decorate(block) {
   decorateContent(content);
   inner.append(content);
 
-  block.replaceChildren(inner);
+  if (background) {
+    block.classList.add('hero-split-media-has-background');
+    block.replaceChildren(background, inner);
+  } else {
+    block.replaceChildren(inner);
+  }
 }

@@ -13,6 +13,12 @@ export default function decorate(block) {
     });
     ul.append(li);
   });
-  ul.querySelectorAll('picture > img').forEach((img) => img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }])));
+  ul.querySelectorAll('picture > img').forEach((img) => {
+    const url = new URL(img.src, window.location.href);
+    // Dynamic Media (Scene7 / AEM delivery) URLs go to the DM-aware renderer
+    const isDynamicMedia = url.pathname.startsWith('/is/image/') || url.hostname.endsWith('.adobeaemcloud.com');
+    if ((url.origin !== window.location.origin && !isDynamicMedia) || /\.svg$/i.test(url.pathname)) return;
+    img.closest('picture').replaceWith(createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]));
+  });
   block.replaceChildren(ul);
 }

@@ -10,9 +10,55 @@
     "structure": "One row per card. Cells: image cell (one picture, or 2-3 pictures as responsive alternatives desktop, tablet, mobile) and text cell (optional eyebrow paragraph, heading, text, CTA links). Authored cell order is kept: put the image cell first for image-on-top, last for image-on-bottom. Cards without an image use a single text cell",
     "description": "Two bento promo cards: eyebrow, H2, text, pill CTA and a large image (Visible+ Pro 50% off; iPhone 18 Pro $480 back)\nTwo bento promo cards: image, H2, text, CTA ($480 off Google & Samsung phones; 15-day free trial)\nTwo bento promo cards: eyebrow, H2, text, CTA, image (NCAA college sports; Back Market)\nTwo cards: Trustpilot score image + H2 + text + 'Read the reviews'; app image + H2 + 'Get the iOS App' / 'Get the Android App'"
   },
-  "options": [],
+  "options": [
+    {
+      "class": "white",
+      "label": "White"
+    },
+    {
+      "class": "navy",
+      "label": "Navy"
+    },
+    {
+      "class": "black",
+      "label": "Black"
+    },
+    {
+      "class": "lavender",
+      "label": "Lavender"
+    },
+    {
+      "class": "dark-blue",
+      "label": "Dark blue"
+    },
+    {
+      "class": "blue",
+      "label": "Blue"
+    },
+    {
+      "class": "centered",
+      "label": "Centered"
+    },
+    {
+      "class": "mobile-image-bottom",
+      "label": "Mobile image bottom"
+    },
+    {
+      "class": "three-up",
+      "label": "Three up"
+    }
+  ],
   "memberVariantIds": [],
   "sourceUrl": "https://www.visible.com/m/home",
-  "usage": "Pairs of promotional tiles (device offers, partner promos, reviews/app tiles).",
+  "usage": {
+    "summary": "Pairs of promotional tiles (device offers, partner promos, reviews/app tiles).",
+    "pagesUsing": [
+      "/m/home",
+      "/m/shop/bring-your-own-device",
+      "/m/deals"
+    ],
+    "reuseCount": 3,
+    "lastUsed": "2026-12-15"
+  },
   "reuseGuidance": "Use for 2-up promo tiles with image + copy. For a single full-width image|text card use columns-media-banner."
 }

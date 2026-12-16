@@ -1,0 +1,30 @@
+{
+  "variantName": "cards",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Grid of cards (optional image cell + text cell) as a list.",
+    "description": "'We're making news' press tiles: award/outlet title, article title, source link."
+  },
+  "contentPattern": {
+    "structure": "One row per card. Cells: optional image cell (picture only) | text cell. With option press: one text cell: bold title (heading or bold paragraph), article title paragraph, source link paragraph.",
+    "description": "Five press tiles on a brand-blue section, three per row with the last row centred."
+  },
+  "options": [
+    {
+      "class": "press",
+      "label": "Press tiles (text only, white)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/about-us",
+  "usage": {
+    "summary": "Press / news tiles (option press).",
+    "pagesUsing": [
+      "/m/about-us"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-15"
+  },
+  "reuseGuidance": "Use for generic image + text cards. Use press for text-only press mentions linking out. For promo tiles use cards-bento."
+}

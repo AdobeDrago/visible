@@ -1,0 +1,167 @@
+.table {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table table {
+  width: 100%;
+  max-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--body-font-size-xs);
+}
+
+@media (width >= 600px) {
+  .table table {
+    font-size: var(--body-font-size-s);
+  }
+}
+
+@media (width >= 900px) {
+  .table table {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+.table table thead tr {
+  border-top: 2px solid #dadada;
+  border-bottom: 2px solid #dadada;
+}
+
+.table table tbody tr {
+  border-bottom: 1px solid #dadada;
+}
+
+.table table th {
+  font-weight: 700;
+}
+
+.table table th,
+.table table td {
+  padding: 0.5em;
+  text-align: left;
+}
+
+.table table th p,
+.table table td p {
+  margin: 0;
+}
+
+.table table td p + p {
+  margin-top: 0.25em;
+}
+
+/* no header variant */
+.table.no-header table tbody tr {
+  border-top: 1px solid #dadada;
+}
+
+/* striped variant */
+.table.striped tbody tr:nth-child(odd) {
+  background-color: var(--light-color);
+}
+
+/* bordered variant */
+.table.bordered table th,
+.table.bordered table td {
+  border: 1px solid #dadada;
+}
+
+/*
+ * comparison option: "us vs them" two-column comparison
+ * (source: visible.com/m/shop/home-internet table.comptable1)
+ */
+.table.comparison {
+  /* full bleed below 768px, like the source (cancels the section gutter) */
+  width: auto;
+  margin-inline: calc(-1 * var(--content-padding, 1rem));
+}
+
+.table.comparison table {
+  border: 1px solid rgb(0 0 0 / 20%);
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: #000;
+  font-size: var(--lead-font-size, 1.125rem);
+  font-weight: 500;
+  line-height: var(--lead-line-height, 1.75rem);
+}
+
+/* stylelint-disable no-descending-specificity */
+.table.comparison table thead tr,
+.table.comparison table tbody tr {
+  border: 0;
+}
+/* stylelint-enable no-descending-specificity */
+
+.table.comparison table th,
+.table.comparison table td {
+  width: 50%;
+  border-bottom: 1px solid rgb(0 0 0 / 20%);
+  vertical-align: middle;
+}
+
+.table.comparison table th {
+  padding: 4rem 1rem;
+  color: #fff;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.table.comparison table th:first-child {
+  background: linear-gradient(94deg, var(--color-cyan, #0ef) 0%, var(--color-brand-blue, #1800ff) 13.3%, var(--color-dark-blue, #0c0172) 125.36%);
+}
+
+.table.comparison table th:last-child {
+  background: linear-gradient(97deg, var(--color-pink, #ff5db6) -2.13%, var(--color-brand-blue, #1800ff) 12.25%, var(--color-brand-blue, #1800ff) 75.78%, var(--color-dark-blue, #0c0172) 117.73%);
+}
+
+.table.comparison table th :is(h1, h2, h3, h4, h5, h6, p) {
+  margin: 0;
+  color: inherit;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.375rem;
+}
+
+.table.comparison table td {
+  padding: 2rem 1rem;
+  text-align: left;
+}
+
+/* our column: light blue; feature text is inset 12px further on the source */
+.table.comparison table td:first-child {
+  padding-left: 1.75rem;
+  background-color: #deecfd;
+}
+
+.table.comparison table td:last-child {
+  padding-right: 2rem;
+  background-color: #fff;
+}
+
+.table.comparison table tbody tr:nth-child(even) td:last-child {
+  background-color: rgb(182 182 182 / 12%);
+}
+
+@media (width >= 768px) {
+  .table.comparison {
+    max-width: min(55.625rem, 100% - 1rem);
+    margin-inline: auto;
+  }
+
+  .table.comparison table th {
+    padding-inline: 2rem;
+  }
+
+  .table.comparison table th :is(h1, h2, h3, h4, h5, h6, p) {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+@media (width >= 1024px) {
+  .table.comparison table th {
+    padding-block: 2rem;
+  }
+}

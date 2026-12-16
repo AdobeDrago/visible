@@ -1,0 +1,98 @@
+.quote blockquote {
+  margin: 0 auto;
+  padding: 0 24px;
+  max-width: 900px;
+}
+
+@media (width >= 900px) {
+  .quote blockquote {
+    padding: 0 32px;
+  }
+}
+
+.quote blockquote .quote-quotation {
+  font-size: 120%;
+}
+
+.quote blockquote .quote-quotation > :first-child {
+  text-indent: -0.5ch;
+}
+
+.quote blockquote .quote-quotation > :first-child::before,
+.quote blockquote .quote-quotation > :last-child::after {
+  line-height: 0;
+}
+
+.quote blockquote .quote-quotation > :first-child::before {
+  content: "“";
+}
+
+.quote blockquote .quote-quotation > :last-child::after {
+  content: "”";
+}
+
+.quote blockquote .quote-attribution {
+  text-align: right;
+}
+
+.quote blockquote .quote-attribution > :first-child::before {
+  content: "—";
+  padding-right: 0.5ch;
+}
+
+/*
+ * Visible: press quote (source visible.com/m/about-us, NYT quote under "We're making news").
+ * Attribution shown first as a large title, quotation below in medium weight, centred in a
+ * 712px column, colour from the section. Authors type the quotation marks, so no generated
+ * quotes or dash.
+ */
+:where(body.visible) .quote blockquote {
+  display: flex;
+  flex-direction: column;
+  max-width: 44.5rem;
+  margin: 0 auto;
+  padding: 0;
+  color: inherit;
+  text-align: center;
+}
+
+:where(body.visible) .quote blockquote :is(.quote-quotation, .quote-attribution) p {
+  margin: 0;
+}
+
+:where(body.visible) .quote blockquote .quote-quotation {
+  margin: 1.875rem 0 1.125rem;
+  font-size: var(--lead-font-size);
+  font-weight: 500;
+  line-height: var(--lead-line-height);
+}
+
+:where(body.visible) .quote blockquote .quote-attribution {
+  order: -1;
+  margin-top: 1.875rem;
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl);
+  font-weight: 700;
+  line-height: var(--heading-line-height-xl);
+  text-align: center;
+}
+
+:where(body.visible) .quote blockquote .quote-quotation > :first-child {
+  text-indent: 0;
+}
+
+:where(body.visible) .quote blockquote .quote-quotation > :first-child::before,
+:where(body.visible) .quote blockquote .quote-quotation > :last-child::after,
+:where(body.visible) .quote blockquote .quote-attribution > :first-child::before {
+  content: none;
+}
+
+@media (width >= 768px) {
+  :where(body.visible) .quote blockquote .quote-quotation {
+    margin: 3rem 0 1.5rem;
+  }
+
+  :where(body.visible) .quote blockquote .quote-attribution {
+    margin-top: 3rem;
+  }
+}
