@@ -1,0 +1,91 @@
+name: DragoScore
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 7 * * *'
+
+permissions:
+  contents: read
+
+# Serialize scheduled, manual and push audits for the same ref.
+concurrency:
+  group: visible-dragoscore-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.event_name != 'push' || !github.event.deleted
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HUSKY: '0'
+      DRAGOSCORE_BRANCH: ${{ github.event_name == 'push' && github.ref_name || 'main' }}
+    outputs:
+      score_uploaded: ${{ steps.score_report.outcome }}
+      audited_sha: ${{ steps.site.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: scorer
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        id: site
+        with:
+          ref: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && github.sha || 'main' }}
+          path: site
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            scorer/package-lock.json
+            site/package-lock.json
+      - run: npm ci
+        working-directory: scorer
+      - run: npm ci --ignore-scripts
+        working-directory: site
+      - run: npx --no-install playwright-core install --with-deps chromium --only-shell
+        working-directory: scorer
+      - run: npm run test:dragoscore
+        working-directory: scorer
+      - name: Compare ${{ env.DRAGOSCORE_BRANCH }} preview with Visible production
+        id: collect
+        working-directory: scorer
+        env:
+          DRAGOSCORE_SITE_SHA: ${{ steps.site.outputs.commit }}
+        run: npm run dragoscore -- ../site "$RUNNER_TEMP/dragoscore.json" "$RUNNER_TEMP/visuals"
+      - uses: actions/upload-artifact@v4
+        id: score_report
+        with:
+          name: dragoscore
+          path: ${{ runner.temp }}/dragoscore.json
+          if-no-files-found: error
+
+      - name: Link the scoring report
+        env:
+          ARTIFACT_URL: ${{ steps.score_report.outputs.artifact-url }}
+        run: echo "[Download the DragoScore JSON report]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Compare live and preview screenshots
+        id: visual
+        continue-on-error: true
+        if: ${{ !cancelled() && steps.collect.outputs.visual_ready == 'true' }}
+        working-directory: scorer
+        run: npm run dragoscore:visual -- "$RUNNER_TEMP/visuals/audit.json" "$RUNNER_TEMP/visuals"
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.visual.outcome != 'skipped' }}
+        id: screenshots
+        with:
+          name: dragoscore-visuals
+          path: ${{ runner.temp }}/visuals
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
+      - name: Link the screenshot report
+        if: ${{ !cancelled() && steps.screenshots.outcome == 'success' }}
+        env:
+          ARTIFACT_URL: ${{ steps.screenshots.outputs.artifact-url }}
+        run: echo "[Download the screenshots and visual report]($ARTIFACT_URL). Extract the archive and open \`index.html\`." >> "$GITHUB_STEP_SUMMARY"
