@@ -52,3 +52,9 @@ jobs:
         run: npm run check:pr
       - name: Test project checks and workflow configuration
         run: node --test tools/lint/*.test.mjs
+      - name: Drago Standards report
+        if: always()
+        continue-on-error: true
+        run: |
+          node tools/lint/standards-score.mjs --json "$RUNNER_TEMP/standards.json" >> "$GITHUB_STEP_SUMMARY"
+          node tools/lint/standards-score.mjs --notice
