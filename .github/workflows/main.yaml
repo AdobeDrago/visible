@@ -1,14 +1,54 @@
-name: Build
-on: [push]
+name: Code Checks
+on:
+  push:
+    branches-ignore: [badges, dragoscore-results]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0'
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-    - name: Use Node.js 20
-      uses: actions/setup-node@v7
-      with:
-        node-version: 24
-    - run: npm ci
-    - run: npm run lint
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint and project checks
+        run: npm run check
+      - name: Commit messages (push)
+        if: github.event_name == 'push' && !github.event.deleted
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # A first push has no before SHA. Check the branch's full new history.
+            BEFORE=$(git merge-base origin/main "$AFTER" || true)
+          fi
+          if [[ -z "$BEFORE" || "$BEFORE" == "$AFTER" ]]; then
+            npx --no-install commitlint --strict --last
+          else
+            npx --no-install commitlint --strict --from "$BEFORE" --to "$AFTER"
+          fi
+      - name: Commit messages (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npx --no-install commitlint --strict --from "$BASE" --to "$HEAD"
+      - name: PR title, squash header and branch preview link
+        if: github.event_name == 'pull_request'
+        run: npm run check:pr
+      - name: Test project checks and workflow configuration
+        run: node --test tools/lint/*.test.mjs
