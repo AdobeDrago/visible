@@ -2,7 +2,7 @@
 
 The [site manifest](site.mjs) pairs the [Visible home page](https://www.visible.com/m/home) with [its EDS preview](https://main--visible--adobedrago.aem.page/m/home). Add a path when it has an actual migrated page and a matching production reference. Navigation and footer fragments are assessed within pages. EDS live is a publication environment, so using it as the editorial reference would compare the migration with itself.
 
-The [workflow](../../../.github/workflows/dragoscore.yml) checks out the scorer and the audited site separately. It records both revisions and checks the deployed `scripts/scripts.js` hash before and after measurement. Every manifest route must yield a usable preview on both viewports. Missing previews or runtime mismatches stop publication. A manual run from a feature branch can measure `main` with that branch's scorer, but cannot publish.
+The [workflow](../../../.github/workflows/dragoscore.yml) checks out the scorer and the audited site separately. It records both revisions and checks the deployed `scripts/scripts.js` hash before and after measurement. Every manifest route must yield a usable preview on both viewports. Missing previews or runtime mismatches stop publication. During testing, a push to `code-checks` audits that exact commit on its own EDS preview and saves the results as artifacts. A manual run from a feature branch can measure `main` with that branch's scorer, but cannot publish.
 
 ## How the score is calculated
 

@@ -96,13 +96,16 @@ test('only main publication jobs can write, and standards stay advisory', () => 
   assert.equal(soft['continue-on-error'], true);
   assert.equal(checks.jobs.badge['continue-on-error'], true);
   assert.ok('workflow_dispatch' in score.on && score.on.schedule[0].cron);
-  assert.deepEqual(score.on.push.branches, ['main']);
+  assert.deepEqual(score.on.push.branches, ['main', 'code-checks']);
   const { audit } = score.jobs;
   const checkout = audit.steps.find((step) => step.id === 'site');
   assert.match(checkout.with.ref, /github.event_name == 'push'.*github.sha/);
   assert.match(audit.env.DRAGOSCORE_BRANCH, /github.event_name == 'push' && github.ref_name/);
   assert.ok(audit.steps.some((step) => step.run === 'npm run test:dragoscore'));
   assert.ok(audit.steps.some((step) => step.run?.includes('dragoscore:visual')));
+  assert.ok(checks.jobs.checks.steps.some((step) => (
+    step.if?.includes('refs/heads/code-checks') && step.run?.includes('npm run check:pr')
+  )));
   [checks.jobs.badge, score.jobs.publish].forEach((job) => {
     assert.equal(job.permissions.contents, 'write');
     assert.match(job.if, /github\.ref == 'refs\/heads\/main'/);

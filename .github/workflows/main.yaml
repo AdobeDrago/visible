@@ -13,6 +13,9 @@ env:
 
 jobs:
   checks:
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -50,6 +53,24 @@ jobs:
       - name: PR title, squash header and branch preview link
         if: github.event_name == 'pull_request'
         run: npm run check:pr
+      # Temporary push test. A push event itself has no PR title or description.
+      - name: Check open PRs from code-checks
+        if: github.event_name == 'push' && github.ref == 'refs/heads/code-checks' && !github.event.deleted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" --paginate \
+            -f state=open -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" \
+            | jq -c '.[] | {pull_request: {title, body, number, head: {ref: .head.ref}}}' > "$RUNNER_TEMP/prs.jsonl"
+          unset GH_TOKEN
+          if [[ ! -s "$RUNNER_TEMP/prs.jsonl" ]]; then
+            echo "No open PR from code-checks. Only the PR validation tests apply." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          while IFS= read -r event; do
+            printf '%s\n' "$event" > "$RUNNER_TEMP/pr.json"
+            GITHUB_EVENT_PATH="$RUNNER_TEMP/pr.json" npm run check:pr
+          done < "$RUNNER_TEMP/prs.jsonl"
       - name: Test project checks and workflow configuration
         run: node --test tools/lint/*.test.mjs
       - name: Drago Standards report
@@ -58,6 +79,14 @@ jobs:
         run: |
           node tools/lint/standards-score.mjs --json "$RUNNER_TEMP/standards.json" >> "$GITHUB_STEP_SUMMARY"
           node tools/lint/standards-score.mjs --notice
+      - name: Save the test badge payload
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/code-checks' && !github.event.deleted
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: drago-standards
+          path: ${{ runner.temp }}/standards.json
+          if-no-files-found: warn
 
   badge:
     needs: checks

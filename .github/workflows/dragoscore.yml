@@ -1,7 +1,7 @@
 name: DragoScore
 on:
   push:
-    branches: [main]
+    branches: [main, code-checks] # Temporary branch audit for testing.
   workflow_dispatch:
   schedule:
     - cron: '27 7 * * *'

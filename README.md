@@ -54,6 +54,8 @@ For a deliberate exception, name the rule and give a reason on the affected line
 
 [DragoScore](.github/workflows/dragoscore.yml) audits a clean `main` checkout on pushes to `main`, every day at 07:27 UTC and on manual dispatch. The [31 checks and evidence rules](tools/lint/dragoscore/EVIDENCE.md) cover 90 points for EDS capabilities and 5 for page demonstration. Editorial matches contribute the final 5 points. Pixelmatch only illustrates visual differences.
 
+During testing, pushes to `code-checks` also run the full audit against the [branch preview](https://code-checks--visible--adobedrago.aem.page/m/home). The run saves the standards badge payload, score and screenshots as artifacts. It checks any open PR from the branch and leaves the public badges unchanged.
+
 Install Chromium before running browser tests. For a local audit, run the commands from a clean checkout matching `origin/main`. Use a new capture directory for each run.
 
 ```sh
