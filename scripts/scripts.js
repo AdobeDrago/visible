@@ -163,7 +163,7 @@ function linkTextToAlt(linkText) {
 }
 
 function isUrlLike(text) {
-  return /^(https?:)?\/\//i.test((text || '').trim());
+  return /^(?:https?:\/\/|\/\/)/i.test((text || '').trim());
 }
 
 // Alt for every anchor shape: a DA link-image or UE asset field puts it in
@@ -507,7 +507,6 @@ function decorateSectionMetadata(main) {
  * Decorates the main element.
  * @param {Element} main The main element
  */
-// eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);

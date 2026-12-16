@@ -1,4 +1,3 @@
-// eslint-disable-next-line import/no-cycle
 import { createOptimizedPicture } from '../../scripts/scripts.js';
 
 /*
