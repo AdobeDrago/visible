@@ -89,3 +89,22 @@ jobs:
         env:
           ARTIFACT_URL: ${{ steps.screenshots.outputs.artifact-url }}
         run: echo "[Download the screenshots and visual report]($ARTIFACT_URL). Extract the archive and open \`index.html\`." >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    needs: audit
+    if: >-
+      github.ref == 'refs/heads/main' && !cancelled() &&
+      needs.audit.outputs.score_uploaded == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: dragoscore
+          path: ${{ runner.temp }}
+      - name: Publish the latest completed main audit
+        env:
+          AUDITED_SHA: ${{ needs.audit.outputs.audited_sha }}
+        run: bash .github/publish-badge.sh dragoscore
