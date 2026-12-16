@@ -12,6 +12,7 @@ import {
   buildBlock,
   createOptimizedPicture as aemCreateOptimizedPicture,
   readBlockConfig,
+  getMetadata,
   toCamelCase,
   toClassName,
 } from './aem.js';
@@ -342,6 +343,7 @@ function buildDynamicMediaImages(main) {
 // Returning null for non-DM URLs lets the caller fall through to the
 // standard path-only optimization. This is the regression guard for
 // non-DM images on the same page.
+// eslint-disable-next-line no-underscore-dangle
 window.__dmRender__ = (src, alt) => {
   const family = detectDynamicMediaUrl(src);
   if (!family) return null;
@@ -363,7 +365,9 @@ window.__dmRender__ = (src, alt) => {
  * @returns {Element} picture element
  */
 export function createOptimizedPicture(src, alt = '', eager = false, breakpoints = undefined) {
+  // eslint-disable-next-line no-underscore-dangle
   if (typeof window.__dmRender__ === 'function') {
+    // eslint-disable-next-line no-underscore-dangle
     const dmPicture = window.__dmRender__(src, alt);
     if (dmPicture) {
       if (eager) dmPicture.querySelector('img')?.setAttribute('loading', 'eager');
@@ -508,6 +512,57 @@ function decorateSectionMetadata(main) {
  * @param {Element} main The main element
  */
 // eslint-disable-next-line import/prefer-default-export
+/**
+ * Marks default-content roles that CSS would otherwise need sibling selectors for
+ * (those break in the DA quick-edit canvas, which wraps each editable element):
+ * `p.lead` = short paragraph (up to 300 characters, not all bold) right after an h1/h2,
+ * `p.footnote` = small print that starts with its marker (`<p><sup>N</sup>…`, also bold),
+ * `p.footnote-continued` = a footnote that follows another footnote, `p.link-row` = a paragraph
+ * of two or more plain text links and nothing else (e.g. blog category links), shown as a row.
+ * `.long-form` marks a run of running text (legal copy, articles: 3+ headings or 3+ paragraphs
+ * over 120 characters); it gets no lead paragraphs and a smaller heading scale.
+ * @param {Element} main The container element
+ */
+function decorateDefaultContentRoles(main) {
+  const firstNode = (el) => [...el.childNodes]
+    .find((n) => n.nodeType !== 3 || n.textContent.trim());
+  const isFootnote = (el) => {
+    if (el?.tagName !== 'P') return false;
+    const first = firstNode(el);
+    return first?.nodeName === 'SUP'
+      || (first?.nodeName === 'STRONG' && firstNode(first)?.nodeName === 'SUP');
+  };
+  const isAllBold = (el) => el.children.length === 1 && el.firstElementChild.tagName === 'STRONG'
+    && el.textContent.trim() === el.firstElementChild.textContent.trim();
+  const isLongForm = (wrapper) => {
+    const kids = [...wrapper.children];
+    return kids.filter((el) => /^H[1-6]$/.test(el.tagName)).length > 2
+      || kids.filter((el) => el.tagName === 'P' && !isFootnote(el)
+        && el.textContent.trim().length > 120).length > 2;
+  };
+  const isLinkRow = (el) => {
+    if (el.tagName !== 'P' || el.querySelector('picture, img, strong, em, .button')) return false;
+    const links = [...el.querySelectorAll('a[href]')];
+    const linkText = links.map((a) => a.textContent).join('');
+    return links.length > 1 && el.textContent.replace(/[\s|·•]/g, '') === linkText.replace(/\s/g, '');
+  };
+  // page title: the h1 that opens the page (legal, sitemap, compare pages)
+  main.querySelector(':scope > .section:first-child > .default-content-wrapper:first-child > h1:first-child')
+    ?.classList.add('page-title');
+  main.querySelectorAll('.default-content-wrapper').forEach((wrapper) => {
+    const longForm = isLongForm(wrapper);
+    if (longForm) wrapper.classList.add('long-form');
+    [...wrapper.children].forEach((el) => {
+      const prev = el.previousElementSibling;
+      if (!longForm && el.tagName === 'P' && /^H[12]$/.test(prev?.tagName || '')
+        && el.textContent.trim().length <= 300 && !isAllBold(el)) el.classList.add('lead');
+      if (isFootnote(el)) el.classList.add('footnote');
+      if (isFootnote(el) && isFootnote(prev)) el.classList.add('footnote-continued');
+      if (isLinkRow(el)) el.classList.add('link-row');
+    });
+  });
+}
+
 export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
@@ -515,6 +570,7 @@ export function decorateMain(main) {
   decorateSectionMetadata(main);
   decorateBlocks(main);
   decorateButtons(main);
+  decorateDefaultContentRoles(main);
 }
 
 /**
@@ -542,6 +598,37 @@ async function loadEager(doc) {
 }
 
 /**
+ * Adds Article JSON-LD (BlogPosting) when the page has `Publication Date` metadata.
+ * Author "Visible" (or none) is the Visible organization; otherwise a person.
+ */
+function addArticleJsonLd() {
+  const published = getMetadata('publication-date');
+  if (!published || Number.isNaN(Date.parse(published))
+    || document.head.querySelector('script[data-jsonld="article"]')) return;
+  const visible = { '@type': 'Organization', name: 'Visible', url: 'https://www.visible.com' };
+  const author = getMetadata('author');
+  const image = getMetadata('og:image');
+  const canonical = document.querySelector('link[rel="canonical"]')?.href
+    || `${window.location.origin}${window.location.pathname}`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: document.querySelector('main h1')?.textContent.trim() || getMetadata('og:title'),
+    description: getMetadata('description') || undefined,
+    image: image ? new URL(image, window.location.href).href : undefined,
+    datePublished: published,
+    author: !author || /^visible$/i.test(author) ? visible : { '@type': 'Person', name: author },
+    publisher: visible,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  };
+  const script = document.createElement('script');
+  script.type = 'application/ld+json';
+  script.dataset.jsonld = 'article';
+  script.textContent = JSON.stringify(data);
+  document.head.append(script);
+}
+
+/**
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
@@ -559,6 +646,13 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+
+  try {
+    addArticleJsonLd();
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.error('Article JSON-LD failed', e);
+  }
 }
 
 /**
