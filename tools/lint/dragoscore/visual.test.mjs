@@ -66,7 +66,7 @@ test('the archive links both screenshots and a pixel diff without changing the a
     assert.ok(html.includes(`href="${audit.preview}/m/home"`));
     const summary = await readFile(join(dir, 'summary.md'), 'utf8');
     assert.ok(summary.includes('code-checks@abc123'));
-    assert.ok(summary.includes(`[EDS](${audit.preview}/m/home)`));
+    assert.ok(summary.includes(`[EDS preview](${audit.preview}/m/home)`));
     ['live', 'preview', 'diff'].forEach((name) => assert.ok(html.includes(`href="${name}/${file}"`)));
     assert.equal(PNG.sync.read(await readFile(join(dir, 'diff', file))).width, 20);
   } finally {
@@ -95,7 +95,7 @@ test('missing screenshots produce a report and a successful visual step', async 
     assert.equal(mobileHome.liveUrl, 'https://www.visible.com/m/home');
     assert.equal(mobileHome.previewUrl, 'https://main--visible--adobedrago.aem.page/m/home');
     const summary = await readFile(join(dir, 'summary.md'), 'utf8');
-    assert.ok(summary.includes(`[Live](${mobileHome.liveUrl}) · [EDS](${mobileHome.previewUrl})`));
+    assert.ok(summary.includes(`[Production](${mobileHome.liveUrl}) · [EDS preview](${mobileHome.previewUrl})`));
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

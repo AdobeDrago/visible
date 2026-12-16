@@ -66,7 +66,19 @@ export async function verifyRuntime(api, expectedHash, retries = 0, wait = delay
     await verifyRuntime(api, expectedHash, retries - 1, wait);
     return;
   }
-  throw Error(`The deployed ${branch} runtime does not match the audited checkout. Retry after preview updates.`);
+  throw Error(`The deployed runtime at ${preview} does not match the audited checkout. Retry after deployment.`);
+}
+
+// A site revision predating Code Checks must earn no credit for the scorer's own checks.
+export function checkSite(root) {
+  const { scripts } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+  if (!scripts?.check) {
+    process.stderr.write('The audited checkout has no npm run check script. No project check credit.\n');
+    return false;
+  }
+  const lint = spawnSync('npm', ['run', 'check'], { cwd: root, stdio: 'inherit' });
+  if (lint.error || lint.status === null) throw Error('Could not run the project checks');
+  return lint.status === 0;
 }
 
 async function main() {
@@ -78,8 +90,7 @@ async function main() {
   const commit = git('rev-parse', 'HEAD');
   const expected = process.env.DRAGOSCORE_SITE_SHA || git('rev-parse', `refs/remotes/origin/${branch}`);
   if (commit !== expected) throw Error(`The audited checkout must match the selected ${branch} commit`);
-  const lint = spawnSync('npm', ['run', 'check'], { cwd: root, stdio: 'inherit' });
-  if (lint.error || lint.status === null) throw Error('Could not run the project checks');
+  const qualityCheckPassed = checkSite(root);
   const runtimeSha256 = hash(readFileSync(join(root, 'scripts/scripts.js')));
   let capture;
   if (captureDir) {
@@ -99,13 +110,13 @@ async function main() {
     // Limit load on the live and preview sites to one route pair at a time.
     for (let i = 0; i < routes.length; i += 1) {
       const route = routes[i];
-      process.stdout.write(`Auditing ${route}\n`);
+      process.stdout.write(`Auditing ${preview}${route} against ${live}${route}\n`);
       try {
         // eslint-disable-next-line no-await-in-loop
         const page = await inspectRoute(browser, liveContext, route, capture);
         pages.push(page);
         Object.entries(page.unavailable).forEach(([viewport, reason]) => {
-          process.stderr.write(`Live ${viewport} unavailable for ${route}: ${reason}\n`);
+          process.stderr.write(`Production ${viewport} unavailable for ${route}: ${reason}\n`);
         });
       } catch (error) {
         if (!capture) throw error;
@@ -126,7 +137,7 @@ async function main() {
       scorerCommit: process.env.GITHUB_SHA,
       runtimeSha256,
       chromium: browser.version(),
-      qualityCheckPassed: lint.status === 0,
+      qualityCheckPassed,
       workflowRun: process.env.GITHUB_RUN_ID
         ? `https://github.com/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}` : null,
     };
@@ -139,7 +150,7 @@ async function main() {
     }
     const missed = Object.keys(failures);
     if (missed.length) throw Error(`Incomplete site audit. Missing routes: ${missed.join(', ')}`);
-    const report = buildReport(root, pages, lint.status === 0, provenance, libraries);
+    const report = buildReport(root, pages, qualityCheckPassed, provenance, libraries);
     // A failed or interrupted audit must leave an existing result intact.
     const temp = `${output}.${process.pid}.tmp`;
     writeFileSync(temp, `${JSON.stringify(report, null, 2)}\n`);

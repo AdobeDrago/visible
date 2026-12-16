@@ -15,9 +15,9 @@ export default function renderSummary(report) {
   const lines = [
     `## DragoScore ${report.score}/${report.scoreMaximum}`,
     '',
-    `Audited \`${branch}@${commit.slice(0, 12)}\` across ${routes.length} preview route${routes.length === 1 ? '' : 's'}. Live comparisons completed on ${coverage.desktop}/${coverage.total} desktop and ${coverage.mobile}/${coverage.total} mobile routes.`,
+    `Audited \`${branch}@${commit.slice(0, 12)}\` on ${report.preview} against ${report.reference}. Production comparisons completed on ${coverage.desktop}/${coverage.total} desktop and ${coverage.mobile}/${coverage.total} mobile routes.`,
     ...(coverage.desktop < coverage.total || coverage.mobile < coverage.total
-      ? ['The `*` on the badge means some live comparisons were unavailable.'] : []),
+      ? ['The `*` on the badge means some production comparisons were unavailable.'] : []),
     ...(report.editorialMatching === null ? ['The 5 editorial points are unavailable. The subtotal covers EDS capability and page demonstration.'] : []),
     '',
     '| Component | Points earned | Available |',
@@ -26,7 +26,7 @@ export default function renderSummary(report) {
     `| Page demonstration | ${report.pageDemonstration} | 5 |`,
     `| Editorial matching | ${report.editorialMatching ?? 'Unavailable'} | 5 |`,
     '',
-    '### Preview measurements',
+    '### EDS preview measurements',
     '',
     'Page load times use Chromium navigation loadEventEnd. Mobile uses the same network as desktop.',
     '',
@@ -76,7 +76,7 @@ export default function renderSummary(report) {
       lines.push(
         '<details><summary>Library sheets and template starters checked</summary>',
         '',
-        '| Preview sheet | HTTP | Nonempty rows |',
+        '| EDS sheet | HTTP | Nonempty rows |',
         '| --- | --- | ---: |',
       );
       sheets.forEach((sheet) => {
@@ -107,11 +107,11 @@ export default function renderSummary(report) {
   if (unavailable.length) {
     const reason = (message) => message?.match(/^HTTP \d{3}/)?.[0] || (message ? 'Unavailable' : 'OK');
     lines.push(
-      '### Live references unavailable',
+      '### Production references unavailable',
       '',
-      'Only measured routes count toward live comparisons. The JSON report includes the requested and final URLs for HTTP errors.',
+      'Only measured routes count toward production comparisons. The JSON report includes the requested and final URLs for HTTP errors.',
       '',
-      '| Route | Live desktop | Live mobile |',
+      '| Route | Production desktop | Production mobile |',
       '| --- | --- | --- |',
       ...unavailable.map((page) => `| \`${page.route}\` | ${reason(page.unavailable.desktop)} | ${reason(page.unavailable.mobile)} |`),
       '',
@@ -120,9 +120,9 @@ export default function renderSummary(report) {
   lines.push(
     '### Editorial matching by route',
     '',
-    'Editorial matching uses the desktop routes with a live reference. Matching headings account for 2 points and matching three-word phrases account for 3.',
+    'Editorial matching uses the desktop routes with a production reference. Matching headings account for 2 points and matching three-word phrases account for 3.',
     '',
-    '| Route | Live H1/H2 headings matched | Live phrases matched |',
+    '| Route | Production H1/H2 headings matched | Production phrases matched |',
     '| --- | ---: | ---: |',
     ...routes.map(({ route, editorial: page }) => (page
       ? `| \`${route}\` | ${page.headingsMatched}/${page.headingsTotal} | ${page.phrasesMatched}/${page.phrasesTotal} |`

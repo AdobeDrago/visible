@@ -16,12 +16,13 @@ concurrency:
 
 jobs:
   audit:
+    name: Compare the main EDS preview with Visible production
     if: github.event_name != 'push' || !github.event.deleted
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
       HUSKY: '0'
-      DRAGOSCORE_BRANCH: ${{ github.event_name == 'push' && github.ref_name || 'main' }}
+      DRAGOSCORE_BRANCH: main
     outputs:
       score_uploaded: ${{ steps.score_report.outcome }}
       audited_sha: ${{ steps.site.outputs.commit }}
@@ -33,7 +34,7 @@ jobs:
       - uses: actions/checkout@v7
         id: site
         with:
-          ref: ${{ (github.event_name == 'push' || github.ref == 'refs/heads/main') && github.sha || 'main' }}
+          ref: ${{ github.ref == 'refs/heads/main' && github.sha || 'main' }}
           path: site
           persist-credentials: false
       - uses: actions/setup-node@v7
@@ -51,7 +52,7 @@ jobs:
         working-directory: scorer
       - run: npm run test:dragoscore
         working-directory: scorer
-      - name: Compare ${{ env.DRAGOSCORE_BRANCH }} preview with Visible production
+      - name: Measure desktop and mobile against Visible production
         id: collect
         working-directory: scorer
         env:
@@ -69,7 +70,7 @@ jobs:
           ARTIFACT_URL: ${{ steps.score_report.outputs.artifact-url }}
         run: echo "[Download the DragoScore JSON report]($ARTIFACT_URL)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Compare live and preview screenshots
+      - name: Compare production and EDS screenshots
         id: visual
         continue-on-error: true
         if: ${{ !cancelled() && steps.collect.outputs.visual_ready == 'true' }}

@@ -91,9 +91,9 @@ async function writeReports(output, audit, comparisons) {
   }, null, 2)}\n`);
   const rows = comparisons.map((c) => {
     const links = c.unavailable ? '<td colspan="3">See audit.json or the capture error in the archive</td>'
-      : `<td><a href="live/${c.file}">Live</a></td><td><a href="preview/${c.file}">Preview</a></td><td><a href="diff/${c.file}">Diff</a></td>`;
+      : `<td><a href="live/${c.file}">Production</a></td><td><a href="preview/${c.file}">EDS preview</a></td><td><a href="diff/${c.file}">Diff</a></td>`;
     const percent = c.unavailable ? 'Unavailable' : `${c.changedPercent.toFixed(2)}%`;
-    return `<tr><td>${c.route}<br><a href="${c.liveUrl}">Live page</a> · <a href="${c.previewUrl}">EDS preview</a></td><td>${c.viewport}</td><td>${percent}</td>${links}</tr>`;
+    return `<tr><td>${c.route}<br><a href="${c.liveUrl}">Production</a> · <a href="${c.previewUrl}">EDS preview</a></td><td>${c.viewport}</td><td>${percent}</td>${links}</tr>`;
   });
   await writeFile(join(output, 'index.html'), `<!doctype html><html lang="en"><meta charset="utf-8">
 <title>Visible visual comparisons</title><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,7 +111,7 @@ async function writeReports(output, audit, comparisons) {
       ...routes.map((route) => {
         const pairs = comparisons.filter((c) => c.route === route);
         const values = pairs.map((c) => (c.unavailable ? 'Unavailable' : `${c.changedPercent.toFixed(2)}%`));
-        const links = `[Live](${pairs[0].liveUrl}) · [EDS](${pairs[0].previewUrl})`;
+        const links = `[Production](${pairs[0].liveUrl}) · [EDS preview](${pairs[0].previewUrl})`;
         return `| ${route} | ${links} | ${values[0]} | ${values[1]} |`;
       }),
       '',

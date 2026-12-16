@@ -1,8 +1,10 @@
 # Visible DragoScore v2
 
-The [site manifest](site.mjs) pairs the [Visible home page](https://www.visible.com/m/home) with [its EDS preview](https://main--visible--adobedrago.aem.page/m/home). Add a path when it has an actual migrated page and a matching production reference. Navigation and footer fragments are assessed within pages. EDS live is a publication environment, so using it as the editorial reference would compare the migration with itself.
+The [site manifest](site.mjs) pairs the [EDS preview](https://main--visible--adobedrago.aem.page/m/home) with the [Visible production home page](https://www.visible.com/m/home). Only the preview audit on `main` can update the public badge.
 
-The [workflow](../../../.github/workflows/dragoscore.yml) checks out the scorer and the audited site separately. It records both revisions and checks the deployed `scripts/scripts.js` hash before and after measurement. Every manifest route must yield a usable preview on both viewports. Missing previews or runtime mismatches stop publication. During testing, a push to `code-checks` audits that exact commit on its own EDS preview and saves the results as artifacts. A manual run from a feature branch can measure `main` with that branch's scorer, but cannot publish.
+The [workflow](../../../.github/workflows/dragoscore.yml) runs the triggering revision's scorer against a separate clean checkout of `main`. It records both revisions and checks the deployed `scripts/scripts.js` hash before and after measurement. A missing `npm run check` script in the audited checkout earns no credit for passing project checks. Every manifest route must yield usable EDS content on both viewports. Missing previews or runtime mismatches invalidate the audit.
+
+Add a path when it has an actual migrated page and a matching production reference. Navigation and footer fragments are assessed within pages.
 
 ## How the score is calculated
 

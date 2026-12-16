@@ -64,7 +64,7 @@ test('README badge sources match the workflow filenames, generated branches and 
   const badges = [...text('README.md').matchAll(/\[!\[([^\]]+)\]\(([^)]+)\)\]\(([^)]+)\)/g)]
     .map(([, name, image, link]) => ({ name, image: new URL(image), link: new URL(link) }));
   assert.deepEqual(badges.map((b) => b.name), [
-    'Code Checks', 'Drago Standards', 'DragoScore', 'Conventional Commits 1.0.0',
+    'Code Checks', 'Drago | Standards', 'DragoScore', 'Conventional Commits 1.0.0',
   ]);
   const repo = 'AdobeDrago/visible';
   const [code, standards, score, commits] = badges;
@@ -73,6 +73,7 @@ test('README badge sources match the workflow filenames, generated branches and 
   assert.equal(code.image.searchParams.get('branch'), 'main');
   assert.equal(code.image.searchParams.get('event'), 'push');
   assert.equal(standards.image.pathname, '/endpoint');
+  assert.equal(standards.image.searchParams.get('label'), 'Drago | Standards');
   assert.equal(score.image.pathname, '/badge/dynamic/json');
   const raw = `https://raw.githubusercontent.com/${repo}`;
   assert.equal(standards.image.searchParams.get('url'), `${raw}/badges/standards.json`);
@@ -99,8 +100,14 @@ test('only main publication jobs can write, and standards stay advisory', () => 
   assert.deepEqual(score.on.push.branches, ['main', 'code-checks']);
   const { audit } = score.jobs;
   const checkout = audit.steps.find((step) => step.id === 'site');
-  assert.match(checkout.with.ref, /github.event_name == 'push'.*github.sha/);
-  assert.match(audit.env.DRAGOSCORE_BRANCH, /github.event_name == 'push' && github.ref_name/);
+  assert.match(checkout.with.ref, /github.ref == 'refs\/heads\/main' && github.sha \|\| 'main'/);
+  assert.equal(audit.env.DRAGOSCORE_BRANCH, 'main');
+  assert.equal(audit.strategy?.matrix, undefined);
+  assert.equal(audit.steps.filter((step) => step.run?.startsWith('npm run dragoscore --')).length, 1);
+  const names = audit.steps.filter((step) => step.uses?.startsWith('actions/upload-artifact'))
+    .map((step) => step.with.name);
+  assert.deepEqual(names, ['dragoscore', 'dragoscore-visuals']);
+  assert.equal(score.jobs.publish.steps.find((step) => step.uses?.startsWith('actions/download-artifact')).with.name, 'dragoscore');
   assert.ok(audit.steps.some((step) => step.run === 'npm run test:dragoscore'));
   assert.ok(audit.steps.some((step) => step.run?.includes('dragoscore:visual')));
   assert.ok(checks.jobs.checks.steps.some((step) => (

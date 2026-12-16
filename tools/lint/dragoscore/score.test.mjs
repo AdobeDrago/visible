@@ -9,7 +9,7 @@ import test from 'node:test';
 import {
   branch, live, preview, routes, routeUrl,
 } from './site.mjs';
-import buildReport, { verifyRuntime } from './run.mjs';
+import buildReport, { checkSite, verifyRuntime } from './run.mjs';
 import { comparePage, performanceBudgetCheck } from './score.mjs';
 import renderSummary from './summary.mjs';
 
@@ -122,6 +122,8 @@ test('run summary shows the score, evidence and route comparisons from this audi
   assert.equal(report.badgeMessage, `${Math.round(report.score)}/100`);
   assert.ok(summary.includes(`## DragoScore ${report.score}/100`));
   assert.equal(report.branch, branch);
+  assert.equal(report.reference, 'https://www.visible.com');
+  assert.ok(summary.includes('EDS preview measurements'));
   assert.equal(report.preview, preview);
   assert.ok(summary.includes(`${branch}@0123456789ab`));
   assert.ok(summary.includes(`[${routes[0]}](<${preview}${routes[0]}>) | 650 ms | 650 ms | Yes |`));
@@ -174,6 +176,13 @@ test('live denials preserve all preview routes and use only measured editorial e
   assert.ok(Number.isFinite(blocked.score));
   assert.equal(blocked.badgeMessage, `${Math.round(blocked.score)}/95*`);
   assert.match(renderSummary(blocked), /Editorial matching \| Unavailable/);
+});
+
+test('an older site checkout cannot borrow the scorer checkout’s project checks', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'visible-checks-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, 'package.json'), JSON.stringify({ scripts: { lint: 'eslint .' } }));
+  assert.equal(checkSite(root), false);
 });
 
 test('every check has an attainable denominator and workflow scoring excludes skill settings', () => {
