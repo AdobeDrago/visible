@@ -48,6 +48,16 @@ function decorateText(cell) {
       if (!a.classList.contains('button')) a.classList.add('button', 'primary');
     });
   });
+  // a plain text paragraph right after a CTA (blog teaser date) sits beside it from 768px
+  cell.querySelectorAll(':scope > p.cards-bento-cta').forEach((cta) => {
+    const note = cta.nextElementSibling;
+    if (note?.tagName !== 'P' || note.querySelector('a, picture') || !note.textContent.trim()) return;
+    const row = document.createElement('div');
+    row.className = 'cards-bento-cta-row';
+    cta.before(row);
+    note.classList.add('cards-bento-cta-note');
+    row.append(cta, note);
+  });
 }
 
 function cardThemes(block) {

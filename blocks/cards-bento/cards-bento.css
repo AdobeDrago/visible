@@ -152,6 +152,25 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
   outline-color: var(--color-white);
 }
 
+/* CTA + note row (blog teaser "Read more" + date; set by cards-bento.js): stacked on mobile */
+.cards-bento .cards-bento-cta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 2.5rem 0 1.25rem;
+}
+
+.cards-bento .cards-bento-card-body .cards-bento-cta-row p.cards-bento-cta {
+  margin: 0;
+}
+
+.cards-bento .cards-bento-card-body .cards-bento-cta-row p.cards-bento-cta-note {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5rem;
+}
+
 /* option: centered text */
 .cards-bento.centered .cards-bento-card-body {
   text-align: center;
@@ -234,6 +253,17 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
     justify-content: center;
   }
 
+  /* source: the date sits beside the button, 20px apart (24px from 1024px) */
+  .cards-bento .cards-bento-cta-row {
+    flex-flow: row wrap;
+    align-items: center;
+    margin: 1rem 0 0;
+  }
+
+  .cards-bento.centered .cards-bento-cta-row {
+    justify-content: center;
+  }
+
   .cards-bento .cards-bento-image-mobile {
     display: none;
   }
@@ -277,6 +307,10 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
     gap: 24px;
   }
 
+  .cards-bento .cards-bento-cta-row {
+    gap: 1.5rem;
+  }
+
   /* image and text share the spare height; the image stays at its edge */
   .cards-bento .cards-bento-card-image {
     flex: 1 1 auto;
@@ -300,3 +334,51 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
     flex: 0 0 auto;
   }
 }
+
+/* stylelint-disable no-descending-specificity */
+
+/*
+ * blog teasers (cards with a CTA + date row): no frame, the picture fills the tile width at
+ * its own ratio with rounded corners, outlined "Read more" (source /m/blog .blog-card).
+ */
+.cards-bento .cards-bento-card:has(.cards-bento-cta-row) {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+
+.cards-bento .cards-bento-card:has(.cards-bento-cta-row) .cards-bento-card-image picture {
+  width: 100%;
+}
+
+.cards-bento .cards-bento-card:has(.cards-bento-cta-row) .cards-bento-card-image img {
+  border-radius: 1rem;
+}
+
+main .cards-bento .cards-bento-cta-row a.button:any-link,
+main .cards-bento .cards-bento-cta-row a.button:any-link:is(:hover, :focus-visible) {
+  border: 1px solid var(--color-brand-blue);
+  background-color: transparent;
+  color: var(--color-brand-blue);
+}
+
+/* quote tiles (no heading, /connectionprotection testimonials): the picture is an 80px icon */
+.cards-bento .cards-bento-card:not(:has(h1, h2, h3, h4, h5, h6)) .cards-bento-card-image {
+  padding: 2rem 1.5rem 0;
+}
+
+.cards-bento .cards-bento-card:not(:has(h1, h2, h3, h4, h5, h6)) .cards-bento-card-image img {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+
+.cards-bento .cards-bento-card:not(:has(h1, h2, h3, h4, h5, h6)) .cards-bento-card-body {
+  justify-content: flex-start;
+}
+
+.cards-bento .cards-bento-card:not(:has(h1, h2, h3, h4, h5, h6)) .cards-bento-card-body p {
+  font-size: var(--heading-font-size-s);
+  line-height: var(--heading-line-height-s);
+}
+/* stylelint-enable no-descending-specificity */

@@ -30,6 +30,11 @@
     flex: 1;
     order: unset;
   }
+
+  /* three or more columns of lists (country lists, sitemap link groups): tops aligned */
+  .columns:not(.app-qr, .columns-1-cols, .columns-2-cols) > div {
+    align-items: flex-start;
+  }
 }
 
 /*
@@ -137,34 +142,34 @@
  *   .split-banner): stacked cards < 768px, picture | text 768-1023px, two columns from 1024px.
  * - text columns: cells with only a heading and copy (/m/plans/coverage 4G / 5G explainer).
  */
-:where(body.visible) .columns:not(.app-qr) > div > div :is(h2, h3, h4, h5, h6) {
+.columns:not(.app-qr) > div > div :is(h2, h3, h4, h5, h6) {
   margin: 0;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > div h2 {
+.columns:not(.app-qr) > div > div h2 {
   font-size: 1.875rem;
   line-height: 2.375rem;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > div :is(h3, h4) {
+.columns:not(.app-qr) > div > div :is(h3, h4) {
   font-size: var(--heading-font-size-l);
   line-height: var(--heading-line-height-l);
 }
 
 /* text columns: lead-size copy (18/28 -> 24/32, medium), 32px -> 40px under the heading */
-:where(body.visible) .columns:not(.app-qr, :has(picture)) {
+.columns:not(.app-qr, :has(picture)) {
   margin: 3.875rem 0 2.5rem;
 }
 
-:where(body.visible) .columns:not(.app-qr, :has(picture)) > div {
+.columns:not(.app-qr, :has(picture)) > div {
   gap: 2rem;
 }
 
-:where(body.visible) .columns:not(.app-qr, :has(picture)) > div > div :is(h2, h3, h4, h5, h6) {
+.columns:not(.app-qr, :has(picture)) > div > div :is(h2, h3, h4, h5, h6) {
   margin-bottom: 2rem;
 }
 
-:where(body.visible) .columns:not(.app-qr, :has(picture)) p {
+.columns:not(.app-qr, :has(picture)) p {
   margin: 0;
   font-size: var(--lead-font-size);
   font-weight: 500;
@@ -172,32 +177,32 @@
 }
 
 /* media steps */
-:where(body.visible) .columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
+.columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
   gap: 1.5rem;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
+.columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
   padding-bottom: 2rem;
   color: var(--heading-color);
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) p:has(picture) {
+.columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) p:has(picture) {
   margin: 0;
   line-height: 0;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) img {
+.columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 1rem;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
+.columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
   padding-inline: 1rem;
 }
 
-:where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
+.columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
   margin: 2.625rem 0 0;
   padding-inline: calc(1rem + 2.5rem) 1rem;
   font-size: 1.125rem;
@@ -206,35 +211,35 @@
 }
 
 @media (width >= 768px) {
-  :where(body.visible) .columns:not(.app-qr) > div > div h2 {
+  .columns:not(.app-qr) > div > div h2 {
     font-size: 2.25rem;
     line-height: 2.75rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr, :has(picture)) {
+  .columns:not(.app-qr, :has(picture)) {
     margin: 4.75rem 0 3rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr, :has(picture)) > div {
+  .columns:not(.app-qr, :has(picture)) > div {
     flex-direction: row;
     gap: 3rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr, :has(picture)) > div > div {
+  .columns:not(.app-qr, :has(picture)) > div > div {
     flex: 1;
   }
 
-  :where(body.visible) .columns:not(.app-qr, :has(picture)) > div > div :is(h2, h3, h4, h5, h6) {
+  .columns:not(.app-qr, :has(picture)) > div > div :is(h2, h3, h4, h5, h6) {
     margin-bottom: 2.5rem;
   }
 
   /* media steps, tablet: picture left (vertically centred), text right */
-  :where(body.visible) .columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
+  .columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
     flex-direction: column;
     align-items: stretch;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
     display: grid;
     grid-template-columns: 1fr 1fr;
     grid-auto-rows: min-content;
@@ -242,51 +247,51 @@
     padding-bottom: 4rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) > * {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) > * {
     grid-column: 2;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) > :has(picture) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) > :has(picture) {
     grid-column: 1;
     grid-row: 1 / span 10;
     align-self: center;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
     padding-inline: 2rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
     padding-inline: calc(2rem + 2.5rem) 2rem;
   }
 }
 
 @media (width >= 1024px) {
   /* media steps, desktop: two columns; the picture sits centred in a 460px box (source) */
-  :where(body.visible) .columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
+  .columns:not(.app-qr) > div:has(> :not(.columns-img-col) picture) {
     flex-direction: row;
     align-items: stretch;
     gap: 2rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) {
     display: block;
     flex: 1 1 0;
     min-width: 0;
     padding-bottom: 5rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) p:has(picture) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) p:has(picture) {
     display: flex;
     align-items: center;
     min-height: 28.75rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(h2, h3, h4, h5, h6, p:not(:has(picture))) {
     padding-inline: 1.5rem;
   }
 
-  :where(body.visible) .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
+  .columns:not(.app-qr) > div > :not(.columns-img-col):has(picture) :is(ol, ul) {
     padding-inline: calc(1.5rem + 2.5rem) 1.5rem;
   }
 }

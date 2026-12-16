@@ -1,4 +1,4 @@
-.cards > ul {
+.cards .cards-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -7,7 +7,7 @@
   gap: 24px;
 }
 
-.cards > ul > li {
+.cards .cards-list > li {
   border: 1px solid #dadada;
   background-color: var(--background-color);
 }
@@ -20,7 +20,7 @@
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards .cards-list > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -37,14 +37,14 @@
   margin-top: 2rem;
 }
 
-.cards.press > ul {
+.cards.press .cards-list {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
 }
 
-.cards.press > ul > li {
+.cards.press .cards-list > li {
   /* white tile on a dark band: links and focus ring go back to brand blue (8.6:1 on white) */
   --link-color: var(--color-brand-blue, #1800ff);
   --link-hover-color: var(--color-brand-blue, #1800ff);
@@ -96,15 +96,236 @@
 }
 
 @media (width >= 768px) {
-  .cards.press > ul > li {
+  .cards.press .cards-list > li {
     flex: 0 1 calc(50% - 1.5rem);
     max-width: 28.1875rem;
   }
 }
 
 @media (width > 1024px) {
-  .cards.press > ul > li {
+  .cards.press .cards-list > li {
     flex-basis: calc((100% - 3rem) / 3);
     max-width: none;
+  }
+}
+
+/*
+ * product option: device tiles (source visible.com/m/apple "Shop Apple" .product-card).
+ * < 768px: horizontal tile (image column | left-aligned text); from 768px: three tiles per
+ * row (max 918px, centred), image on top, centred text. The heading link covers the tile.
+ * Text parts get classes from cards.js (badge, brand, name, finance, link, price).
+ */
+.cards.product .cards-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.cards.product .cards-list > li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.125rem minmax(0, 1fr);
+  column-gap: 0.5rem;
+  border: 1px solid #d8dada;
+  border-radius: 1rem;
+  background-color: var(--color-white, #fff);
+  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 12%);
+  color: var(--color-ink, #1e1e1e);
+}
+
+.cards.product .cards-list > li:not(:has(.cards-card-image)) {
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: 1rem;
+}
+
+.cards.product .cards-card-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.cards.product .cards-card-image picture {
+  width: 100%;
+}
+
+.cards.product .cards-list > li img {
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.cards.product .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1rem 0.5rem 1rem 0;
+  text-align: start;
+}
+
+.cards.product .cards-card-body :is(p, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.125rem;
+}
+
+.cards.product .cards-card-body p.cards-product-badge {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.cards.product .cards-card-body p.cards-product-brand {
+  margin-top: 1rem;
+}
+
+.cards.product .cards-card-body .cards-product-name {
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
+
+.cards.product .cards-card-body p.cards-product-finance {
+  margin-top: 1rem;
+}
+
+.cards.product .cards-card-body p.cards-product-finance strong {
+  font-weight: 700;
+}
+
+.cards.product .cards-card-body p.cards-product-price {
+  margin-top: 1rem;
+}
+
+/* amount on the second line (authored after a line break) is 16/24 */
+.cards.product .cards-card-body p.cards-product-price:has(br)::first-line {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+
+.cards.product .cards-card-body p.cards-product-price:has(br) {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+/* tile link: the heading link stretches over the tile (one link, one tab stop) */
+.cards.product .cards-product-name a:any-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cards.product .cards-product-name a:any-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+}
+
+.cards.product .cards-product-name a:focus-visible {
+  outline: 0;
+}
+
+.cards.product .cards-product-name a:focus-visible::after {
+  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, #000);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+/* secondary link (e.g. "Prequalify with Affirm") sits above the tile link, 24px target */
+.cards.product .cards-card-body p.cards-product-link a:any-link {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding-block: 0.1875rem;
+  color: var(--color-brand-blue, #1800ff);
+}
+
+@media (width >= 768px) {
+  .cards.product .cards-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 57.375rem;
+    margin-inline: auto;
+  }
+
+  .cards.product .cards-list > li {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cards.product .cards-card-image {
+    padding: 2rem;
+  }
+
+  .cards.product .cards-card-body {
+    align-items: center;
+    padding: 0 1rem 1rem;
+    text-align: center;
+  }
+
+  .cards.product .cards-card-body p.cards-product-brand {
+    margin-top: 0.75rem;
+  }
+
+  .cards.product .cards-card-body .cards-product-name {
+    margin-top: 0.5rem;
+    font-size: 1.875rem;
+    line-height: 2.375rem;
+  }
+
+  .cards.product .cards-card-body p.cards-product-finance {
+    margin-top: 0.75rem;
+  }
+
+  .cards.product .cards-card-body p.cards-product-price {
+    margin-top: 2rem;
+  }
+}
+
+/*
+ * text-only cards (stat pairs, source visible.com/m/connectionprotection): no frame, a bold
+ * blue figure (30/38 -> 48/60 from 768px) over medium copy (18/28 -> 24/32), start aligned;
+ * three per row from 1024px (two from 768px), a short last row centred.
+ */
+.cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) > li {
+  flex: 1 1 100%;
+  min-width: 0;
+  border: 0;
+  background-color: transparent;
+  text-align: start;
+}
+
+.cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) .cards-card-body {
+  margin: 0;
+}
+
+.cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) .cards-card-body p {
+  margin: 0 0 1.5rem;
+  font-size: var(--lead-font-size, 1.125rem);
+  font-weight: 500;
+  line-height: var(--lead-line-height, 1.75rem);
+}
+
+.cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) .cards-card-body p:has(> strong:only-child) {
+  color: var(--color-brand-blue, #1800ff);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-xl, 1.875rem);
+  font-weight: 700;
+  line-height: var(--heading-line-height-xl, 2.375rem);
+}
+
+@media (width >= 768px) {
+  .cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) > li {
+    flex-basis: calc((100% - 1.5rem) / 2);
+    flex-grow: 0;
+  }
+}
+
+@media (width >= 1024px) {
+  .cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) > li {
+    flex-basis: calc((100% - 3rem) / 3);
   }
 }
