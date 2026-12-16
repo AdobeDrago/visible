@@ -25,6 +25,8 @@ Add the options to the block name, comma-separated, e.g. `Cards Bento (black, wh
 | `navy` | navy `#05012f` | white text, white button with blue text |
 | `black` | black, 20px radius | white text, cyan bold eyebrow, white button with a white border |
 | `lavender` | lavender `#ebedf8` | dark text, blue button |
+| `dark-blue` | dark blue `#0c0172` | white text, white button with blue text |
+| `blue` | brand blue `#1800ff` | white text, white button with blue text |
 
 - One colour applies to every card: `Cards Bento (navy)`.
 - Several colours apply to the cards in order, and the last one repeats: `Cards Bento (black, white)` makes card 1 black and card 2 white.
@@ -32,6 +34,7 @@ Add the options to the block name, comma-separated, e.g. `Cards Bento (black, wh
 ### Layout
 
 - `centered`: centres the text and buttons in every card.
+- `three-up`: three cards per row from 768px instead of two (a block with one or two cards keeps its default columns). Below 1024px the text keeps its mobile size so the narrow tiles stay readable. Rows are 32px apart (tiles 16px/24px apart within a row; on mobile every third tile gets the 32px gap), eyebrows are 16px bold, black tiles use the 24px radius, and from 1024px the text takes the spare height (a top image keeps its natural height).
 - `mobile-image-bottom`: below 1024px, cards that have their image first show it under the text instead (from 1024px the authored order is used again).
 
 ### Examples (visible.com home page)
@@ -42,6 +45,8 @@ Add the options to the block name, comma-separated, e.g. `Cards Bento (black, wh
 | Google & Samsung / free trial | `navy` | image first |
 | College sports / Back Market | `navy, white, centered` | card 1 text first (image bottom) |
 | Trustpilot / app | `lavender, centered` | image first |
+| BYOD plans / network (/m/shop/bring-your-own-device) | `dark-blue` | image first |
+| Deals grid (/m/deals) | `black, dark-blue, lavender, blue, white, three-up` | card 1 text first; cards 5+ white (last colour repeats) |
 
 ## Behaviour and fallbacks
 

@@ -10,9 +10,23 @@
     "structure": "One row per tile. Cells: illustration picture | text (heading with optional footnote superscripts, optional paragraph). A single cell with the picture first is also accepted",
     "description": "Three feature items: illustration + H3 (Unlimited data, talk, text & hotspot; Same payment every month; Verizon 5G & 4G LTE coverage)"
   },
-  "options": [],
+  "options": [
+    {
+      "class": "inline-icon",
+      "label": "Inline icon"
+    }
+  ],
   "memberVariantIds": [],
   "sourceUrl": "https://www.visible.com/m/home",
-  "usage": "\"All plans include\" feature list.",
+  "usage": {
+    "summary": "\"All plans include\" feature list.",
+    "pagesUsing": [
+      "/m/home",
+      "/m/plans",
+      "/m/shop/home-internet"
+    ],
+    "reuseCount": 3,
+    "lastUsed": "2026-12-15"
+  },
   "reuseGuidance": "Use for 3-4 icon/illustration + heading features without CTAs."
 }

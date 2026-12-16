@@ -10,12 +10,12 @@ import { createOptimizedPicture } from '../../scripts/scripts.js';
  * alternatives in the order desktop, tablet, mobile (two = desktop, mobile).
  *
  * Card colours are block options: `white` (default), `navy`, `black`,
- * `lavender`. One colour applies to every card; several apply to the cards
+ * `lavender`, `dark-blue`, `blue`. One colour applies to every card; several apply to the cards
  * in order (the last one repeats), e.g. `Cards Bento (black, white)`.
  */
 
-const THEMES = ['white', 'navy', 'black', 'lavender'];
-const DARK_THEMES = ['navy', 'black'];
+const THEMES = ['white', 'navy', 'black', 'lavender', 'dark-blue', 'blue'];
+const DARK_THEMES = ['navy', 'black', 'dark-blue', 'blue'];
 
 function isImageCell(cell) {
   return !!cell.querySelector('picture, img') && !cell.textContent.trim();

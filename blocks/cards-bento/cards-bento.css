@@ -40,6 +40,14 @@
   background-color: var(--color-lavender);
 }
 
+.cards-bento .cards-bento-dark-blue {
+  background-color: var(--color-dark-blue, #0c0172);
+}
+
+.cards-bento .cards-bento-blue {
+  background-color: var(--color-brand-blue, #1800ff);
+}
+
 .cards-bento .cards-bento-dark {
   color: var(--color-white);
 }
@@ -149,6 +157,25 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
   text-align: center;
 }
 
+/*
+ * option three-up (source deals grid): rows of three tiles, a wider gap
+ * between rows, small bold eyebrows, 24px radius on black tiles.
+ */
+.cards-bento.three-up .cards-bento-black {
+  border-radius: 1.5rem;
+}
+
+.cards-bento.three-up .cards-bento-card-body p.cards-bento-eyebrow {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+/* mobile: one tile per row, the source groups tiles in threes */
+.cards-bento.three-up .cards-bento-card:nth-child(3n):not(:last-child) {
+  margin-bottom: 1rem;
+}
+
 /* option: below desktop, image-first cards show the image under the text */
 @media (width < 1024px) {
   .cards-bento.mobile-image-bottom .cards-bento-image-first {
@@ -163,6 +190,19 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
 
   .cards-bento .cards-bento-list.cards-bento-count-1 {
     grid-template-columns: 1fr;
+  }
+
+  /* option: three tiles per row (one or two cards keep the default columns) */
+  .cards-bento.three-up .cards-bento-list {
+    row-gap: 2rem;
+  }
+
+  .cards-bento.three-up .cards-bento-list:not(.cards-bento-count-1, .cards-bento-count-2) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cards-bento.three-up .cards-bento-card:nth-child(3n):not(:last-child) {
+    margin-bottom: 0;
   }
 
   .cards-bento .cards-bento-card-body {
@@ -207,6 +247,23 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
   }
 }
 
+/* option three-up: tablet columns are narrow, keep the mobile text sizes */
+@media (width >= 768px) and (width < 1024px) {
+  .cards-bento.three-up .cards-bento-card-body {
+    padding: 2rem 1.5rem;
+  }
+
+  .cards-bento.three-up .cards-bento-card-body :is(h1, h2, h3, h4, h5, h6) {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+
+  .cards-bento.three-up .cards-bento-card-body p {
+    font-size: 1.125rem;
+    line-height: 1.75rem;
+  }
+}
+
 @media (width >= 1024px) {
   .cards-bento .cards-bento-list {
     gap: 24px;
@@ -236,5 +293,10 @@ main .cards-bento .cards-bento-dark a.button:any-link:focus-visible {
 
   .cards-bento .cards-bento-image-desktop {
     display: block;
+  }
+
+  /* three-up: the text takes the spare height, so it starts right under a top image */
+  .cards-bento.three-up .cards-bento-card-image {
+    flex: 0 0 auto;
   }
 }

@@ -1,0 +1,33 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Collapsible question/answer or disclosure list built on native details/summary.",
+    "description": "FAQ lists on Visible plan, device and home-internet pages (question | answer)."
+  },
+  "contentPattern": {
+    "structure": "One row per item, two cells: label (question) | body (paragraphs, lists, links).",
+    "description": "FAQ groups: question | answer, usually authored in a fragment under /drafts/ema/m/fragments/faqs/."
+  },
+  "options": [
+    {
+      "class": "faq",
+      "label": "FAQ (adds FAQPage structured data)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/plans",
+  "usage": {
+    "summary": "FAQ sections (option faq).",
+    "pagesUsing": [
+      "/m/plans",
+      "/m/shop/bring-your-own-device",
+      "/m/deals/trade-in",
+      "/m/shop/home-internet"
+    ],
+    "reuseCount": 4,
+    "lastUsed": "2026-12-15"
+  },
+  "reuseGuidance": "Use for any collapsible Q&A. Add faq when the rows are real questions and answers shown on the page, so search engines get FAQPage JSON-LD."
+}

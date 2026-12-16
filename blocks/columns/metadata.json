@@ -1,0 +1,30 @@
+{
+  "variantName": "columns",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Side-by-side columns that stack on mobile.",
+    "description": "Visible app download: iOS | Android with QR code (desktop) and store badge link (mobile)."
+  },
+  "contentPattern": {
+    "structure": "One row; one cell per column. With option app-qr each cell is one app store: heading label, QR picture, store badge picture, store link.",
+    "description": "Two cells: 'iOS' + QR + App Store link | 'Android' + QR + Google Play link."
+  },
+  "options": [
+    {
+      "class": "app-qr",
+      "label": "App QR codes (QR on desktop, store badges on mobile)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/visibleone-setup",
+  "usage": {
+    "summary": "App download QR pair (option app-qr).",
+    "pagesUsing": [
+      "/m/visibleone-setup"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-15"
+  },
+  "reuseGuidance": "Use for 2-4 side-by-side content columns. Use app-qr for 'download the app' iOS/Android pairs."
+}
