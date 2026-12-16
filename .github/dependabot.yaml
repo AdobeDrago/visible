@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/" # Change if package.json is in a subfolder (e.g., "/frontend")
+    schedule:
+      interval: "weekly"
+      day: "monday" # Optional: defaults to a random day/time if omitted
+      time: "05:46"
+      timezone: "America/Los_Angeles"
+    cooldown:
+      default-days: 4 # Waits 4 days after a package release before opening a PR
+    groups:
+      minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    labels:
+      - "ignore-psi-check"
+      - "dependabot"
+    pull-request-branch-name:
+      template: "{prefix}/{package_manager}/{dependency}-{version}"
+      separator: "-"
+      word-separator: "-"
+      branch-name-case: "lowercase"
+      max-length: 80
+    ignore:
+      # Pin ESLint to v8.x (blocks v9+)
+      - dependency-name: "eslint"
+        versions: [">=9.0.0"]
+      # Block major bumps for all ESLint plugins, configs, and parsers
+      - dependency-name: "*eslint*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@babel/eslint-*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "*stylelint*"
+        update-types: ["version-update:semver-major"]
+    open-pull-requests-limit: 10
