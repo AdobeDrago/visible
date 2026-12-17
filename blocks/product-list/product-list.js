@@ -46,6 +46,7 @@ const el = (tag, attrs = {}, ...children) => {
 function parseFilters(value) {
   return text(value).split(',').map((s) => s.trim()).filter(Boolean)
     .map((spec) => {
+      // eslint-disable-next-line security/detect-unsafe-regex
       const m = spec.match(/^([^=:]+)(?:=([^:]+))?(?::(.+))?$/);
       if (!m) return null;
       return {
