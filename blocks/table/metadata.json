@@ -1,0 +1,42 @@
+{
+  "variantName": "table",
+  "baseBlock": "table",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Real HTML table (thead/tbody, column headers) from a block table.",
+    "description": "Visible home internet vs traditional cable providers comparison."
+  },
+  "contentPattern": {
+    "structure": "Row 1: header cells (one per column). One row per line after that, one cell per column.",
+    "description": "Two columns: 'Our home internet' | 'Traditional cable providers', one row per compared point."
+  },
+  "options": [
+    {
+      "class": "no-header",
+      "label": "No header row"
+    },
+    {
+      "class": "striped",
+      "label": "Striped rows"
+    },
+    {
+      "class": "bordered",
+      "label": "Bordered cells"
+    },
+    {
+      "class": "comparison",
+      "label": "Comparison (us vs them)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/shop/home-internet",
+  "usage": {
+    "summary": "Two-column comparison table (option comparison).",
+    "pagesUsing": [
+      "/m/shop/home-internet"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-12-15"
+  },
+  "reuseGuidance": "Use for real tabular data. Use comparison for an 'our offer vs others' table with 2 columns."
+}

@@ -25,3 +25,86 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/*
+ * press option: text-only press tiles (award title, article title, source link) on a colour band.
+ * Source: visible.com/m/about-us "We're making news" (.plans-icon-list .awards-card).
+ * 1 column < 768px, 2 columns 768-1024px, 3 columns above; incomplete rows are centred.
+ * Tiles in a row share one height with the source link at the bottom (source aligns them
+ * with empty spacer lines in the copy).
+ */
+.cards.press {
+  margin-top: 2rem;
+}
+
+.cards.press > ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.cards.press > ul > li {
+  /* white tile on a dark band: links and focus ring go back to brand blue (8.6:1 on white) */
+  --link-color: var(--color-brand-blue, #1800ff);
+  --link-hover-color: var(--color-brand-blue, #1800ff);
+  --focus-ring-color: var(--color-brand-blue, #1800ff);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background-color: var(--color-white, #fff);
+  color: var(--color-body-ink, #202020);
+  text-align: start;
+}
+
+.cards.press .cards-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.cards.press .cards-card-body :is(p, h2, h3, h4, h5, h6) {
+  margin: 0;
+}
+
+/* tile title: a heading or a bold-only paragraph (source: 18/28 -> 24/32 from 768px, bold) */
+.cards.press .cards-card-body :is(h2, h3, h4, h5, h6),
+.cards.press .cards-card-body p:has(> strong:only-child) {
+  color: inherit;
+  font-size: var(--lead-font-size, 1.5rem);
+  font-weight: 700;
+  line-height: var(--lead-line-height, 2rem);
+}
+
+/* source link paragraph sits at the bottom of the tile (twin: DA quick-edit wrapper) */
+.cards.press .cards-card-body p:has(> a:only-child),
+.cards.press .cards-card-body .prosemirror-editor:has(p > a:only-child) {
+  margin-top: auto;
+}
+
+.cards.press .cards-card-body a:any-link {
+  display: inline-block;
+  min-height: 1.5rem;
+}
+
+@media (width >= 768px) {
+  .cards.press > ul > li {
+    flex: 0 1 calc(50% - 1.5rem);
+    max-width: 28.1875rem;
+  }
+}
+
+@media (width > 1024px) {
+  .cards.press > ul > li {
+    flex-basis: calc((100% - 3rem) / 3);
+    max-width: none;
+  }
+}

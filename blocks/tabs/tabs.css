@@ -1,0 +1,426 @@
+.tabs .tabs-list {
+  display: flex;
+  gap: 0.5ch;
+  max-width: 100%;
+  font-size: var(--body-font-size-xs);
+  overflow-x: auto;
+}
+
+@media (width >= 600px) {
+  .tabs .tabs-list {
+    font-size: var(--body-font-size-s);
+  }
+}
+
+@media (width >= 900px) {
+  .tabs .tabs-list {
+    font-size: var(--body-font-size-m);
+  }
+}
+
+.tabs .tabs-list button {
+  flex: 0 0 max-content;
+  margin: 0;
+  border: 1px solid var(--dark-color);
+  border-radius: 0;
+  padding: 0.5em;
+  background-color: #949494;
+  color: initial;
+  font-weight: bold;
+  line-height: unset;
+  text-align: initial;
+  text-overflow: unset;
+  overflow: unset;
+  white-space: unset;
+  transition: background-color 0.2s;
+}
+
+.tabs .tabs-list button p {
+  margin: 0;
+}
+
+.tabs .tabs-list button[aria-selected='true'] {
+  border-bottom: 1px solid var(--background-color);
+  background-color: var(--background-color);
+  cursor: initial;
+}
+
+.tabs .tabs-panel {
+  margin-top: -1px;
+  padding: 24px;
+  border: 1px solid var(--dark-color);
+  overflow: auto;
+}
+
+.tabs .tabs-panel[aria-hidden='true'] {
+  display: none;
+}
+
+/*
+ * Visible (body.visible) and option `steps`: pill toggle (source: VVO segmented toggle).
+ * Light sections: brand-blue outline, selected pill brand blue with white text.
+ * Dark sections (and `steps`, authored in a blue-gradient band): white outline and labels,
+ * selected pill light blue with navy text (source fill #add1fb; its white label was 1.6:1).
+ */
+:where(body.visible) .tabs,
+.tabs.steps {
+  --tabs-pill-border: var(--color-brand-blue, #1800ff);
+  --tabs-pill-label: var(--color-brand-blue, #1800ff);
+  --tabs-pill-selected-bg: var(--color-brand-blue, #1800ff);
+  --tabs-pill-selected-label: var(--color-white, #fff);
+  --tabs-focus-ring: var(--focus-ring-color, var(--color-brand-blue, #1800ff));
+}
+
+:where(body.visible) main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
+  --tabs-pill-border: var(--color-white, #fff);
+  --tabs-pill-label: var(--color-white, #fff);
+  --tabs-pill-selected-bg: #add1fb;
+  --tabs-pill-selected-label: var(--color-navy, #05012f);
+  --tabs-focus-ring: var(--color-white, #fff);
+}
+
+:where(body.visible) .tabs .tabs-list,
+.tabs.steps .tabs-list {
+  box-sizing: border-box;
+  gap: 0;
+  width: min(100%, 22.75rem);
+  margin: 1.5rem auto;
+  border: 1px solid var(--tabs-pill-border);
+  border-radius: 999rem;
+  padding: 0;
+  font-size: var(--body-font-size-m, 1rem);
+  overflow: visible;
+}
+
+:where(body.visible) .tabs .tabs-list button,
+.tabs.steps .tabs-list button {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 999rem;
+  padding: 0 0.5rem;
+  background-color: transparent;
+  color: var(--tabs-pill-label);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: none;
+}
+
+:where(body.visible) .tabs .tabs-list button[aria-selected='true'],
+.tabs.steps .tabs-list button[aria-selected='true'] {
+  border: 0;
+  background-color: var(--tabs-pill-selected-bg);
+  color: var(--tabs-pill-selected-label);
+  cursor: default;
+}
+
+:where(body.visible) .tabs .tabs-list button:focus-visible,
+.tabs.steps .tabs-list button:focus-visible {
+  outline: var(--focus-ring-width, 0.125rem) solid var(--tabs-focus-ring);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+:where(body.visible) .tabs .tabs-panel,
+.tabs.steps .tabs-panel {
+  margin: 0;
+  border: 0;
+  padding: 0;
+  overflow: visible;
+}
+
+/* ---------- Visible plain tabs: rate table + disclaimers (source: comparison table) ---------- */
+
+:where(body.visible) .tabs:not(.steps) .tabs-list {
+  margin-bottom: 2rem;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel {
+  max-width: 55.625rem;
+  margin-inline: auto;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel table {
+  width: calc(100% + 2 * var(--content-padding, 1rem));
+  margin-inline: calc(-1 * var(--content-padding, 1rem));
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--body-font-size-m, 1rem);
+  line-height: var(--body-line-height-m, 1.5rem);
+  text-align: center;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel :is(th, td) {
+  border: 0 solid var(--color-white, #fff);
+  border-bottom-width: 1px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel :is(th, td) + :is(th, td) {
+  border-left-width: 1px;
+}
+
+/* header row: plan names on the plan colours */
+:where(body.visible) .tabs:not(.steps) .tabs-panel th {
+  padding: 2rem 0.5rem;
+  background-color: var(--color-brand-blue, #1800ff);
+  color: var(--color-white, #fff);
+  font-size: var(--heading-font-size-m, 1.25rem);
+  font-weight: 700;
+  line-height: var(--heading-line-height-m, 1.75rem);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel th:first-child {
+  border-start-start-radius: 1rem;
+  background-color: #e6e6e6;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel th:nth-child(3) {
+  background-color: var(--color-dark-blue, #0c0172);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel th:nth-child(4) {
+  background-color: var(--color-navy, #05012f);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel th:last-child {
+  border-start-end-radius: 1rem;
+}
+
+/* prices */
+:where(body.visible) .tabs:not(.steps) .tabs-panel td {
+  height: 6.125rem;
+  background-color: #deecfd;
+  color: var(--color-ink, #1e1e1e);
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 2.375rem;
+}
+
+/* row labels */
+:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child {
+  background-color: #e6e6e6;
+  color: #000;
+  font-size: var(--body-font-size-m, 1rem);
+  line-height: var(--body-line-height-m, 1.5rem);
+}
+
+/* "<strong>Mobile plan</strong><br>Save ..." : only the strong part is bold */
+:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child:has(strong) {
+  font-weight: 400;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child strong {
+  font-weight: 700;
+}
+
+/* totals row closed by a black rule */
+:where(body.visible) .tabs:not(.steps) .tabs-panel tr:last-child td {
+  border-bottom: 2px solid #000;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel td:nth-child(3):not(:last-child) {
+  background-color: var(--color-white, #fff);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel td del {
+  display: inline-block;
+}
+
+/* narrow columns: the unit goes under the amount instead of breaking mid-word */
+:where(body.visible) .tabs:not(.steps) .tabs-panel td .tabs-price-unit {
+  display: block;
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel td[colspan] .tabs-price-unit {
+  display: inline;
+}
+
+/* strike-through list price and the /mo, /yr unit (source: 18/24, medium) */
+:where(body.visible) .tabs:not(.steps) .tabs-panel td :is(del, .tabs-price-unit) {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+}
+
+/* totals row: plan colours */
+:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:not(:first-child) {
+  background-color: var(--color-brand-blue, #1800ff);
+  color: var(--color-white, #fff);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(3) {
+  background-color: var(--color-dark-blue, #0c0172);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(4) {
+  background-color: var(--color-navy, #05012f);
+}
+
+:where(body.visible) .tabs:not(.steps) .tabs-panel p {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+@media (width >= 768px) {
+  :where(body.visible) .tabs .tabs-list,
+  .tabs.steps .tabs-list {
+    margin-block: 2.5rem;
+  }
+
+  :where(body.visible) .tabs:not(.steps) .tabs-list {
+    margin-bottom: 2rem;
+  }
+
+  :where(body.visible) .tabs:not(.steps) .tabs-panel table {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  :where(body.visible) .tabs:not(.steps) .tabs-panel th {
+    font-size: var(--heading-font-size-l, 1.875rem);
+    line-height: var(--heading-line-height-l, 2.375rem);
+  }
+
+  :where(body.visible) .tabs:not(.steps) .tabs-panel td .tabs-price-unit {
+    display: inline;
+  }
+
+  :where(body.visible) .tabs:not(.steps) .tabs-panel td {
+    height: 7.25rem;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+/* ---------- option steps: numbered, collapsible step cards ---------- */
+
+.tabs.steps .tabs-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tabs.steps .tabs-step {
+  --link-color: var(--color-brand-blue, #1800ff);
+  --link-hover-color: var(--color-brand-blue, #1800ff);
+  --heading-color: #000;
+  --tabs-focus-ring: var(--color-brand-blue, #1800ff);
+
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  background-color: var(--color-light-grey, #ebedf8);
+  color: #000;
+  text-align: start;
+}
+
+.tabs.steps .tabs-step summary {
+  position: relative;
+  padding-right: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tabs.steps .tabs-step summary::-webkit-details-marker {
+  display: none;
+}
+
+/* chevron: down when closed, up when open (source: 10px, 2px brand blue) */
+.tabs.steps .tabs-step summary::after {
+  content: '';
+  position: absolute;
+  top: 0.5rem;
+  right: 0.25rem;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid var(--color-brand-blue, #1800ff);
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
+}
+
+.tabs.steps .tabs-step details[open] summary::after {
+  top: 0.75rem;
+  transform: rotate(135deg);
+}
+
+.tabs.steps .tabs-step summary:focus-visible {
+  outline: var(--focus-ring-width, 0.125rem) solid var(--tabs-focus-ring);
+  outline-offset: 0.25rem;
+  border-radius: 0.25rem;
+}
+
+.tabs.steps .tabs-step summary :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  color: #000;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 2.0625rem;
+}
+
+.tabs.steps .tabs-step-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tabs.steps .tabs-step-label {
+  font-weight: 600;
+}
+
+.tabs.steps .tabs-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  color: #333;
+  font-size: var(--body-font-size-m, 1rem);
+  line-height: var(--body-line-height-m, 1.5rem);
+}
+
+.tabs.steps .tabs-step-body :is(p, ul, ol) {
+  margin: 0;
+}
+
+/* a card without a title has no summary: no extra top padding */
+.tabs.steps .tabs-step:not(:has(details)) .tabs-step-body {
+  padding-top: 0;
+}
+
+@media (width >= 768px) {
+  .tabs.steps .tabs-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width > 1024px) {
+  .tabs.steps .tabs-steps {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(body.visible) .tabs .tabs-list button,
+  .tabs.steps .tabs-list button {
+    transition: background-color 0.2s var(--motion-easing, cubic-bezier(0.4, 0, 0.2, 1)), color 0.2s var(--motion-easing, cubic-bezier(0.4, 0, 0.2, 1));
+  }
+
+  .tabs.steps .tabs-step summary::after {
+    transition: transform 0.3s, top 0.3s;
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "variantName": "tabs",
+  "baseBlock": "tabs",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Accessible tab set (WAI-ARIA tabs: roles, arrow keys, Home/End).",
+    "description": "New customer / Existing customer pill toggle with numbered step cards per tab."
+  },
+  "contentPattern": {
+    "structure": "One row per tab. Cell 1: tab label. Other cells: panel content; with option steps every further cell is one step card (optional label paragraph such as 'Step 1:', heading, text).",
+    "description": "Two tabs (New customer, Existing customer), four step cards each: 'Step n:' + H3 title + paragraph."
+  },
+  "options": [
+    {
+      "class": "steps",
+      "label": "Steps (pill toggle, numbered step cards)"
+    }
+  ],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.visible.com/m/shop/home-internet",
+  "usage": {
+    "summary": "How-it-works steps toggle (option steps); Monthly/Annually rate table toggle (plain, Visible).",
+    "pagesUsing": [
+      "/m/shop/home-internet",
+      "/m/shop/home-internet/5g-home-internet",
+      "/m/shop/home-internet/visible-fiber"
+    ],
+    "reuseCount": 4,
+    "lastUsed": "2026-12-15"
+  },
+  "reuseGuidance": "Use for switchable content panels. Use steps for 'how it works' step lists that differ per audience. For plan cards use tabs-plan-pricing."
+}

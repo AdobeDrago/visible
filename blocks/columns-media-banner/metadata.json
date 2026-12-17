@@ -7,12 +7,31 @@
     "description": "Home internet banner: Single rounded dark-blue (#0c0172) card at container width: image left half, H2 + text + white pill CTA right.\nAwards, reviews and app: Rounded bordered bento cards: one full-width horizontal card (badge image left, H2 + text right), then two cards (Trustpilot, app) with image top and light lavender (#ebedf8) text area."
   },
   "contentPattern": {
-    "structure": "One row with two cells: image cell | text cell (heading, paragraph, optional CTA link). The image may be authored in either cell; extra rows render as extra banners",
+    "structure": "One row with two cells: image cell | text cell (heading, paragraph, optional CTA link). The image may be authored in either cell; extra rows render as extra banners. Option plain: no card fill/border/radius, one row per banner, cell order sets the image side (alternate it). Option background-image: the picture cell becomes the row backdrop and two text cells sit side by side on it (first = centred highlight with bold figure, second = check-mark list)",
     "description": "Image left; H2 'Home internet & mobile starting at $55/mo' + text + 'Get Started' CTA right\nFull-width card: US News 2026 badge image left; H2 'The award-winning network people love' + paragraph right"
   },
-  "options": [],
+  "options": [
+    {
+      "class": "plain",
+      "label": "Plain (no card)"
+    },
+    {
+      "class": "background-image",
+      "label": "Background image"
+    }
+  ],
   "memberVariantIds": [],
   "sourceUrl": "https://www.visible.com/m/home",
-  "usage": "Home internet promo banner, awards badge card.",
+  "usage": {
+    "summary": "Home internet promo banner, awards badge card.",
+    "pagesUsing": [
+      "/m/home",
+      "/m/plans/base",
+      "/m/about-us",
+      "/m/shop/home-internet"
+    ],
+    "reuseCount": 4,
+    "lastUsed": "2026-12-15"
+  },
   "reuseGuidance": "Use for one image | copy card at container width. For two or more tiles use cards-bento."
 }

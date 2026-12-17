@@ -10,6 +10,12 @@ import { createOptimizedPicture } from '../../scripts/scripts.js';
  * Colour scheme: `dark` (dark-blue promo card) or `light` (white bordered tile).
  * An authored variant wins; without one, a banner sharing its section with a
  * cards-bento grid takes the light bento-tile look, otherwise dark.
+ *
+ * Option `plain`: no card fill, border or radius (copy inherits the section
+ * colours); the image side follows the authored cell order. No dark/light default.
+ * Option `background-image`: the image cell is drawn as the row backdrop
+ * (decorative) and the text cells sit side by side on top of it; the first of
+ * two or more text cells is the centred highlight (e.g. a bold price figure).
  */
 
 function isImageCell(cell) {
@@ -40,25 +46,25 @@ function fixPresetRenditions(picture) {
   if (img?.getAttribute('src')) img.src = dropPresetWidth(img.getAttribute('src'));
 }
 
-function optimize(picture) {
+function optimize(picture, breakpoints = [{ width: '750' }]) {
   const img = picture.querySelector('img');
   if (!img) return picture;
   fixPresetRenditions(picture);
   const url = new URL(img.src, window.location.href);
   if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return picture;
-  const optimized = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
+  const optimized = createOptimizedPicture(img.src, img.alt, false, breakpoints);
   picture.replaceWith(optimized);
   return optimized;
 }
 
-function decorateImageCell(cell) {
+function decorateImageCell(cell, breakpoints = undefined) {
   cell.className = 'columns-media-banner-img-col';
   const media = [...cell.querySelectorAll('picture')];
   const looseImgs = [...cell.querySelectorAll('img')].filter((img) => !img.closest('picture'));
   const items = [...media, ...looseImgs];
   const slots = deviceSlots(items.length);
   const kept = items.slice(0, slots.length).map((el, i) => {
-    const pic = el.tagName === 'PICTURE' ? optimize(el) : el;
+    const pic = el.tagName === 'PICTURE' ? optimize(el, breakpoints) : el;
     pic.classList.add(`columns-media-banner-image-${slots[i]}`);
     return pic;
   });
@@ -78,8 +84,20 @@ function decorateTextCell(cell) {
   });
 }
 
+// backdrops span the whole card, so they need a wider rendition than a column
+const BACKGROUND_BREAKPOINTS = [{ media: '(min-width: 768px)', width: '2000' }, { width: '750' }];
+
+function decorateBackgroundCell(cell) {
+  decorateImageCell(cell, BACKGROUND_BREAKPOINTS);
+  cell.className = 'columns-media-banner-bg';
+  cell.setAttribute('aria-hidden', 'true');
+  cell.querySelectorAll('img').forEach((img) => img.setAttribute('alt', ''));
+}
+
 export default function decorate(block) {
-  if (!block.classList.contains('dark') && !block.classList.contains('light')) {
+  const plain = block.classList.contains('plain');
+  const backgroundImage = block.classList.contains('background-image');
+  if (!plain && !block.classList.contains('dark') && !block.classList.contains('light')) {
     const inBentoSection = !!block.closest('.section')?.querySelector('.cards-bento');
     block.classList.add(inBentoSection ? 'light' : 'dark');
   }
@@ -89,6 +107,19 @@ export default function decorate(block) {
     const cols = [...row.children].filter((c) => c.children.length || c.textContent.trim());
     [...row.children].filter((c) => !cols.includes(c)).forEach((c) => c.remove());
     row.classList.add(`columns-media-banner-${cols.length}-cols`);
+    if (backgroundImage) {
+      const bgCell = cols.find(isImageCell);
+      const textCols = cols.filter((c) => c !== bgCell);
+      if (bgCell && textCols.length) {
+        decorateBackgroundCell(bgCell);
+        row.prepend(bgCell);
+        row.classList.add('columns-media-banner-has-bg');
+        row.classList.replace(`columns-media-banner-${cols.length}-cols`, `columns-media-banner-${textCols.length}-cols`);
+        textCols.forEach((col) => decorateTextCell(col));
+        if (textCols.length > 1) textCols[0].classList.add('columns-media-banner-highlight');
+        return;
+      }
+    }
     cols.forEach((col, i) => {
       if (isImageCell(col)) {
         decorateImageCell(col);
