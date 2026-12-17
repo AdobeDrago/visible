@@ -13,3 +13,8 @@ helix-importer-ui
 !AGENTS.md
 migration-work/navigation-validation/
 migration-work/footer-validation/
+
+# Local hooks and audit output
+.husky/_/
+dragoscore.json
+dragoscore-visuals/

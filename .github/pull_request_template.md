@@ -3,5 +3,5 @@ Please always provide the [GitHub issue(s)](../issues) your PR is for, as well a
 Fix #<gh-issue-id>
 
 Test URLs:
-- Before: https://main--verizon--AdobeDrago.aem.live/
-- After: https://<branch>--verizon--AdobeDrago.aem.live/
+- Before: https://main--visible--AdobeDrago.aem.page/m/home
+- After: https://<branch>--visible--AdobeDrago.aem.page/m/home

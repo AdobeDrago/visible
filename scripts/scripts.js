@@ -164,7 +164,7 @@ function linkTextToAlt(linkText) {
 }
 
 function isUrlLike(text) {
-  return /^(https?:)?\/\//i.test((text || '').trim());
+  return /^(?:https?:\/\/|\/\/)/i.test((text || '').trim());
 }
 
 // Alt for every anchor shape: a DA link-image or UE asset field puts it in

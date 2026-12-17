@@ -1,30 +1,51 @@
 {
-  "name": "@adobe/aem-boilerplate",
+  "name": "@adobedrago/visible",
   "private": true,
   "version": "1.3.0",
-  "description": "Starter project for Adobe Helix",
+  "description": "Visible on AEM Edge Delivery Services",
   "scripts": {
-    "lint:js": "eslint .",
-    "lint:css": "stylelint \"blocks/**/*.css\" \"styles/*.css\"",
-    "lint": "npm run lint:js && npm run lint:css",
-    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix"
+    "lint:js": "eslint . --ext .js,.mjs --max-warnings 0 --report-unused-disable-directives",
+    "lint:css": "stylelint \"**/*.css\" --max-warnings 0 --report-needless-disables --report-invalid-scope-disables",
+    "lint": "npm run lint:js && npm run lint:css && npm run lint:project",
+    "lint:fix": "npm run lint:js -- --fix && npm run lint:css -- --fix",
+    "lint:project": "node tools/lint/project-checks.mjs",
+    "lint:staged": "node tools/lint/project-checks.mjs --staged && lint-staged",
+    "check:pr": "node tools/lint/pr-checks.mjs",
+    "standards": "node tools/lint/standards-score.mjs",
+    "check": "npm run lint",
+    "prepare": "husky && sh .husky/post-checkout",
+    "dragoscore": "node tools/lint/dragoscore/run.mjs",
+    "test": "node --test tools/lint/*.test.mjs tools/lint/dragoscore/*.test.mjs",
+    "test:dragoscore": "node --test tools/lint/dragoscore/*.test.mjs",
+    "dragoscore:visual": "node tools/lint/dragoscore/visual.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/adobe/aem-boilerplate.git"
+    "url": "git+https://github.com/AdobeDrago/visible.git"
   },
   "author": "Adobe",
   "license": "Apache License 2.0",
   "bugs": {
-    "url": "https://github.com/adobe/aem-boilerplate/issues"
+    "url": "https://github.com/AdobeDrago/visible/issues"
   },
-  "homepage": "https://github.com/adobe/aem-boilerplate#readme",
+  "homepage": "https://github.com/AdobeDrago/visible#readme",
   "devDependencies": {
     "@babel/eslint-parser": "7.29.17",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/lint": "21.3.0",
+    "@commitlint/load": "21.3.0",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "15.0.0",
     "eslint-plugin-import": "2.32.0",
+    "eslint-plugin-security": "4.2.1",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "pixelmatch": "8.0.0",
+    "playwright-core": "1.62.1",
+    "pngjs": "7.0.0",
     "stylelint": "18.2.0",
-    "stylelint-config-standard": "41.1.0"
+    "stylelint-config-standard": "41.1.0",
+    "yaml": "2.9.1"
   }
 }

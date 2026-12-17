@@ -1,4 +1,34 @@
-/* native details/summary: no default marker (the caret is drawn by summary::after) */
+.accordion details {
+  border: 1px solid #dadada;
+}
+
+.accordion details + details {
+  margin-top: 24px;
+}
+
+.accordion details p {
+  margin-bottom: 0.8em;
+}
+
+.accordion details summary {
+  position: relative;
+  padding: 0 16px;
+  padding-right: 46px;
+  cursor: pointer;
+  list-style: none;
+  overflow: auto;
+  transition: background-color 0.2s;
+}
+
+.accordion details[open] summary {
+  background-color: var(--light-color);
+}
+
+.accordion details summary:focus,
+.accordion details summary:hover {
+  background-color: var(--light-color);
+}
+
 .accordion details summary::-webkit-details-marker {
   display: none;
 }
