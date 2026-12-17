@@ -1,14 +1,14 @@
 {
   "rubric": "Visible automated DragoScore v2",
-  "auditedAt": "2026-12-17T14:47:08.298Z",
+  "auditedAt": "2026-12-17T15:20:36.269Z",
   "branch": "main",
   "preview": "https://main--visible--adobedrago.aem.page",
-  "commit": "506b46834816d173b6524469fa5f6597741210a7",
-  "scorerCommit": "506b46834816d173b6524469fa5f6597741210a7",
+  "commit": "92b703ceebfb87c751fbe755f93c10f614d7a212",
+  "scorerCommit": "92b703ceebfb87c751fbe755f93c10f614d7a212",
   "runtimeSha256": "d2ffef0d738319ef6084b1b591f391231bc817f39552258d8b7e6ffb0f22fb13",
   "chromium": "151.0.7922.34",
   "qualityCheckPassed": true,
-  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50079689561",
+  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50086576607",
   "reference": "https://www.visible.com",
   "blockLibraries": [
     {
@@ -455,7 +455,7 @@
       "candidate": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 953.1000000000058,
+        "loadMs": 367,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 226,
         "fits": true,
@@ -530,7 +530,7 @@
       "mobile": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 130.8000000000029,
+        "loadMs": 131,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 566,
         "fits": true,
