@@ -1,14 +1,14 @@
 {
   "rubric": "Visible automated DragoScore v2",
-  "auditedAt": "2026-12-17T15:20:36.269Z",
+  "auditedAt": "2026-12-17T15:44:07.174Z",
   "branch": "main",
   "preview": "https://main--visible--adobedrago.aem.page",
-  "commit": "92b703ceebfb87c751fbe755f93c10f614d7a212",
-  "scorerCommit": "92b703ceebfb87c751fbe755f93c10f614d7a212",
-  "runtimeSha256": "d2ffef0d738319ef6084b1b591f391231bc817f39552258d8b7e6ffb0f22fb13",
+  "commit": "8858a94ef474a3fe22cb50e466854f4576a28186",
+  "scorerCommit": "8858a94ef474a3fe22cb50e466854f4576a28186",
+  "runtimeSha256": "adbe1a5f3a5364f9dd016d20d2e1ac14f6581275a7054769a50c7c0f6265a787",
   "chromium": "151.0.7922.34",
   "qualityCheckPassed": true,
-  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50086576607",
+  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50091801486",
   "reference": "https://www.visible.com",
   "blockLibraries": [
     {
@@ -48,9 +48,9 @@
       "height": 844
     }
   },
-  "score": 71.71,
+  "score": 77.63,
   "scoreMaximum": 95,
-  "badgeMessage": "72/95*",
+  "badgeMessage": "78/95*",
   "coverage": {
     "desktop": 0,
     "mobile": 0,
@@ -58,7 +58,7 @@
   },
   "libraryCoverage": {
     "blocks": {
-      "total": 21,
+      "total": 23,
       "listed": [],
       "unlisted": [
         "accordion",
@@ -70,11 +70,13 @@
         "columns",
         "columns-inline-cta",
         "columns-media-banner",
+        "embed",
         "footer",
         "fragment",
         "header",
         "hero",
         "hero-split-media",
+        "product-list",
         "quote",
         "table",
         "tabs",
@@ -85,12 +87,14 @@
       ]
     },
     "templates": {
-      "total": 0,
+      "total": 1,
       "listed": [],
-      "unlisted": []
+      "unlisted": [
+        "visible"
+      ]
     }
   },
-  "edsCapability": 66.71,
+  "edsCapability": 72.63,
   "pageDemonstration": 5,
   "editorialMatching": null,
   "editorial": {
@@ -147,7 +151,7 @@
           "rating": 4,
           "maximum": 4,
           "evidence": [
-            "20 native modules with default exports",
+            "22 native modules with default exports",
             "10 rendered native block types",
             "4 native types rendered more than once",
             "Pricing and coverage selectors exercised"
@@ -185,22 +189,27 @@
     {
       "name": "Templates and content modeling",
       "weight": 18.95,
-      "points": 8.29,
+      "points": 14.21,
       "checks": [
         {
           "name": "Repeatable page pattern models",
-          "rating": 0,
+          "rating": 3,
           "maximum": 3,
-          "evidence": []
+          "evidence": [
+            "1 template implementations",
+            "1/1 routes apply a template implemented in the repository",
+            "All routes apply a known template with repeated blocks in scope"
+          ]
         },
         {
           "name": "Section and metadata authoring",
-          "rating": 3,
+          "rating": 4,
           "maximum": 4,
           "evidence": [
             "EDS section decoration",
             "Section metadata decoration",
-            "1/1 routes show section styles beyond generated block containers"
+            "1/1 routes show section styles beyond generated block containers",
+            "Section styles and template metadata applied across scope"
           ]
         },
         {
@@ -455,7 +464,7 @@
       "candidate": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 367,
+        "loadMs": 612.8999999999651,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 226,
         "fits": true,
@@ -497,6 +506,8 @@
         "sectionStyles": 9,
         "styles": [
           "/styles/styles.css",
+          "/styles/brand.css",
+          "/styles/visible.css",
           "/styles/fonts.css",
           "/blocks/header/header.css",
           "/blocks/hero-split-media/hero-split-media.css",
@@ -530,7 +541,7 @@
       "mobile": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 131,
+        "loadMs": 57.699999999953434,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 566,
         "fits": true,
@@ -572,6 +583,8 @@
         "sectionStyles": 9,
         "styles": [
           "/styles/styles.css",
+          "/styles/brand.css",
+          "/styles/visible.css",
           "/blocks/header/header.css",
           "/blocks/hero-split-media/hero-split-media.css",
           "/blocks/cards-bento/cards-bento.css",
