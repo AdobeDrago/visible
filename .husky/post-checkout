@@ -1,0 +1,6 @@
+# Respect existing templates and skip installation in CI or outside Git.
+[ "${HUSKY:-}" != 0 ] && [ -f .github/.gitmessage ] || exit 0
+git rev-parse --git-dir >/dev/null 2>&1 || exit 0
+if ! git config --get commit.template >/dev/null; then
+  git config --local commit.template .github/.gitmessage
+fi

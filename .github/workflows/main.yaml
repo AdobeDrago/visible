@@ -1,14 +1,108 @@
-name: Build
-on: [push]
+name: Code Checks
+on:
+  push:
+    branches-ignore: [badges, dragoscore-results]
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+env:
+  HUSKY: '0'
 
 jobs:
-  build:
+  checks:
+    permissions:
+      contents: read
+      pull-requests: read
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
-    - name: Use Node.js 20
-      uses: actions/setup-node@v7
-      with:
-        node-version: 24
-    - run: npm ci
-    - run: npm run lint
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint and project checks
+        run: npm run check
+      - name: Commit messages (push)
+        if: github.event_name == 'push' && !github.event.deleted
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            # A first push has no before SHA. Check the branch's full new history.
+            BEFORE=$(git merge-base origin/main "$AFTER" || true)
+          fi
+          if [[ -z "$BEFORE" || "$BEFORE" == "$AFTER" ]]; then
+            npx --no-install commitlint --strict --last
+          else
+            npx --no-install commitlint --strict --from "$BEFORE" --to "$AFTER"
+          fi
+      - name: Commit messages (pull request)
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: npx --no-install commitlint --strict --from "$BASE" --to "$HEAD"
+      - name: PR title, squash header and branch preview link
+        if: github.event_name == 'pull_request'
+        run: npm run check:pr
+      # Temporary push test. A push event itself has no PR title or description.
+      - name: Check open PRs from code-checks
+        if: github.event_name == 'push' && github.ref == 'refs/heads/code-checks' && !github.event.deleted
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" --paginate \
+            -f state=open -f head="$GITHUB_REPOSITORY_OWNER:$GITHUB_REF_NAME" \
+            | jq -c '.[] | {pull_request: {title, body, number, head: {ref: .head.ref}}}' > "$RUNNER_TEMP/prs.jsonl"
+          unset GH_TOKEN
+          if [[ ! -s "$RUNNER_TEMP/prs.jsonl" ]]; then
+            echo "No open PR from code-checks. Only the PR validation tests apply." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          while IFS= read -r event; do
+            printf '%s\n' "$event" > "$RUNNER_TEMP/pr.json"
+            GITHUB_EVENT_PATH="$RUNNER_TEMP/pr.json" npm run check:pr
+          done < "$RUNNER_TEMP/prs.jsonl"
+      - name: Test project checks and workflow configuration
+        run: node --test tools/lint/*.test.mjs
+      - name: Drago Standards report
+        if: always()
+        continue-on-error: true
+        run: |
+          node tools/lint/standards-score.mjs --json "$RUNNER_TEMP/standards.json" >> "$GITHUB_STEP_SUMMARY"
+          node tools/lint/standards-score.mjs --notice
+      - name: Save the test badge payload
+        if: always() && github.event_name == 'push' && github.ref == 'refs/heads/code-checks' && !github.event.deleted
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: drago-standards
+          path: ${{ runner.temp }}/standards.json
+          if-no-files-found: warn
+
+  badge:
+    needs: checks
+    if: always() && !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.deleted
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Publish Drago Standards for the latest main commit
+        env:
+          AUDITED_SHA: ${{ github.sha }}
+        run: |
+          node tools/lint/standards-score.mjs --json "$RUNNER_TEMP/standards.json" > /dev/null
+          bash .github/publish-badge.sh standards

@@ -7,3 +7,9 @@ package-lock.json
 test/*
 sync-block-collection.sh
 catalog/
+
+node_modules/
+tools/lint/
+*.config.mjs
+.github/
+.husky/
