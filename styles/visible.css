@@ -1,0 +1,465 @@
+/*
+ * Visible site theme.
+ * Loaded before first paint for pages with Metadata "Template: visible" (body.visible, see
+ * loadEager in scripts/scripts.js). Rules are scoped to body.visible so other sites in this
+ * project keep their look. Brand tokens live in styles/brand.css.
+ *
+ * Every selector starts with so it adds no specificity: a rule here
+ * matches the specificity of its styles/styles.css counterpart and wins only because this
+ * file loads later. Block CSS (.block ...) stays stronger and keeps the final say.
+ *
+ * Source: https://www.visible.com/m (VVO design system), measured with computed styles.
+ * Breakpoints follow the Visible blocks: 768px (type scale, gutters) and 1024px (split layout).
+ */
+
+/* theme rules are grouped by area (type, links, buttons, sections), not by specificity */
+/* stylelint-disable no-descending-specificity */
+
+/* ---------- base typography ---------- */
+
+body {
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height-m);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  letter-spacing: normal;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  line-height: var(--heading-line-height-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+h4 {
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+  font-weight: 500;
+  line-height: var(--heading-line-height-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+  line-height: var(--heading-line-height-xs);
+}
+
+/* footnote markers: keep the line box steady (source uses 6-8px; 0.65em stays legible) */
+:is(sup, sub) {
+  position: relative;
+  font-size: 0.65em;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+sup {
+  top: -0.5em;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+/* ---------- default content ---------- */
+
+main .default-content-wrapper > * {
+  margin-block: 0;
+}
+
+main .default-content-wrapper > * + * {
+  margin-top: 1.5rem;
+}
+
+main .default-content-wrapper :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+main .default-content-wrapper li + li {
+  margin-top: 0.5rem;
+}
+
+/*
+ * lead paragraph under a section title (source: 18/28 -> 24/32, medium).
+ * Classes come from decorateDefaultContentRoles() in scripts/scripts.js, so the rule matches in
+ * the DA quick-edit canvas too (it wraps every editable element, breaking sibling selectors).
+ */
+main .default-content-wrapper p.lead:not(.button-wrapper) {
+  font-size: var(--lead-font-size);
+  font-weight: 500;
+  line-height: var(--lead-line-height);
+}
+
+/* small print: footnotes authored as <p><sup>1</sup>...</p> (source: 12/16, 12px apart; class
+   set by decorateDefaultContentRoles, so copy that merely ends with a marker keeps its size) */
+main .default-content-wrapper p.footnote {
+  font-size: var(--body-font-size-xxs);
+  font-weight: 400;
+  line-height: var(--body-line-height-xxs);
+  text-align: start;
+}
+
+/* consecutive footnotes sit 12px apart (class set by decorateDefaultContentRoles) */
+main .default-content-wrapper p.footnote-continued {
+  margin-top: 0.75rem;
+}
+
+/* link row: a paragraph of plain links only (blog category links; class set by
+   decorateDefaultContentRoles). Source .blog-sub-nav: 16/24 links 24px apart, wrapping. */
+main .default-content-wrapper p.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+main .default-content-wrapper p.link-row a:any-link {
+  display: inline-block;
+  min-height: 1.5rem;
+  text-decoration: none;
+}
+
+main .default-content-wrapper p.link-row a:any-link:hover {
+  text-decoration: underline;
+}
+
+main > .section.light-grey .default-content-wrapper p.link-row a:any-link {
+  color: var(--color-ink);
+}
+
+/* long-form copy (legal pages; class set by decorateDefaultContentRoles): source 24/32 + 18/24 */
+main .default-content-wrapper.long-form h2 {
+  font-size: var(--heading-font-size-m);
+  line-height: var(--heading-line-height-m);
+}
+
+main .default-content-wrapper.long-form h3 {
+  font-size: var(--heading-font-size-s);
+  line-height: var(--heading-line-height-s);
+}
+
+/* page title: an uncoloured page that opens with its h1 (legal, sitemap, compare pages; class
+   set by decorateDefaultContentRoles). Source: centred, about 32px below the header. */
+main > .section:first-of-type:not(.cyan, .light-grey, .navy, .dark-blue, .blue, .blue-gradient):has(h1.page-title),
+html:has(meta[name="publication-date"]) main > .section:first-of-type {
+  padding-top: 2rem;
+}
+
+main > .section:not(.cyan, .light-grey, .navy, .dark-blue, .blue, .blue-gradient) h1.page-title {
+  text-align: center;
+}
+
+/* blog article (page Metadata "Publication Date"): 862px text column, blue start-aligned title */
+html:has(meta[name="publication-date"]) main > .section > div {
+  max-width: calc(53.875rem + 2 * var(--content-padding));
+}
+
+html:has(meta[name="publication-date"]) main .default-content-wrapper h1 {
+  color: var(--color-brand-blue);
+  font-size: 1.875rem;
+  line-height: 2.375rem;
+  text-align: start;
+}
+
+html:has(meta[name="publication-date"]) main .default-content-wrapper.long-form h2 {
+  font-size: var(--heading-font-size-l);
+  line-height: var(--heading-line-height-l);
+}
+
+@media (width >= 768px) {
+  html:has(meta[name="publication-date"]) main .default-content-wrapper h1 {
+    font-size: 2.25rem;
+    line-height: 2.75rem;
+  }
+}
+
+/* split band: a blue-gradient section of only a title and a picture (maintenance page);
+   stacked on mobile, side by side from 1024px like the source */
+@media (width >= 1024px) {
+  main > .section.blue-gradient > .default-content-wrapper:has(h1):has(picture):not(:has(h2, h3, ul, ol)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: center;
+    min-height: 25rem;
+  }
+
+  main > .section.blue-gradient > .default-content-wrapper:has(h1):has(picture):not(:has(h2, h3, ul, ol)) :is(h1, p) {
+    margin: 0;
+  }
+
+  main > .section.blue-gradient > .default-content-wrapper:has(h1):has(picture):not(:has(h2, h3, ul, ol)) p:has(picture) {
+    text-align: center;
+  }
+}
+
+/* ---------- links ---------- */
+
+a:any-link {
+  color: var(--link-color);
+  text-decoration: none;
+}
+
+/* links in running text are underlined (source), so they never rely on colour alone */
+main :is(p, li, dd, td) a:any-link:not(.button) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+main :is(p, li, dd, td) a:not(.button):hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+:is(a, button, [tabindex]):focus-visible {
+  outline: var(--focus-ring-width) dashed var(--focus-ring-color, #000);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* ---------- buttons (strong link = primary, em link = secondary, strong+em = accent) ---------- */
+
+a.button:any-link,
+button.button {
+  min-width: 4.125rem;
+  min-height: 2.625rem;
+  border: 1px solid var(--btn-border, currentcolor);
+  border-radius: var(--button-radius);
+  padding: 0.625rem 1.375rem;
+  background-color: var(--btn-bg, transparent);
+  color: var(--btn-label, inherit);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-s);
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.25rem;
+  text-decoration: none;
+  transition-property: background-color, border-color, outline-color, box-shadow, transform;
+  transition-duration: var(--motion-duration-medium);
+  transition-timing-function: var(--motion-easing);
+}
+
+/* colours per variant on light surfaces (white, light-grey, cyan) */
+:is(a.button, button.button).primary,
+:is(a.button, button.button).accent {
+  --btn-bg: var(--color-brand-blue);
+  --btn-border: var(--color-brand-blue);
+  --btn-label: var(--color-white);
+  --btn-active-bg: var(--color-dark-blue);
+}
+
+:is(a.button, button.button).secondary {
+  --btn-bg: transparent;
+  --btn-border: var(--color-brand-blue);
+  --btn-label: var(--color-brand-blue);
+  --btn-active-bg: rgb(170 168 163 / 12%);
+}
+
+/* hover / focus / active (states keep their colours: the base rule reads the variables) */
+:is(a.button, button.button):is(.primary, .secondary, .accent):is(:hover, :focus-visible) {
+  border-color: var(--btn-border);
+  background-color: var(--btn-bg);
+  color: var(--btn-label);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(a.button, button.button):is(.primary, .secondary, .accent):hover:not(:active) {
+    outline: 2px solid var(--btn-border);
+    outline-offset: 0;
+  }
+
+  :is(a.button, button.button):is(.primary, .accent):hover:not(:active) {
+    box-shadow: var(--button-glow);
+  }
+}
+
+:is(a.button, button.button):is(.primary, .secondary, .accent):focus-visible {
+  outline: var(--focus-ring-width) dashed var(--focus-ring-color, #000);
+  outline-offset: var(--focus-ring-offset);
+}
+
+:is(a.button, button.button):is(.primary, .secondary, .accent):active {
+  background-color: var(--btn-active-bg);
+  transform: scale(var(--button-active-scale));
+  transition-duration: var(--motion-duration-short);
+}
+
+a.button:is(.primary, .secondary, .accent)[aria-disabled="true"],
+button.button:is(.primary, .secondary, .accent):disabled {
+  border-color: var(--color-light-grey);
+  background-color: var(--color-light-grey);
+  color: #716f6d;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(a.button, button.button) {
+    transition: none;
+  }
+
+  :is(a.button, button.button):active {
+    transform: none;
+  }
+}
+
+/* ---------- sections ---------- */
+
+main > .section {
+  margin: var(--section-spacing) 0;
+}
+
+main > .section:first-of-type {
+  margin-top: 0;
+}
+
+/* max width includes the gutters (80rem = 1232px content + 2 x 24px), as on the source */
+main > .section > div {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  padding: 0 var(--content-padding);
+}
+
+/* colour bands: full-bleed surface with vertical padding */
+main > .section:is(.cyan, .light-grey, .navy, .dark-blue, .blue, .blue-gradient) {
+  padding: var(--band-padding) 0;
+}
+
+main > .section.cyan {
+  --link-color: var(--color-ink);
+  --link-hover-color: var(--color-ink);
+
+  background-color: var(--color-cyan);
+  color: var(--color-promo-ink);
+}
+
+main > .section.cyan :is(p, li) a:any-link:not(.button) {
+  font-weight: 700;
+}
+
+main > .section.light-grey {
+  background-color: var(--color-light-grey);
+  color: var(--color-ink);
+}
+
+/* dark surfaces: white text, white links, inverted buttons, white focus ring */
+main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) {
+  --heading-color: var(--color-white);
+  --link-color: var(--color-white);
+  --link-hover-color: var(--color-white);
+  --focus-ring-color: var(--color-white);
+
+  color: var(--color-white);
+}
+
+main > .section.navy {
+  background-color: var(--color-navy);
+}
+
+main > .section.dark-blue {
+  background-color: var(--color-dark-blue);
+}
+
+main > .section.blue {
+  background-color: var(--color-brand-blue);
+}
+
+/* pink top stop sits in the band's top padding (text never on it: white/pink is 2.8:1) */
+main > .section.blue-gradient {
+  background-color: var(--color-dark-blue);
+  background-image: var(--gradient-blue);
+}
+
+main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) :is(a.button, button.button):is(.primary, .accent) {
+  --btn-bg: var(--color-white);
+  --btn-border: var(--color-white);
+  --btn-label: var(--color-brand-blue);
+  --btn-active-bg: var(--color-white);
+}
+
+main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) :is(a.button, button.button).secondary {
+  --btn-bg: transparent;
+  --btn-border: var(--color-white);
+  --btn-label: var(--color-white);
+  --btn-active-bg: rgb(221 218 212 / 13%);
+}
+
+/* promo strip: a default-content-only cyan band at the top of the page (source: 12px padding) */
+main > .section.cyan:first-of-type:not(:has(> :not(.default-content-wrapper))) {
+  padding: 0.75rem 0;
+}
+
+/*
+ * Contained bands (source: rounded card inside the 1232px column): navy / light-grey
+ * "centered" sections that hold only default content (bring-a-friend, BYOD, SIM Central),
+ * and the dark-blue "split" coverage band. Other colour sections stay full-bleed.
+ */
+main > .section:is(.navy, .light-grey).centered:not(:has(> :not(.default-content-wrapper))),
+main > .section.dark-blue.split {
+  box-sizing: border-box;
+  width: calc(100% - 2 * var(--content-padding));
+  max-width: calc(var(--content-max-width) - 2 * var(--content-padding));
+  margin-inline: auto;
+  border-radius: var(--band-radius);
+}
+
+main > .section.dark-blue.split {
+  border-radius: var(--band-radius-s);
+  padding: var(--content-padding);
+}
+
+main > .section.dark-blue.split > div {
+  padding: 0;
+}
+
+/* centered: default content (headings, copy, buttons) centred */
+main > .section.centered > .default-content-wrapper {
+  text-align: center;
+}
+
+/* split: default content beside the block (source: stacked < 1024px, side by side above) */
+main > .section.split > div + div {
+  margin-top: 1.5rem;
+}
+
+@media (width >= 1024px) {
+  main > .section.split {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding-inline: max(var(--content-padding), (100% - var(--content-max-width)) / 2 + var(--content-padding));
+  }
+
+  main > .section.dark-blue.split {
+    padding-inline: var(--content-padding);
+  }
+
+  /* column ratio: --split-text / --split-block (default 7:5, source coverage band) */
+  main > .section.split > div {
+    flex: var(--split-block, 5) 1 0;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main > .section.split > .default-content-wrapper {
+    flex-grow: var(--split-text, 7);
+  }
+}

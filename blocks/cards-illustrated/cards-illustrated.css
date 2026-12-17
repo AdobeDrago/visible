@@ -140,12 +140,13 @@
   line-height: var(--heading-line-height-s);
 }
 
-/* white icon tiles on a cyan band (/plans/plus, /plans/plus-pro international benefits) */
-main .section.cyan .cards-illustrated:not(.inline-icon) ul:has(> .cards-illustrated-card) {
+/* white icon tiles on a colour band (cyan: /plans/plus, /plans/plus-pro international benefits;
+   dark: /get, /back-market steps) */
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) ul:has(> .cards-illustrated-card) {
   gap: 1.5rem;
 }
 
-main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card {
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card {
   box-sizing: border-box;
   gap: 0.375rem;
   padding: 1.5rem;
@@ -154,26 +155,26 @@ main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card 
   color: var(--heading-color);
 }
 
-main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card-image {
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card-image {
   align-items: flex-start;
   height: auto;
 }
 
-main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card-image img {
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card-image img {
   width: 2.5rem;
   height: 2.5rem;
   margin: 0;
   object-fit: contain;
 }
 
-main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body {
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body {
   justify-content: flex-start;
   gap: 1.5rem;
   padding: 0;
   text-align: start;
 }
 
-main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body p:not(.button-wrapper) {
+main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body p:not(.button-wrapper) {
   font-size: var(--lead-font-size);
   line-height: var(--lead-line-height);
 }
@@ -319,15 +320,15 @@ main .section:is(.navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated.in
     flex: 0 1 calc((100% - 1.5rem) / 2);
   }
 
-  main .section.cyan .cards-illustrated:not(.inline-icon) {
+  main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) {
     width: auto;
   }
 
-  main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card {
+  main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card {
     padding: 1.5rem;
   }
 
-  main .section.cyan .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body {
+  main .section:is(.cyan, .navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card-body {
     padding: 0;
   }
 
@@ -385,5 +386,56 @@ main .section:is(.navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated.in
 
   .cards-illustrated.inline-icon ul:has(> .cards-illustrated-card:nth-child(4):last-child) > .cards-illustrated-card {
     flex-basis: calc((100% - 4.5rem) / 4);
+  }
+}
+
+/* white tiles on a dark band: ink text, brand-blue links and focus ring (the band sets white) */
+main .section:is(.navy, .dark-blue, .blue, .blue-gradient) .cards-illustrated:not(.inline-icon) .cards-illustrated-card {
+  --heading-color: var(--color-ink);
+  --link-color: var(--color-brand-blue);
+  --link-hover-color: var(--color-brand-blue);
+  --focus-ring-color: var(--color-brand-blue);
+
+  color: var(--color-ink);
+}
+
+/*
+ * logo tiles: no heading and no link in any tile (/deals/choose-your-own-gift-card gift cards).
+ * Source: navy tile, 24px radius, full-width picture, 24/32 bold white name; 1 / 2 / 4 per row.
+ */
+.cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) .cards-illustrated-card {
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 1.5rem;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) .cards-illustrated-card-image {
+  height: auto;
+}
+
+.cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) .cards-illustrated-card-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) .cards-illustrated-card-body {
+  justify-content: center;
+  padding: 2.625rem 1rem;
+}
+
+.cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) .cards-illustrated-card-body p:not(.button-wrapper) {
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 2rem;
+}
+
+@media (width >= 1024px) {
+  .cards-illustrated:not(.inline-icon):has(.cards-illustrated-card-body p:not(.button-wrapper)):not(:has(h2, h3, h4, a)) ul:has(> .cards-illustrated-card:nth-child(5)) > .cards-illustrated-card {
+    flex: 0 1 calc((100% - 4.5rem) / 4);
   }
 }

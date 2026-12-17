@@ -9,7 +9,7 @@ Model: `standalone`
 Single block table. One row per card. Cells:
 
 - **Image cell**: one picture, or 2-3 pictures as responsive alternatives in the order desktop, tablet, mobile (two pictures = desktop, mobile). Only the matching one shows: mobile below 768px, tablet 768-1023px, desktop from 1024px.
-- **Text cell**: optional eyebrow paragraph (any paragraph above the heading), heading, text, and a paragraph of CTA links. Every link in the CTA paragraph renders as a pill button.
+- **Text cell**: optional eyebrow paragraph (any paragraph above the heading), heading, text, and a paragraph of CTA links. Every link in the CTA paragraph renders as a pill button. A plain text paragraph right after the CTA paragraph (e.g. a blog teaser date `May 30, 2024`) shows below the button on phones and beside it from 768px.
 
 Cell order sets where the image goes: put the image cell first for image-on-top, or the text cell first for image-on-bottom. A card without an image uses a single text cell.
 

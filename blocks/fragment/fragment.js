@@ -12,18 +12,23 @@ import {
 import {
   loadSections,
 } from '../../scripts/aem.js';
+import resolveRelativeUrls, { resolveRelative } from '../../scripts/relative-urls.js';
 
 /**
  * Loads a fragment.
- * @param {string} path The path to the fragment
+ * @param {string} fragmentPath The path to the fragment: root-relative (/fragments/x) or
+ * page-relative (../fragments/x), which resolves against the current page
  * @returns {HTMLElement} The root element of the fragment
  */
-export async function loadFragment(path) {
+export async function loadFragment(fragmentPath) {
+  const path = resolveRelative(fragmentPath, window.location.href);
   if (path && path.startsWith('/') && !path.startsWith('//')) {
-    const resp = await fetch(`${path}.plain.html`);
+    const resp = await fetch(`${path.replace(/(\.plain)?\.html$/, '')}.plain.html`);
     if (resp.ok) {
       const main = document.createElement('main');
       main.innerHTML = await resp.text();
+      // links/media written relative to the fragment document itself
+      resolveRelativeUrls(main, resp.url);
 
       // reset base path for media to fragment base
       const resetAttributeBase = (tag, attr) => {

@@ -62,7 +62,7 @@
  * Dark sections (and `steps`, authored in a blue-gradient band): white outline and labels,
  * selected pill light blue with navy text (source fill #add1fb; its white label was 1.6:1).
  */
-:where(body.visible) .tabs,
+.tabs,
 .tabs.steps {
   --tabs-pill-border: var(--color-brand-blue, #1800ff);
   --tabs-pill-label: var(--color-brand-blue, #1800ff);
@@ -71,7 +71,7 @@
   --tabs-focus-ring: var(--focus-ring-color, var(--color-brand-blue, #1800ff));
 }
 
-:where(body.visible) main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
+main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
   --tabs-pill-border: var(--color-white, #fff);
   --tabs-pill-label: var(--color-white, #fff);
   --tabs-pill-selected-bg: #add1fb;
@@ -79,7 +79,7 @@
   --tabs-focus-ring: var(--color-white, #fff);
 }
 
-:where(body.visible) .tabs .tabs-list,
+.tabs .tabs-list,
 .tabs.steps .tabs-list {
   box-sizing: border-box;
   gap: 0;
@@ -92,7 +92,7 @@
   overflow: visible;
 }
 
-:where(body.visible) .tabs .tabs-list button,
+.tabs .tabs-list button,
 .tabs.steps .tabs-list button {
   display: flex;
   flex: 1 1 0;
@@ -114,7 +114,7 @@
   transition: none;
 }
 
-:where(body.visible) .tabs .tabs-list button[aria-selected='true'],
+.tabs .tabs-list button[aria-selected='true'],
 .tabs.steps .tabs-list button[aria-selected='true'] {
   border: 0;
   background-color: var(--tabs-pill-selected-bg);
@@ -122,13 +122,13 @@
   cursor: default;
 }
 
-:where(body.visible) .tabs .tabs-list button:focus-visible,
+.tabs .tabs-list button:focus-visible,
 .tabs.steps .tabs-list button:focus-visible {
   outline: var(--focus-ring-width, 0.125rem) solid var(--tabs-focus-ring);
   outline-offset: var(--focus-ring-offset, 0.125rem);
 }
 
-:where(body.visible) .tabs .tabs-panel,
+.tabs .tabs-panel,
 .tabs.steps .tabs-panel {
   margin: 0;
   border: 0;
@@ -138,16 +138,16 @@
 
 /* ---------- Visible plain tabs: rate table + disclaimers (source: comparison table) ---------- */
 
-:where(body.visible) .tabs:not(.steps) .tabs-list {
+.tabs:not(.steps) .tabs-list {
   margin-bottom: 2rem;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel {
+.tabs:not(.steps) .tabs-panel {
   max-width: 55.625rem;
   margin-inline: auto;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel table {
+.tabs:not(.steps) .tabs-panel table {
   width: calc(100% + 2 * var(--content-padding, 1rem));
   margin-inline: calc(-1 * var(--content-padding, 1rem));
   border-collapse: collapse;
@@ -157,7 +157,7 @@
   text-align: center;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel :is(th, td) {
+.tabs:not(.steps) .tabs-panel :is(th, td) {
   border: 0 solid var(--color-white, #fff);
   border-bottom-width: 1px;
   padding: 1rem 0.5rem;
@@ -166,12 +166,12 @@
   overflow-wrap: break-word;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel :is(th, td) + :is(th, td) {
+.tabs:not(.steps) .tabs-panel :is(th, td) + :is(th, td) {
   border-left-width: 1px;
 }
 
 /* header row: plan names on the plan colours */
-:where(body.visible) .tabs:not(.steps) .tabs-panel th {
+.tabs:not(.steps) .tabs-panel th {
   padding: 2rem 0.5rem;
   background-color: var(--color-brand-blue, #1800ff);
   color: var(--color-white, #fff);
@@ -180,25 +180,25 @@
   line-height: var(--heading-line-height-m, 1.75rem);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel th:first-child {
+.tabs:not(.steps) .tabs-panel th:first-child {
   border-start-start-radius: 1rem;
   background-color: #e6e6e6;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel th:nth-child(3) {
+.tabs:not(.steps) .tabs-panel th:nth-child(3) {
   background-color: var(--color-dark-blue, #0c0172);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel th:nth-child(4) {
+.tabs:not(.steps) .tabs-panel th:nth-child(4) {
   background-color: var(--color-navy, #05012f);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel th:last-child {
+.tabs:not(.steps) .tabs-panel th:last-child {
   border-start-end-radius: 1rem;
 }
 
 /* prices */
-:where(body.visible) .tabs:not(.steps) .tabs-panel td {
+.tabs:not(.steps) .tabs-panel td {
   height: 6.125rem;
   background-color: #deecfd;
   color: var(--color-ink, #1e1e1e);
@@ -208,7 +208,7 @@
 }
 
 /* row labels */
-:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child {
+.tabs:not(.steps) .tabs-panel td:first-child {
   background-color: #e6e6e6;
   color: #000;
   font-size: var(--body-font-size-m, 1rem);
@@ -216,87 +216,87 @@
 }
 
 /* "<strong>Mobile plan</strong><br>Save ..." : only the strong part is bold */
-:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child:has(strong) {
+.tabs:not(.steps) .tabs-panel td:first-child:has(strong) {
   font-weight: 400;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel td:first-child strong {
+.tabs:not(.steps) .tabs-panel td:first-child strong {
   font-weight: 700;
 }
 
 /* totals row closed by a black rule */
-:where(body.visible) .tabs:not(.steps) .tabs-panel tr:last-child td {
+.tabs:not(.steps) .tabs-panel tr:last-child td {
   border-bottom: 2px solid #000;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel td:nth-child(3):not(:last-child) {
+.tabs:not(.steps) .tabs-panel td:nth-child(3):not(:last-child) {
   background-color: var(--color-white, #fff);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel td del {
+.tabs:not(.steps) .tabs-panel td del {
   display: inline-block;
 }
 
 /* narrow columns: the unit goes under the amount instead of breaking mid-word */
-:where(body.visible) .tabs:not(.steps) .tabs-panel td .tabs-price-unit {
+.tabs:not(.steps) .tabs-panel td .tabs-price-unit {
   display: block;
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel td[colspan] .tabs-price-unit {
+.tabs:not(.steps) .tabs-panel td[colspan] .tabs-price-unit {
   display: inline;
 }
 
 /* strike-through list price and the /mo, /yr unit (source: 18/24, medium) */
-:where(body.visible) .tabs:not(.steps) .tabs-panel td :is(del, .tabs-price-unit) {
+.tabs:not(.steps) .tabs-panel td :is(del, .tabs-price-unit) {
   font-size: 1.125rem;
   font-weight: 500;
   line-height: 1.5rem;
 }
 
 /* totals row: plan colours */
-:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:not(:first-child) {
+.tabs:not(.steps) .tabs-panel tbody tr:last-child td:not(:first-child) {
   background-color: var(--color-brand-blue, #1800ff);
   color: var(--color-white, #fff);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(3) {
+.tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(3) {
   background-color: var(--color-dark-blue, #0c0172);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(4) {
+.tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(4) {
   background-color: var(--color-navy, #05012f);
 }
 
-:where(body.visible) .tabs:not(.steps) .tabs-panel p {
+.tabs:not(.steps) .tabs-panel p {
   margin: 1rem 0;
   text-align: center;
 }
 
 @media (width >= 768px) {
-  :where(body.visible) .tabs .tabs-list,
+  .tabs .tabs-list,
   .tabs.steps .tabs-list {
     margin-block: 2.5rem;
   }
 
-  :where(body.visible) .tabs:not(.steps) .tabs-list {
+  .tabs:not(.steps) .tabs-list {
     margin-bottom: 2rem;
   }
 
-  :where(body.visible) .tabs:not(.steps) .tabs-panel table {
+  .tabs:not(.steps) .tabs-panel table {
     width: 100%;
     margin-inline: 0;
   }
 
-  :where(body.visible) .tabs:not(.steps) .tabs-panel th {
+  .tabs:not(.steps) .tabs-panel th {
     font-size: var(--heading-font-size-l, 1.875rem);
     line-height: var(--heading-line-height-l, 2.375rem);
   }
 
-  :where(body.visible) .tabs:not(.steps) .tabs-panel td .tabs-price-unit {
+  .tabs:not(.steps) .tabs-panel td .tabs-price-unit {
     display: inline;
   }
 
-  :where(body.visible) .tabs:not(.steps) .tabs-panel td {
+  .tabs:not(.steps) .tabs-panel td {
     height: 7.25rem;
     font-size: 2.25rem;
     line-height: 2.75rem;
@@ -415,7 +415,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :where(body.visible) .tabs .tabs-list button,
+  .tabs .tabs-list button,
   .tabs.steps .tabs-list button {
     transition: background-color 0.2s var(--motion-easing, cubic-bezier(0.4, 0, 0.2, 1)), color 0.2s var(--motion-easing, cubic-bezier(0.4, 0, 0.2, 1));
   }

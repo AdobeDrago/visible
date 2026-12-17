@@ -41,13 +41,13 @@
   text-align: left;
 }
 
-.table table th p,
-.table table td p {
+.table table th p {
   margin: 0;
 }
 
-.table table td p + p {
-  margin-top: 0.25em;
+/* paragraphs in a cell: small spacing without sibling selectors (DA quick-edit wraps each p) */
+.table table td p {
+  margin: 0 0 0.25em;
 }
 
 /* no header variant */
@@ -165,3 +165,33 @@
     padding-block: 2rem;
   }
 }
+
+/* stylelint-disable no-descending-specificity */
+
+/*
+ * plain table with a header row (plan matrix, source visible.com/m/globalpass): equal
+ * columns, roomy top-aligned cells, 30/38 bold header row with light-blue alternate columns.
+ * Narrow screens scroll the table sideways (the block scrolls) instead of squeezing it.
+ */
+.table:not(.comparison, .no-header, .striped, .bordered) table {
+  min-width: 40rem;
+  border: 1px solid #e5e7eb;
+  table-layout: fixed;
+}
+
+.table:not(.comparison, .no-header, .striped, .bordered) table :is(th, td) {
+  border: 1px solid #e5e7eb;
+  padding: 1.5rem 1.25rem;
+  vertical-align: top;
+}
+
+.table:not(.comparison, .no-header, .striped, .bordered) table th {
+  font-size: var(--heading-font-size-l, 1.875rem);
+  line-height: var(--heading-line-height-l, 2.375rem);
+  vertical-align: middle;
+}
+
+.table:not(.comparison, .no-header, .striped, .bordered) table th:nth-child(even) {
+  background-color: #b9d8fc;
+}
+/* stylelint-enable no-descending-specificity */

@@ -1,0 +1,49 @@
+/*
+ * Blog share buttons (source visible.com/m/blog/... .blog-share-buttons):
+ * a row of 24px navy icons 52px apart, "Copied Link!" shown after the row.
+ * Targets are 40px square (WCAG 2.5.8), the icon keeps the source position.
+ */
+.share-buttons .share-buttons-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline-start: -0.25rem;
+}
+
+.share-buttons .share-buttons-item {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  padding: 0;
+  background: transparent;
+  color: var(--color-navy, #05012f);
+  font: inherit;
+  cursor: pointer;
+}
+
+.share-buttons .share-buttons-item:hover {
+  color: var(--color-brand-blue, #1800ff);
+}
+
+.share-buttons .share-buttons-item svg {
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.share-buttons .share-buttons-status {
+  color: var(--color-ink, #1e1e1e);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.share-buttons .share-buttons-status:empty {
+  display: none;
+}

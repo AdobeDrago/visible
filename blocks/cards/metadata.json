@@ -7,24 +7,29 @@
     "description": "'We're making news' press tiles: award/outlet title, article title, source link."
   },
   "contentPattern": {
-    "structure": "One row per card. Cells: optional image cell (picture only) | text cell. With option press: one text cell: bold title (heading or bold paragraph), article title paragraph, source link paragraph.",
+    "structure": "One row per card. Cells: optional image cell (picture only) | text cell. With option press: one text cell: bold title (heading or bold paragraph), article title paragraph, source link paragraph. With option product: image cell (one picture) | text cell: badge paragraph, brand paragraph, H3 name linked to the product page (tile link), financing paragraph, optional secondary link paragraph, price paragraph (last).",
     "description": "Five press tiles on a brand-blue section, three per row with the last row centred."
   },
   "options": [
     {
       "class": "press",
       "label": "Press tiles (text only, white)"
+    },
+    {
+      "class": "product",
+      "label": "Product / device tiles (whole tile links to the product page)"
     }
   ],
   "memberVariantIds": [],
   "sourceUrl": "https://www.visible.com/m/about-us",
   "usage": {
-    "summary": "Press / news tiles (option press).",
+    "summary": "Press / news tiles (option press); device tiles on brand pages (option product).",
     "pagesUsing": [
-      "/m/about-us"
+      "/m/about-us",
+      "/m/apple"
     ],
-    "reuseCount": 1,
-    "lastUsed": "2026-12-15"
+    "reuseCount": 2,
+    "lastUsed": "2026-12-16"
   },
-  "reuseGuidance": "Use for generic image + text cards. Use press for text-only press mentions linking out. For promo tiles use cards-bento."
+  "reuseGuidance": "Use for generic image + text cards. Use press for text-only press mentions linking out. For promo tiles use cards-bento. Use product for device grids (image | badge, brand, linked H3 name, financing, price); later replaceable by a commerce product list with the same DOM (see README)."
 }

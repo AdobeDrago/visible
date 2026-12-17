@@ -1,0 +1,166 @@
+/*
+ * product-list: PLP toolbar (filter chips + sort), result count and empty state.
+ * Tiles are `cards product` (blocks/cards/cards.css, loaded by product-list.js): no tile styles here.
+ * Source: visible.com/buy/phones .device-filters (light-grey band, white pills with blue
+ * labels, selected pill blue with a check, dividers between filter groups, "Sort By" right).
+ * Mobile first; filters and sort sit side by side from 1024px. Class selectors only (DA quick-edit safe).
+ */
+
+.product-list .product-list-title {
+  margin: 0 0 1.5rem;
+  text-align: center;
+}
+
+/* light-grey band, full bleed behind the toolbar without widening the page */
+.product-list .product-list-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block-start: 1.5rem;
+  padding-block: 1rem;
+  background-color: var(--color-light-grey-alt, #f5f5f5);
+  box-shadow: 0 0 0 100vmax var(--color-light-grey-alt, #f5f5f5);
+  clip-path: inset(0 -100vmax);
+}
+
+.product-list .product-list-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 0.5rem;
+}
+
+.product-list .product-list-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.125rem;
+  margin: 0;
+  border: 1px solid var(--color-white, #fff);
+  border-radius: var(--button-radius, 62.5rem);
+  padding: 0.375rem 0.75rem;
+  background-color: var(--color-white, #fff);
+  color: var(--color-brand-blue, #1800ff);
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  cursor: pointer;
+}
+
+.product-list .product-list-chip:hover {
+  border-color: var(--color-brand-blue, #1800ff);
+}
+
+.product-list .product-list-chip[aria-pressed="true"] {
+  border-color: var(--color-brand-blue, #1800ff);
+  background-color: var(--color-brand-blue, #1800ff);
+  color: var(--color-white, #fff);
+}
+
+/* check mark on the selected pill (drawn, so no icon request) */
+.product-list .product-list-chip[aria-pressed="true"]::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.3125rem;
+  margin-block-start: -0.1875rem;
+  border-bottom: 0.125rem solid currentcolor;
+  border-left: 0.125rem solid currentcolor;
+  transform: rotate(-45deg);
+}
+
+.product-list .product-list-divider {
+  align-self: stretch;
+  width: 1px;
+  background-color: #c6c6c6;
+}
+
+/* sort sits at the end of the band (source: "Sort By" right-aligned at all widths) */
+.product-list .product-list-sort {
+  display: flex;
+  align-self: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ink, #1e1e1e);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.product-list .product-list-select {
+  min-height: 2.5rem;
+  border: 1px solid #6f7171;
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.75rem;
+  background-color: var(--color-white, #fff);
+  color: var(--color-ink, #1e1e1e);
+  font-family: var(--body-font-family);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.product-list .product-list-select:focus-visible {
+  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, #000);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+.product-list .product-list-status {
+  margin: 1.5rem 0 1rem;
+  color: var(--color-ink, #1e1e1e);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.product-list .product-list-empty {
+  padding-block: 2rem 3rem;
+  text-align: center;
+}
+
+.product-list .product-list-empty p {
+  margin: 0 0 1.5rem;
+  color: var(--color-ink, #1e1e1e);
+}
+
+/* sale price: regular price struck through before the final price */
+.product-list .cards-product-price del {
+  margin-inline-end: 0.25rem;
+  color: #5d5d5d;
+  font-size: 0.8125rem;
+}
+
+.product-list .product-list-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (width >= 768px) {
+  .product-list .product-list-status {
+    max-width: 57.375rem;
+    margin-inline: auto;
+  }
+}
+
+@media (width >= 1024px) {
+  .product-list .product-list-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .product-list .product-list-sort {
+    flex-shrink: 0;
+    align-self: auto;
+    margin-inline-start: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .product-list .product-list-chip[aria-pressed="true"] {
+    border-width: 0.1875rem;
+  }
+}
+

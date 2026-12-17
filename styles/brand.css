@@ -1,83 +1,119 @@
 /*
- * Visible brand tokens, extracted from https://www.visible.com/m/home
- * (computed styles; see migration-work/brand.json).
+ * Visible brand tokens (source: https://www.visible.com/m, VVO design system, measured
+ * 2026-12 with migration-work/brand.json + computed styles). Imported first by styles.css.
+ *
+ * Scoping: this project also serves another demo site (root pages, styles/styles.css).
+ * Every token is scoped to body.visible (page Metadata "Template: visible"), including the
+ * Visible colour names (--color-*, --button-*). They are NOT set on :root on purpose: the
+ * legacy header/footer rules read --color-white / --color-promo-ink / --color-brand-blue
+ * without fallbacks and rely on them being undefined on the other site's pages. Shared
+ * library blocks (cards, tabs, table) carry identical fallbacks, so they are unaffected.
+ * Global Visible rules (typography, buttons, sections) live in styles/visible.css.
  */
 
 :root {
-  /* brand palette */
-  --color-brand-blue: #1800ff;
-  --color-navy: #05012f;
-  --color-dark-blue: #0c0172;
-  --color-cyan: #0ef;
-  --color-lavender: #ebedf8;
-  --color-promo-ink: #000330;
-  --color-ink: #1e1e1e;
-  --color-white: #fff;
-  --color-grey-hover: #747676;
-  --color-glow: rgb(255 93 182 / 75%);
-  --color-glow-soft: rgb(255 93 182 / 50%);
+  /* VVO surfaces */
+  --color-white: #fff; /* lightPrimary */
+  --color-light-grey: #ebedf8; /* lightSecondary */
+  --color-lavender: #ebedf8; /* cards-bento lavender = lightSecondary */
+  --color-light-grey-alt: #f5f5f5; /* home-internet address strip */
+  --color-cyan: #0ef; /* lightBrandNeutral */
+  --color-navy: #05012f; /* darkPrimary */
+  --color-dark-blue: #0c0172; /* darkSecondary */
+  --color-brand-blue: #1800ff; /* darkBrandHighlight, links, primary button */
+  --color-pink: #ff5db6; /* gradient top stop + hover glow */
 
-  /* semantic colors */
+  /* text */
+  --color-ink: #1e1e1e; /* headings / UI text on light surfaces */
+  --color-body-ink: #202020; /* running text */
+  --color-promo-ink: #000330; /* promo strip text on cyan */
+
+  /* gradients */
+  --gradient-blue: linear-gradient(180deg, var(--color-pink) -5%, var(--color-brand-blue) 15%, var(--color-dark-blue) 100%);
+
+  /* buttons (VVO button large) */
+  --button-radius: 62.5rem;
+  --button-glow: 0 1px 4px 0 rgb(255 93 182 / 75%), 0 6px 10px 0 rgb(255 93 182 / 50%);
+  --button-active-scale: 0.93;
+  --focus-ring-width: 0.125rem;
+  --focus-ring-offset: 0.125rem;
+  --motion-duration-short: 100ms;
+  --motion-duration-medium: 250ms;
+  --motion-easing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* boilerplate colour tokens */
   --background-color: var(--color-white);
-  --light-color: var(--color-lavender);
-  --dark-color: var(--color-navy);
-  --text-color: #202020;
+  --light-color: var(--color-light-grey);
+  --dark-color: var(--color-dark-blue);
+  --text-color: var(--color-body-ink);
   --heading-color: var(--color-ink);
-  --link-color: #2020e0;
-  --link-hover-color: #2020e0;
+  --link-color: var(--color-brand-blue);
+  --link-hover-color: var(--color-brand-blue);
 
   /* fonts */
   --body-font-family: aeonik, aeonik-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
-  --heading-font-family: aeonik, aeonik-fallback, -apple-system, blinkmacsystemfont, 'Segoe UI', roboto, sans-serif;
+  --heading-font-family: var(--body-font-family);
 
-  /* body sizes (mobile first) */
-  --body-font-size-l: 18px;
-  --body-font-size-m: 16px;
-  --body-font-size-s: 14px;
-  --body-font-size-xs: 12px;
-  --body-line-height: 24px;
+  /* body sizes (VVO body-large / medium / small / micro) */
+  --body-font-size-m: 1rem;
+  --body-line-height-m: 1.5rem;
+  --body-font-size-s: 0.875rem;
+  --body-line-height-s: 1.25rem;
+  --body-font-size-xs: 0.8125rem;
+  --body-line-height-xs: 1.125rem;
+  --body-font-size-xxs: 0.75rem;
+  --body-line-height-xxs: 1rem;
 
-  /* heading sizes (mobile first) */
-  --heading-font-size-xxl: 36px;
-  --heading-font-size-xl: 30px;
-  --heading-font-size-l: 24px;
-  --heading-font-size-m: 20px;
-  --heading-font-size-s: 18px;
-  --heading-font-size-xs: 16px;
+  /* lead paragraph under a section title (VVO title-2xsmall -> title-xsmall, medium) */
+  --lead-font-size: 1.125rem;
+  --lead-line-height: 1.75rem;
 
-  /* buttons */
-  --button-radius: 9999px;
-  --button-padding: 11px 23px;
-  --button-font-size: 14px;
-  --button-line-height: 20px;
-  --button-glow: 0 1px 4px 0 var(--color-glow), 0 6px 10px 0 var(--color-glow-soft);
+  /* heading sizes, mobile (< 768px) */
+  --heading-font-size-xxl: 1.875rem;
+  --heading-line-height-xxl: 2.375rem;
+  --heading-font-size-xl: 1.875rem;
+  --heading-line-height-xl: 2.375rem;
+  --heading-font-size-l: 1.5rem;
+  --heading-line-height-l: 2rem;
+  --heading-font-size-m: 1.25rem;
+  --heading-line-height-m: 1.75rem;
+  --heading-font-size-s: 1.125rem;
+  --heading-line-height-s: 1.75rem;
+  --heading-font-size-xs: 1rem;
+  --heading-line-height-xs: 1.5rem;
 
   /* layout */
-  --content-max-width: 1284px;
-  --content-padding: 16px;
-  --section-spacing: 32px;
-  --panel-radius: 24px;
+  --content-padding: 1rem;
+  --content-max-width: 80rem; /* 1232px content + 24px gutters */
+  --section-spacing: 2.5rem;
+  --band-padding: 2.5rem;
+  --band-radius: 1.5rem;
+  --band-radius-s: 1rem;
 
-  /* nav height (source header: 74px mobile, 111px desktop) */
-  --nav-height: 74px;
+  /* header bar heights (match blocks/header/header.css) so the empty header reserves its space */
+  --nav-height: 4.625rem;
 }
 
 @media (width >= 768px) {
   :root {
-    --content-padding: 24px;
+    --lead-font-size: 1.5rem;
+    --lead-line-height: 2rem;
+    --heading-font-size-xxl: 3rem;
+    --heading-line-height-xxl: 3.75rem;
+    --heading-font-size-xl: 3rem;
+    --heading-line-height-xl: 3.75rem;
+    --heading-font-size-l: 1.875rem;
+    --heading-line-height-l: 2.375rem;
+    --heading-font-size-m: 1.5rem;
+    --heading-line-height-m: 2rem;
   }
 }
 
 @media (width >= 1024px) {
   :root {
-    /* heading sizes (desktop) */
-    --heading-font-size-xxl: 48px;
-    --heading-font-size-xl: 48px;
-    --heading-font-size-l: 30px;
-    --heading-font-size-m: 24px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
-    --body-font-size-l: 24px;
-    --nav-height: 111px;
+    /* source gutters: 16px up to 1023px, 24px from 1024px (1232px content at 1280px) */
+    --content-padding: 1.5rem;
+    --section-spacing: 3rem;
+    --nav-height: 6.9375rem;
   }
 }

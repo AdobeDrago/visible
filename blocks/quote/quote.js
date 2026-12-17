@@ -8,6 +8,8 @@ export default async function decorate(block) {
   if (attribution) {
     attribution.className = 'quote-attribution';
     blockquote.append(attribution);
+    // member testimonial: name + "member since" lines -> quotation shown first as the title
+    if (attribution.querySelectorAll('p').length > 1) block.classList.add('quote-testimonial');
     const ems = attribution.querySelectorAll('em');
     ems.forEach((em) => {
       const cite = document.createElement('cite');
