@@ -1,0 +1,612 @@
+{
+  "rubric": "Visible automated DragoScore v2",
+  "auditedAt": "2026-12-17T14:47:08.298Z",
+  "branch": "main",
+  "preview": "https://main--visible--adobedrago.aem.page",
+  "commit": "506b46834816d173b6524469fa5f6597741210a7",
+  "scorerCommit": "506b46834816d173b6524469fa5f6597741210a7",
+  "runtimeSha256": "d2ffef0d738319ef6084b1b591f391231bc817f39552258d8b7e6ffb0f22fb13",
+  "chromium": "151.0.7922.34",
+  "qualityCheckPassed": true,
+  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50079689561",
+  "reference": "https://www.visible.com",
+  "blockLibraries": [
+    {
+      "url": "https://main--visible--adobedrago.aem.page/library/blocks.json",
+      "status": 404,
+      "entries": 0,
+      "rows": []
+    },
+    {
+      "url": "https://main--visible--adobedrago.aem.page/tools/sidekick/library/blocks.json",
+      "status": 404,
+      "entries": 0,
+      "rows": []
+    }
+  ],
+  "templateLibraries": [
+    {
+      "url": "https://main--visible--adobedrago.aem.page/library/templates.json",
+      "status": 404,
+      "entries": 0,
+      "rows": []
+    },
+    {
+      "url": "https://main--visible--adobedrago.aem.page/tools/sidekick/library/templates.json",
+      "status": 404,
+      "entries": 0,
+      "rows": []
+    }
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "score": 71.71,
+  "scoreMaximum": 95,
+  "badgeMessage": "72/95*",
+  "coverage": {
+    "desktop": 0,
+    "mobile": 0,
+    "total": 1
+  },
+  "libraryCoverage": {
+    "blocks": {
+      "total": 21,
+      "listed": [],
+      "unlisted": [
+        "accordion",
+        "cards",
+        "cards-bento",
+        "cards-illustrated",
+        "cards-link-tile",
+        "cards-plan-facts",
+        "columns",
+        "columns-inline-cta",
+        "columns-media-banner",
+        "footer",
+        "fragment",
+        "header",
+        "hero",
+        "hero-split-media",
+        "quote",
+        "table",
+        "tabs",
+        "tabs-coverage-map",
+        "tabs-plan-pricing",
+        "video-fullwidth",
+        "widget"
+      ]
+    },
+    "templates": {
+      "total": 0,
+      "listed": [],
+      "unlisted": []
+    }
+  },
+  "edsCapability": 66.71,
+  "pageDemonstration": 5,
+  "editorialMatching": null,
+  "editorial": {
+    "headingsMatched": 0,
+    "headingsTotal": 0,
+    "phrasesMatched": 0,
+    "phrasesTotal": 0
+  },
+  "categories": [
+    {
+      "name": "Repository workflow and review",
+      "weight": 9.47,
+      "points": 9.47,
+      "checks": [
+        {
+          "name": "Repository guidance and architecture",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Repository guidance covers the vendored runtime",
+            "EDS runtime and block modules",
+            "Documented boundaries and passing project checks"
+          ]
+        },
+        {
+          "name": "Executable quality workflow",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Code checks configured",
+            "Project lint present",
+            "npm run check passed on the audited checkout"
+          ]
+        },
+        {
+          "name": "Requirements and review traceability",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "PR template requests an issue",
+            "Automated branch preview check",
+            "10 authoring contracts reference an audited production URL"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Reusable blocks and block library",
+      "weight": 18.95,
+      "points": 14.21,
+      "checks": [
+        {
+          "name": "Native block implementations",
+          "rating": 4,
+          "maximum": 4,
+          "evidence": [
+            "20 native modules with default exports",
+            "10 rendered native block types",
+            "4 native types rendered more than once",
+            "Pricing and coverage selectors exercised"
+          ]
+        },
+        {
+          "name": "Variants and composition reuse",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Rendered native blocks",
+            "Repeated native block types",
+            "3 repeated documented block options"
+          ]
+        },
+        {
+          "name": "Documented authoring contracts",
+          "rating": 4,
+          "maximum": 4,
+          "evidence": [
+            "Block authoring guidance",
+            "15 matching README and metadata pairs",
+            "Documented block renders",
+            "Documented block exercised in multiple instances"
+          ]
+        },
+        {
+          "name": "Block library coverage",
+          "rating": 0,
+          "maximum": 2,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "Templates and content modeling",
+      "weight": 18.95,
+      "points": 8.29,
+      "checks": [
+        {
+          "name": "Repeatable page pattern models",
+          "rating": 0,
+          "maximum": 3,
+          "evidence": []
+        },
+        {
+          "name": "Section and metadata authoring",
+          "rating": 3,
+          "maximum": 4,
+          "evidence": [
+            "EDS section decoration",
+            "Section metadata decoration",
+            "1/1 routes show section styles beyond generated block containers"
+          ]
+        },
+        {
+          "name": "Portable composition and shared content",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Fragment module",
+            "1/1 routes render shared header and footer at both widths",
+            "Shared regions across scope and repeated native content blocks"
+          ]
+        },
+        {
+          "name": "Template library coverage",
+          "rating": 0,
+          "maximum": 2,
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "name": "Style system and design standards",
+      "weight": 18.95,
+      "points": 15,
+      "checks": [
+        {
+          "name": "Shared style foundation",
+          "rating": 4,
+          "maximum": 4,
+          "evidence": [
+            "Base stylesheet",
+            "Base imports brand stylesheet",
+            "1/1 routes expose computed brand tokens on both viewports",
+            "Brand tokens verified on every route"
+          ]
+        },
+        {
+          "name": "Theme and author-selectable variants",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Brand tokens observed",
+            "Documented block options rendered",
+            "Repeated documented options observed"
+          ]
+        },
+        {
+          "name": "Sizing and component ownership",
+          "rating": 2,
+          "maximum": 4,
+          "evidence": [
+            "Base styles",
+            "1/1 routes fit 390px"
+          ]
+        },
+        {
+          "name": "Semantic colors",
+          "rating": 2,
+          "maximum": 3,
+          "evidence": [
+            "Stylelint configuration",
+            "Semantic background token aliases the palette"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Custom implementations and author tools",
+      "weight": 14.21,
+      "points": 14.21,
+      "checks": [
+        {
+          "name": "Plan pricing and billing periods",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Pricing module",
+            "1/1 routes render multiple billing tabs and plan cards",
+            "Mobile keyboard changes the billing panel"
+          ]
+        },
+        {
+          "name": "Coverage map and plan comparison controls",
+          "rating": 4,
+          "maximum": 4,
+          "evidence": [
+            "Coverage module",
+            "Pricing and coverage tabs with cards and map image rendered on mobile",
+            "Keyboard selection verified",
+            "Both tab panels switch by keyboard"
+          ]
+        },
+        {
+          "name": "Customer navigation",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Header module",
+            "1/1 routes render navigable shared regions",
+            "Mobile menu opens and closes by keyboard"
+          ]
+        },
+        {
+          "name": "Dynamic Media and authoring utilities",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Dynamic Media auto-blocking",
+            "Authoring image attribute preservation wired",
+            "1/1 routes load Dynamic Media images on both viewports"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Prototype integrations and boundaries",
+      "weight": 4.74,
+      "points": 3.95,
+      "checks": [
+        {
+          "name": "Plan selection handoff",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Plan select CTA decorator",
+            "1/1 routes declare a Visible plan destination",
+            "Valid plan handoff on both viewports and keyboard billing change"
+          ]
+        },
+        {
+          "name": "Broadband Facts delivery",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Plan facts module",
+            "1/1 routes render structured plan fact rows",
+            "Same nonzero row counts across both viewports"
+          ]
+        },
+        {
+          "name": "Consent boundary",
+          "rating": 2,
+          "maximum": 2,
+          "evidence": [
+            "Consent decision function",
+            "Delayed consent demo gates the consented module"
+          ]
+        },
+        {
+          "name": "Public navigation and handoffs",
+          "rating": 1,
+          "maximum": 3,
+          "evidence": [
+            "Reachable preview pages"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Performance architecture and proof",
+      "weight": 4.74,
+      "points": 1.58,
+      "checks": [
+        {
+          "name": "Eager first section and hero media",
+          "rating": 1,
+          "maximum": 3,
+          "evidence": [
+            "First section waits for its first image"
+          ]
+        },
+        {
+          "name": "Below-fold loading",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Lazy phase",
+            "Lazy stylesheet delivered",
+            "Lazy images observed"
+          ]
+        },
+        {
+          "name": "Delayed third-party loading",
+          "rating": 0,
+          "maximum": 2,
+          "evidence": []
+        },
+        {
+          "name": "Measured mobile and desktop performance budget",
+          "rating": 0,
+          "maximum": 4,
+          "evidence": [
+            "No limits configured in tools/lint/dragoscore/load-budget.json"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Page demonstration and accessibility",
+      "weight": 5,
+      "points": 5,
+      "checks": [
+        {
+          "name": "Scoped page availability",
+          "rating": 1,
+          "maximum": 1,
+          "evidence": [
+            "All required routes respond"
+          ]
+        },
+        {
+          "name": "Matched responsive evidence",
+          "rating": 2,
+          "maximum": 2,
+          "evidence": [
+            "Both viewports captured",
+            "1/1 routes fit mobile"
+          ]
+        },
+        {
+          "name": "Keyboard and accessibility checks",
+          "rating": 3,
+          "maximum": 3,
+          "evidence": [
+            "Interactive controls present",
+            "Keyboard operation verified",
+            "Coverage, pricing and navigation exercised by keyboard"
+          ]
+        },
+        {
+          "name": "Retest and reproducibility",
+          "rating": 4,
+          "maximum": 4,
+          "evidence": [
+            "Route manifest executed",
+            "Preview responses and final URLs retained",
+            "Mobile preview responses and final URLs retained",
+            "Each live comparison recorded a result or a reason for unavailability"
+          ]
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "route": "/m/home",
+      "unavailable": {
+        "desktop": "HTTP 403 | requested https://www.visible.com/m/home | final https://www.visible.com/m/home",
+        "mobile": "HTTP 403 | requested https://www.visible.com/m/home | final https://www.visible.com/m/home"
+      },
+      "reference": null,
+      "candidate": {
+        "url": "https://main--visible--adobedrago.aem.page/m/home",
+        "status": 200,
+        "loadMs": 953.1000000000058,
+        "h1": "Get Visible for $19/mo for 1yr",
+        "h1Top": 226,
+        "fits": true,
+        "blocks": [
+          "hero-split-media",
+          "cards-bento",
+          "columns-media-banner",
+          "video-fullwidth",
+          "tabs-plan-pricing",
+          "cards-illustrated",
+          "cards-bento",
+          "tabs-coverage-map",
+          "cards-bento",
+          "hero-split-media",
+          "cards-link-tile",
+          "columns-inline-cta",
+          "columns-media-banner",
+          "cards-bento",
+          "cards-plan-facts",
+          "columns-inline-cta"
+        ],
+        "variants": [
+          "hero-split-media.full-width",
+          "cards-bento.black",
+          "cards-bento.white",
+          "cards-bento.mobile-image-bottom",
+          "columns-media-banner.dark",
+          "cards-bento.navy",
+          "cards-bento.navy",
+          "cards-bento.white",
+          "cards-bento.centered",
+          "hero-split-media.full-width",
+          "columns-media-banner.light",
+          "cards-bento.lavender",
+          "cards-bento.centered"
+        ],
+        "template": "visible",
+        "templateApplied": true,
+        "sectionStyles": 9,
+        "styles": [
+          "/styles/styles.css",
+          "/styles/fonts.css",
+          "/blocks/header/header.css",
+          "/blocks/hero-split-media/hero-split-media.css",
+          "/blocks/cards-bento/cards-bento.css",
+          "/blocks/columns-media-banner/columns-media-banner.css",
+          "/blocks/video-fullwidth/video-fullwidth.css",
+          "/blocks/tabs-plan-pricing/tabs-plan-pricing.css",
+          "/blocks/cards-illustrated/cards-illustrated.css",
+          "/blocks/tabs-coverage-map/tabs-coverage-map.css",
+          "/blocks/cards-link-tile/cards-link-tile.css",
+          "/blocks/columns-inline-cta/columns-inline-cta.css",
+          "/blocks/cards-plan-facts/cards-plan-facts.css",
+          "/blocks/footer/footer.css",
+          "/styles/lazy-styles.css"
+        ],
+        "brandTokens": true,
+        "nav": true,
+        "footer": true,
+        "links": 139,
+        "legacyLinks": 1,
+        "planTabs": 2,
+        "coverageTabs": 2,
+        "planCards": 3,
+        "planLink": true,
+        "planFacts": 42,
+        "mapImage": true,
+        "dynamicImages": 30,
+        "eagerImage": false,
+        "lazyImages": 54
+      },
+      "mobile": {
+        "url": "https://main--visible--adobedrago.aem.page/m/home",
+        "status": 200,
+        "loadMs": 130.8000000000029,
+        "h1": "Get Visible for $19/mo for 1yr",
+        "h1Top": 566,
+        "fits": true,
+        "blocks": [
+          "hero-split-media",
+          "cards-bento",
+          "columns-media-banner",
+          "video-fullwidth",
+          "tabs-plan-pricing",
+          "cards-illustrated",
+          "cards-bento",
+          "tabs-coverage-map",
+          "cards-bento",
+          "hero-split-media",
+          "cards-link-tile",
+          "columns-inline-cta",
+          "columns-media-banner",
+          "cards-bento",
+          "cards-plan-facts",
+          "columns-inline-cta"
+        ],
+        "variants": [
+          "hero-split-media.full-width",
+          "cards-bento.black",
+          "cards-bento.white",
+          "cards-bento.mobile-image-bottom",
+          "columns-media-banner.dark",
+          "cards-bento.navy",
+          "cards-bento.navy",
+          "cards-bento.white",
+          "cards-bento.centered",
+          "hero-split-media.full-width",
+          "columns-media-banner.light",
+          "cards-bento.lavender",
+          "cards-bento.centered"
+        ],
+        "template": "visible",
+        "templateApplied": true,
+        "sectionStyles": 9,
+        "styles": [
+          "/styles/styles.css",
+          "/blocks/header/header.css",
+          "/blocks/hero-split-media/hero-split-media.css",
+          "/blocks/cards-bento/cards-bento.css",
+          "/blocks/columns-media-banner/columns-media-banner.css",
+          "/blocks/video-fullwidth/video-fullwidth.css",
+          "/blocks/tabs-plan-pricing/tabs-plan-pricing.css",
+          "/blocks/cards-illustrated/cards-illustrated.css",
+          "/blocks/tabs-coverage-map/tabs-coverage-map.css",
+          "/blocks/cards-link-tile/cards-link-tile.css",
+          "/blocks/columns-inline-cta/columns-inline-cta.css",
+          "/blocks/cards-plan-facts/cards-plan-facts.css",
+          "/blocks/footer/footer.css",
+          "/styles/lazy-styles.css",
+          "/styles/fonts.css"
+        ],
+        "brandTokens": true,
+        "nav": true,
+        "footer": true,
+        "links": 139,
+        "legacyLinks": 1,
+        "planTabs": 2,
+        "coverageTabs": 2,
+        "planCards": 3,
+        "planLink": true,
+        "planFacts": 42,
+        "mapImage": true,
+        "dynamicImages": 30,
+        "eagerImage": false,
+        "lazyImages": 54,
+        "planChanges": true,
+        "coverageChanges": true,
+        "menuToggles": true
+      },
+      "liveMobile": null,
+      "editorial": null
+    }
+  ]
+}
