@@ -23,12 +23,12 @@
 }
 
 .table table thead tr {
-  border-top: 2px solid #dadada;
-  border-bottom: 2px solid #dadada;
+  border-top: 2px solid var(--color-grey-200);
+  border-bottom: 2px solid var(--color-grey-200);
 }
 
 .table table tbody tr {
-  border-bottom: 1px solid #dadada;
+  border-bottom: 1px solid var(--color-grey-200);
 }
 
 .table table th {
@@ -52,7 +52,7 @@
 
 /* no header variant */
 .table.no-header table tbody tr {
-  border-top: 1px solid #dadada;
+  border-top: 1px solid var(--color-grey-200);
 }
 
 /* striped variant */
@@ -63,7 +63,7 @@
 /* bordered variant */
 .table.bordered table th,
 .table.bordered table td {
-  border: 1px solid #dadada;
+  border: 1px solid var(--color-grey-200);
 }
 
 /*
@@ -77,10 +77,10 @@
 }
 
 .table.comparison table {
-  border: 1px solid rgb(0 0 0 / 20%);
+  border: 1px solid var(--color-divider);
   border-collapse: collapse;
   table-layout: fixed;
-  color: #000;
+  color: var(--color-black);
   font-size: var(--lead-font-size, 1.125rem);
   font-weight: 500;
   line-height: var(--lead-line-height, 1.75rem);
@@ -96,24 +96,24 @@
 .table.comparison table th,
 .table.comparison table td {
   width: 50%;
-  border-bottom: 1px solid rgb(0 0 0 / 20%);
+  border-bottom: 1px solid var(--color-divider);
   vertical-align: middle;
 }
 
 .table.comparison table th {
   padding: 4rem 1rem;
-  color: #fff;
+  color: var(--color-white);
   text-align: center;
   overflow-wrap: break-word;
   hyphens: auto;
 }
 
 .table.comparison table th:first-child {
-  background: linear-gradient(94deg, var(--color-cyan, #0ef) 0%, var(--color-brand-blue, #1800ff) 13.3%, var(--color-dark-blue, #0c0172) 125.36%);
+  background: linear-gradient(94deg, var(--color-cyan) 0%, var(--color-brand-blue) 13.3%, var(--color-dark-blue) 125.36%);
 }
 
 .table.comparison table th:last-child {
-  background: linear-gradient(97deg, var(--color-pink, #ff5db6) -2.13%, var(--color-brand-blue, #1800ff) 12.25%, var(--color-brand-blue, #1800ff) 75.78%, var(--color-dark-blue, #0c0172) 117.73%);
+  background: linear-gradient(97deg, var(--color-pink) -2.13%, var(--color-brand-blue) 12.25%, var(--color-brand-blue) 75.78%, var(--color-dark-blue) 117.73%);
 }
 
 .table.comparison table th :is(h1, h2, h3, h4, h5, h6, p) {
@@ -132,16 +132,16 @@
 /* our column: light blue; feature text is inset 12px further on the source */
 .table.comparison table td:first-child {
   padding-left: 1.75rem;
-  background-color: #deecfd;
+  background-color: var(--color-blue-100);
 }
 
 .table.comparison table td:last-child {
   padding-right: 2rem;
-  background-color: #fff;
+  background-color: var(--color-white);
 }
 
 .table.comparison table tbody tr:nth-child(even) td:last-child {
-  background-color: rgb(182 182 182 / 12%);
+  background-color: var(--color-grey-wash);
 }
 
 @media (width >= 768px) {
@@ -175,12 +175,12 @@
  */
 .table:not(.comparison, .no-header, .striped, .bordered) table {
   min-width: 40rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-cool-grey-100);
   table-layout: fixed;
 }
 
 .table:not(.comparison, .no-header, .striped, .bordered) table :is(th, td) {
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--color-cool-grey-100);
   padding: 1.5rem 1.25rem;
   vertical-align: top;
 }
@@ -192,6 +192,6 @@
 }
 
 .table:not(.comparison, .no-header, .striped, .bordered) table th:nth-child(even) {
-  background-color: #b9d8fc;
+  background-color: var(--color-blue-200);
 }
 /* stylelint-enable no-descending-specificity */

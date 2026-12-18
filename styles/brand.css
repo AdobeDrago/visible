@@ -23,6 +23,40 @@
   --color-brand-blue: #1800ff; /* darkBrandHighlight, links, primary button */
   --color-pink: #ff5db6; /* gradient top stop + hover glow */
 
+  /* light blues and accents (price tables, selected pills, map legend) */
+  --color-blue-100: #deecfd; /* "our column" and price cells */
+  --color-blue-200: #b9d8fc; /* plan matrix alternate header columns */
+  --color-blue-300: #add1fb; /* selected pill on dark surfaces */
+  --color-mint: #c1f4ea; /* coverage map legend swatch */
+
+  /* neutrals, lightest to darkest */
+  --color-black: #000;
+  --color-grey-50: #eee; /* footer legal rule */
+  --color-grey-100: #e6e6e6; /* price table label cells */
+  --color-grey-200: #dadada; /* card and table borders */
+  --color-grey-300: #ccc; /* footer legal separators */
+  --color-grey-400: #c6c6c6; /* product list divider */
+  --color-grey-500: #949494;
+  --color-grey-600: #6a6a6a; /* footer legal links */
+  --color-grey-700: #5d5d5d; /* struck-through prices */
+  --color-grey-800: #4a4a4a; /* footer links */
+  --color-grey-900: #333;
+
+  /* cool (slightly blue-green) twins of the neutral step with the same number */
+  --color-cool-grey-100: #e5e7eb; /* plan matrix borders */
+  --color-cool-grey-200: #d8dada; /* product card borders */
+  --color-cool-grey-600: #6f7171; /* form control borders */
+
+  /* overlays */
+  --color-divider: rgb(0 0 0 / 20%); /* hairline borders on light surfaces */
+  --color-grey-wash: rgb(182 182 182 / 12%); /* hover circles and zebra rows */
+  --color-pink-glow: rgb(255 93 182 / 25%); /* plan pricing banner corner glow */
+
+  /* shadows */
+  --shadow-card: 0 0.125rem 0.5rem rgb(0 0 0 / 12%);
+  --shadow-popover: rgb(0 0 0 / 12%) 0 2px 4px 0, rgb(0 0 0 / 6%) 0 6px 12px 0;
+  --shadow-header: 0 4px 10px 0 rgb(0 0 0 / 10%);
+
   /* text */
   --color-ink: #1e1e1e; /* headings / UI text on light surfaces */
   --color-body-ink: #202020; /* running text */

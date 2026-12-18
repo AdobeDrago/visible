@@ -8,7 +8,7 @@ footer .footer {
   font-family: arial, sans-serif;
   font-size: 16px;
   line-height: 24px;
-  color: #202020;
+  color: var(--color-body-ink);
 }
 
 footer .footer p,
@@ -40,7 +40,7 @@ footer .footer .footer-main {
 /* sidebar: heading, social icons, badge */
 footer .footer .footer-label {
   margin: 15px 0 20px;
-  color: #000;
+  color: var(--color-black);
   font-family: inherit;
   font-size: 18px;
   font-weight: 700;
@@ -91,7 +91,7 @@ footer .footer .footer-columns {
 
 footer .footer .footer-group-title {
   margin-bottom: 15px;
-  color: #000;
+  color: var(--color-black);
   font-weight: 700;
 }
 
@@ -112,21 +112,21 @@ footer .footer .footer-group-list li {
 }
 
 footer .footer .footer-group-list a:any-link {
-  color: #4a4a4a;
+  color: var(--color-grey-800);
   font-size: 14px;
   line-height: 28px;
   text-decoration: none;
 }
 
 footer .footer .footer-group-list a:hover {
-  color: #000;
+  color: var(--color-black);
   text-decoration: underline;
 }
 
 /* legal row */
 footer .footer .footer-legal {
   padding: 30px 0 20px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-grey-50);
 }
 
 footer .footer .footer-legal-list {
@@ -147,7 +147,7 @@ footer .footer .footer-legal-list li::after {
   position: relative;
   top: 6px;
   padding: 0 10px;
-  color: #ccc;
+  color: var(--color-grey-300);
 }
 
 footer .footer .footer-legal-list li:last-child::after {
@@ -159,14 +159,14 @@ footer .footer .footer-legal-list a:any-link {
   align-items: center;
   gap: 10px;
   padding: 7px 8px 17px;
-  color: #6a6a6a;
+  color: var(--color-grey-600);
   font-size: 11px;
   line-height: 24px;
   text-decoration: none;
 }
 
 footer .footer .footer-legal-list a:hover {
-  color: #000;
+  color: var(--color-black);
   text-decoration: underline;
 }
 
@@ -304,7 +304,7 @@ footer .footer .footer-bar a:focus-visible {
 
   footer .footer .footer-legal {
     padding: 40px 0 0;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--color-grey-50);
   }
 
   footer .footer .footer-legal-list {

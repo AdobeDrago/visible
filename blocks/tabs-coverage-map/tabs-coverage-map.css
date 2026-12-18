@@ -89,7 +89,7 @@ main .tabs-coverage-map.block {
 }
 
 .tabs-coverage-map .tabs-coverage-map-tab:focus-visible {
-  outline: 1px dashed #000;
+  outline: 1px dashed var(--color-black);
   outline-offset: 3px;
 }
 
@@ -153,7 +153,7 @@ main .tabs-coverage-map p.tabs-coverage-map-details {
 }
 
 .tabs-coverage-map .tabs-coverage-map-tip-trigger:focus-visible {
-  outline: 1px dashed #000;
+  outline: 1px dashed var(--color-black);
   outline-offset: 1px;
 }
 
@@ -168,8 +168,8 @@ main .tabs-coverage-map p.tabs-coverage-map-details {
   padding: 24px;
   border-radius: 12px;
   background-color: var(--color-white);
-  box-shadow: rgb(0 0 0 / 12%) 0 2px 4px 0, rgb(0 0 0 / 6%) 0 6px 12px 0;
-  color: #000;
+  box-shadow: var(--shadow-popover);
+  color: var(--color-black);
   font-size: 12px;
   line-height: 16px;
   text-align: left;
@@ -220,13 +220,13 @@ main .tabs-coverage-map .tabs-coverage-map-legend li {
   flex-shrink: 0;
   width: 16px;
   height: 16px;
-  border: 1px solid rgb(0 0 0 / 20%);
+  border: 1px solid var(--color-divider);
   border-radius: 4px;
-  background-color: rgb(0 0 0 / 20%);
+  background-color: var(--color-divider);
 }
 
 .tabs-coverage-map .tabs-coverage-map-legend li:nth-child(1)::before {
-  background-color: #c1f4ea;
+  background-color: var(--color-mint);
 }
 
 .tabs-coverage-map .tabs-coverage-map-legend li:nth-child(2)::before {

@@ -60,7 +60,7 @@
 }
 
 .tabs-plan-pricing .tabs-plan-pricing-tab:focus-visible {
-  outline: 1px dashed #000;
+  outline: 1px dashed var(--color-black);
   outline-offset: 3px;
 }
 
@@ -100,7 +100,7 @@
   max-width: 400px;
   min-width: 0;
   margin: 0 auto;
-  border: 1px solid rgb(0 0 0 / 20%);
+  border: 1px solid var(--color-divider);
   border-radius: 12px;
 }
 
@@ -144,7 +144,7 @@
   margin: 0 0 10px;
   padding: 2px 8px;
   border-radius: 8px;
-  background-color: #ff5db6;
+  background-color: var(--color-pink);
   color: var(--text-color);
   font-size: 13px;
   font-weight: 700;
@@ -431,7 +431,7 @@
   flex-direction: column;
   border-radius: var(--band-radius);
   background:
-    radial-gradient(40% 90% at 100% 100%, rgb(255 93 182 / 25%), transparent),
+    radial-gradient(40% 90% at 100% 100%, var(--color-pink-glow), transparent),
     linear-gradient(100deg, var(--color-dark-blue) 0%, color-mix(in srgb, var(--color-brand-blue) 75%, var(--color-dark-blue)) 40%, var(--color-dark-blue) 100%);
   color: var(--color-white);
 }

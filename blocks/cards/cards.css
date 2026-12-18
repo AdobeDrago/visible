@@ -8,7 +8,7 @@
 }
 
 .cards .cards-list > li {
-  border: 1px solid #dadada;
+  border: 1px solid var(--color-grey-200);
   background-color: var(--background-color);
 }
 
@@ -46,9 +46,9 @@
 
 .cards.press .cards-list > li {
   /* white tile on a dark band: links and focus ring go back to brand blue (8.6:1 on white) */
-  --link-color: var(--color-brand-blue, #1800ff);
-  --link-hover-color: var(--color-brand-blue, #1800ff);
-  --focus-ring-color: var(--color-brand-blue, #1800ff);
+  --link-color: var(--color-brand-blue);
+  --link-hover-color: var(--color-brand-blue);
+  --focus-ring-color: var(--color-brand-blue);
 
   box-sizing: border-box;
   display: flex;
@@ -58,8 +58,8 @@
   border: 0;
   border-radius: 1rem;
   padding: 1.5rem;
-  background-color: var(--color-white, #fff);
-  color: var(--color-body-ink, #202020);
+  background-color: var(--color-white);
+  color: var(--color-body-ink);
   text-align: start;
 }
 
@@ -125,11 +125,11 @@
   display: grid;
   grid-template-columns: 9.125rem minmax(0, 1fr);
   column-gap: 0.5rem;
-  border: 1px solid #d8dada;
+  border: 1px solid var(--color-cool-grey-200);
   border-radius: 1rem;
-  background-color: var(--color-white, #fff);
-  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 12%);
-  color: var(--color-ink, #1e1e1e);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
 }
 
 .cards.product .cards-list > li:not(:has(.cards-card-image)) {
@@ -224,7 +224,7 @@
 }
 
 .cards.product .cards-product-name a:focus-visible::after {
-  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, #000);
+  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, var(--color-black));
   outline-offset: var(--focus-ring-offset, 0.125rem);
 }
 
@@ -234,7 +234,7 @@
   z-index: 1;
   display: inline-block;
   padding-block: 0.1875rem;
-  color: var(--color-brand-blue, #1800ff);
+  color: var(--color-brand-blue);
 }
 
 @media (width >= 768px) {
@@ -310,7 +310,7 @@
 }
 
 .cards:not(.press, .product) .cards-list:not(:has(.cards-card-image)) .cards-card-body p:has(> strong:only-child) {
-  color: var(--color-brand-blue, #1800ff);
+  color: var(--color-brand-blue);
   font-family: var(--heading-font-family);
   font-size: var(--heading-font-size-xl, 1.875rem);
   font-weight: 700;

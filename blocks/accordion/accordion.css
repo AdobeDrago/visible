@@ -6,8 +6,8 @@
  * sits in a 28px ghost circle (hover tint, keyboard focus ring). Mobile first, 768px up.
  */
 .accordion {
-  --faq-ink: var(--heading-color, #1e1e1e);
-  --faq-divider: rgb(0 0 0 / 20%);
+  --faq-ink: var(--heading-color);
+  --faq-divider: var(--color-divider);
   --faq-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.6 21.6'%3E%3Cpolygon points='10.8 15.71 1.8 6.71 2.62 5.89 10.8 14.07 18.98 5.89 19.8 6.71 10.8 15.71'/%3E%3C/svg%3E");
 
   color: var(--faq-ink);
@@ -67,7 +67,7 @@
 }
 
 .accordion details summary:hover::before {
-  background-color: rgb(182 182 182 / 12%);
+  background-color: var(--color-grey-wash);
 }
 
 .accordion details summary:focus-visible {
@@ -75,7 +75,7 @@
 }
 
 .accordion details summary:focus-visible::before {
-  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, #000);
+  outline: var(--focus-ring-width, 0.125rem) dashed var(--focus-ring-color, var(--color-black));
   outline-offset: 0;
 }
 
