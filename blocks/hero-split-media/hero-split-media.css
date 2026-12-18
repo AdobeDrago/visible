@@ -343,7 +343,7 @@ main .hero-split-media a.button:any-link:focus-visible {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgb(5 1 47 / 50%), rgb(5 1 47 / 35%) 45%, rgb(5 1 47 / 0%) 75%);
+  background: linear-gradient(to bottom, var(--scrim-navy-strong), var(--scrim-navy-mid) 45%, var(--scrim-navy-clear) 75%);
 }
 
 .hero-split-media .hero-split-media-background > picture {
@@ -442,7 +442,7 @@ main .hero-split-media a.button:any-link:focus-visible {
   }
 
   .hero-split-media .hero-split-media-background::after {
-    background: linear-gradient(to right, rgb(5 1 47 / 35%), rgb(5 1 47 / 0%) 57.55%);
+    background: linear-gradient(to right, var(--scrim-navy-mid), var(--scrim-navy-clear) 57.55%);
   }
 
   /* media sits on the card's bottom edge, as on the source */

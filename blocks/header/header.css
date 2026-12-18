@@ -3,7 +3,7 @@
 header .nav-wrapper {
   position: relative;
   z-index: 100;
-  border-bottom: 1px solid rgb(0 0 0 / 20%);
+  border-bottom: 1px solid var(--divider-color);
   background-color: var(--color-white);
 }
 
@@ -70,7 +70,7 @@ header nav .nav-bar-tools {
 
 header nav a.nav-tool-link:any-link {
   display: inline-block;
-  color: #000;
+  color: var(--color-black);
   font-weight: 400;
   line-height: 24px;
   text-decoration: none;
@@ -174,7 +174,7 @@ header nav .nav-drop-back::before {
 header nav .nav-hamburger:focus-visible,
 header nav .nav-drop-trigger:focus-visible,
 header nav .nav-drop-back:focus-visible {
-  outline: 1px dashed #000;
+  outline: 1px dashed var(--color-black);
   outline-offset: 2px;
 }
 
@@ -193,7 +193,7 @@ header nav a.nav-link:any-link {
 header nav .nav-tools {
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid rgb(0 0 0 / 20%);
+  border-top: 1px solid var(--divider-color);
 }
 
 header nav .nav-tools a.nav-tool-link:any-link {
@@ -209,7 +209,7 @@ body.nav-menu-open {
 @media (width >= 1024px) {
   header .nav-wrapper {
     border-bottom: 0;
-    box-shadow: 0 4px 10px 0 rgb(0 0 0 / 10%);
+    box-shadow: 0 4px 10px 0 var(--shadow-color-soft);
   }
 
   header nav {
@@ -256,7 +256,7 @@ body.nav-menu-open {
     min-height: 0;
     padding: 1px 6px;
     border-bottom: 2px solid transparent;
-    color: #000;
+    color: var(--color-black);
     font-weight: 400;
   }
 
@@ -276,7 +276,7 @@ body.nav-menu-open {
     z-index: auto;
     padding: 32px 0 32px calc(max(24px, (100% - 1232px) / 2) + 160px);
     overflow: visible;
-    background-color: rgb(255 255 255 / 95%);
+    background-color: var(--surface-overlay-light);
     animation: nav-drop-fade 0.2s ease-out;
   }
 
@@ -287,7 +287,7 @@ body.nav-menu-open {
   }
 
   header nav .nav-tools a.nav-tool-link:any-link {
-    color: #000;
+    color: var(--color-black);
     font-weight: 400;
   }
 

@@ -43,10 +43,10 @@
   gap: 6px;
   max-width: 386px;
   margin: 0 auto;
-  border: 3px solid #000;
+  border: 3px solid var(--color-black);
   padding: 2px 12px;
-  background-color: #fff;
-  color: #000;
+  background-color: var(--color-white);
+  color: var(--color-black);
   font-family: helvetica, sans-serif;
   font-size: 16px;
   font-weight: 400;
@@ -70,7 +70,7 @@
 /* "Broadband Facts" title */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-title {
   margin: 16px 0 0;
-  color: #000;
+  color: var(--color-black);
   font-family: 'Helvetica Black Bold', 'Helvetica Black', helvetica, sans-serif;
   font-size: 34px;
   font-weight: 700;
@@ -83,7 +83,7 @@
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-2,
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-8 {
   margin-top: 6px;
-  border-top: 2px solid #000;
+  border-top: 2px solid var(--color-black);
   padding-top: 15px;
 }
 
