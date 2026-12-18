@@ -201,7 +201,7 @@ header nav .nav-tools a.nav-tool-link:any-link {
   font-weight: 500;
 }
 
-body.nav-menu-open {
+body.nav-menu-open:has(.header) {
   overflow: hidden;
 }
 
@@ -291,7 +291,7 @@ body.nav-menu-open {
     font-weight: 400;
   }
 
-  body.nav-menu-open {
+  body.nav-menu-open:has(.header) {
     overflow: visible;
   }
 }
