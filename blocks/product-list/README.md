@@ -83,7 +83,9 @@ decorated by `blocks/cards/cards.js`, which outputs the same DOM and classes (`c
   with the products shown.
 - If the data cannot be loaded, the status shows the `Error Text` (console warning only).
 
-## Data adapters (`product-list-adapters.js`)
+## Data adapters (`scripts/product-list-adapters.js`)
+
+The adapters live in `/scripts/`, not in this folder: a block folder only holds the block's own JS, CSS and docs.
 
 Every adapter returns the same product model
 (`sku, name, urlKey, url, image, imageAlt, brand, badge, price, regularPrice, currency, financing{…}, position, attributes{…}`),
@@ -98,6 +100,9 @@ so rendering, facets, sort and JSON-LD do not depend on where the data came from
   storefront values there: no secrets in block config or code. `Category` (+ `Category Attribute`, default `categoryPath`)
   becomes the `filter` clause, `Page Size` the `page_size` (default 100), and `Product Path` + `urlKey` builds the tile link.
   Facets and sort stay client-side over that result.
+
+To add an adapter, write an async function in `scripts/product-list-adapters.js` that takes the block config and returns
+an array of products in the model above, then add it to `ADAPTERS`. Authors select it by its key: `Adapter | <key>`.
 
 ### Mapping to ACCO `productSearch`
 

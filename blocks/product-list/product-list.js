@@ -1,6 +1,6 @@
 import { loadCSS, readBlockConfig } from '../../scripts/aem.js';
 import decorateCards from '../cards/cards.js';
-import loadProducts, { isYes } from './product-list-adapters.js';
+import loadProducts, { isYes } from '../../scripts/product-list-adapters.js';
 
 /*
  * product-list: interactive product listing (PLP). Products come from a data adapter (EDS
