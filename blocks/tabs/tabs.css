@@ -24,7 +24,7 @@
   border: 1px solid var(--dark-color);
   border-radius: 0;
   padding: 0.5em;
-  background-color: #949494;
+  background-color: var(--color-grey-400);
   color: initial;
   font-weight: bold;
   line-height: unset;
@@ -64,19 +64,19 @@
  */
 .tabs,
 .tabs.steps {
-  --tabs-pill-border: var(--color-brand-blue, #1800ff);
-  --tabs-pill-label: var(--color-brand-blue, #1800ff);
-  --tabs-pill-selected-bg: var(--color-brand-blue, #1800ff);
-  --tabs-pill-selected-label: var(--color-white, #fff);
-  --tabs-focus-ring: var(--focus-ring-color, var(--color-brand-blue, #1800ff));
+  --tabs-pill-border: var(--color-brand-blue);
+  --tabs-pill-label: var(--color-brand-blue);
+  --tabs-pill-selected-bg: var(--color-brand-blue);
+  --tabs-pill-selected-label: var(--color-white);
+  --tabs-focus-ring: var(--focus-ring-color, var(--color-brand-blue));
 }
 
 main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
-  --tabs-pill-border: var(--color-white, #fff);
-  --tabs-pill-label: var(--color-white, #fff);
-  --tabs-pill-selected-bg: #add1fb;
-  --tabs-pill-selected-label: var(--color-navy, #05012f);
-  --tabs-focus-ring: var(--color-white, #fff);
+  --tabs-pill-border: var(--color-white);
+  --tabs-pill-label: var(--color-white);
+  --tabs-pill-selected-bg: var(--color-blue-300);
+  --tabs-pill-selected-label: var(--color-navy);
+  --tabs-focus-ring: var(--color-white);
 }
 
 .tabs .tabs-list,
@@ -158,7 +158,7 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 }
 
 .tabs:not(.steps) .tabs-panel :is(th, td) {
-  border: 0 solid var(--color-white, #fff);
+  border: 0 solid var(--color-white);
   border-bottom-width: 1px;
   padding: 1rem 0.5rem;
   text-align: center;
@@ -173,8 +173,8 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 /* header row: plan names on the plan colours */
 .tabs:not(.steps) .tabs-panel th {
   padding: 2rem 0.5rem;
-  background-color: var(--color-brand-blue, #1800ff);
-  color: var(--color-white, #fff);
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
   font-size: var(--heading-font-size-m, 1.25rem);
   font-weight: 700;
   line-height: var(--heading-line-height-m, 1.75rem);
@@ -182,15 +182,15 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 
 .tabs:not(.steps) .tabs-panel th:first-child {
   border-start-start-radius: 1rem;
-  background-color: #e6e6e6;
+  background-color: var(--color-grey-150);
 }
 
 .tabs:not(.steps) .tabs-panel th:nth-child(3) {
-  background-color: var(--color-dark-blue, #0c0172);
+  background-color: var(--color-dark-blue);
 }
 
 .tabs:not(.steps) .tabs-panel th:nth-child(4) {
-  background-color: var(--color-navy, #05012f);
+  background-color: var(--color-navy);
 }
 
 .tabs:not(.steps) .tabs-panel th:last-child {
@@ -200,8 +200,8 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 /* prices */
 .tabs:not(.steps) .tabs-panel td {
   height: 6.125rem;
-  background-color: #deecfd;
-  color: var(--color-ink, #1e1e1e);
+  background-color: var(--color-blue-100);
+  color: var(--color-ink);
   font-size: 1.875rem;
   font-weight: 700;
   line-height: 2.375rem;
@@ -209,8 +209,8 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 
 /* row labels */
 .tabs:not(.steps) .tabs-panel td:first-child {
-  background-color: #e6e6e6;
-  color: #000;
+  background-color: var(--color-grey-150);
+  color: var(--color-black);
   font-size: var(--body-font-size-m, 1rem);
   line-height: var(--body-line-height-m, 1.5rem);
 }
@@ -226,11 +226,11 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 
 /* totals row closed by a black rule */
 .tabs:not(.steps) .tabs-panel tr:last-child td {
-  border-bottom: 2px solid #000;
+  border-bottom: 2px solid var(--color-black);
 }
 
 .tabs:not(.steps) .tabs-panel td:nth-child(3):not(:last-child) {
-  background-color: var(--color-white, #fff);
+  background-color: var(--color-white);
 }
 
 .tabs:not(.steps) .tabs-panel td del {
@@ -255,16 +255,16 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 
 /* totals row: plan colours */
 .tabs:not(.steps) .tabs-panel tbody tr:last-child td:not(:first-child) {
-  background-color: var(--color-brand-blue, #1800ff);
-  color: var(--color-white, #fff);
+  background-color: var(--color-brand-blue);
+  color: var(--color-white);
 }
 
 .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(3) {
-  background-color: var(--color-dark-blue, #0c0172);
+  background-color: var(--color-dark-blue);
 }
 
 .tabs:not(.steps) .tabs-panel tbody tr:last-child td:nth-child(4) {
-  background-color: var(--color-navy, #05012f);
+  background-color: var(--color-navy);
 }
 
 .tabs:not(.steps) .tabs-panel p {
@@ -316,15 +316,15 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 }
 
 .tabs.steps .tabs-step {
-  --link-color: var(--color-brand-blue, #1800ff);
-  --link-hover-color: var(--color-brand-blue, #1800ff);
-  --heading-color: #000;
-  --tabs-focus-ring: var(--color-brand-blue, #1800ff);
+  --link-color: var(--color-brand-blue);
+  --link-hover-color: var(--color-brand-blue);
+  --heading-color: var(--color-black);
+  --tabs-focus-ring: var(--color-brand-blue);
 
   border-radius: 0.75rem;
   padding: 1.25rem;
-  background-color: var(--color-light-grey, #ebedf8);
-  color: #000;
+  background-color: var(--color-light-grey);
+  color: var(--color-black);
   text-align: start;
 }
 
@@ -347,7 +347,7 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
   right: 0.25rem;
   width: 0.625rem;
   height: 0.625rem;
-  border: solid var(--color-brand-blue, #1800ff);
+  border: solid var(--color-brand-blue);
   border-width: 0 0 2px 2px;
   transform: rotate(-45deg);
 }
@@ -365,7 +365,7 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
 
 .tabs.steps .tabs-step summary :is(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  color: #000;
+  color: var(--color-black);
   font-size: 1.375rem;
   font-weight: 700;
   line-height: 2.0625rem;
@@ -386,7 +386,7 @@ main > .section:is(.navy, .dark-blue, .blue, .blue-gradient) .tabs {
   flex-direction: column;
   gap: 1rem;
   padding-top: 0.75rem;
-  color: #333;
+  color: var(--color-grey-800);
   font-size: var(--body-font-size-m, 1rem);
   line-height: var(--body-line-height-m, 1.5rem);
 }

@@ -14,6 +14,7 @@
 :root {
   /* VVO surfaces */
   --color-white: #fff; /* lightPrimary */
+  --color-black: #000;
   --color-light-grey: #ebedf8; /* lightSecondary */
   --color-lavender: #ebedf8; /* cards-bento lavender = lightSecondary */
   --color-light-grey-alt: #f5f5f5; /* home-internet address strip */
@@ -23,10 +24,45 @@
   --color-brand-blue: #1800ff; /* darkBrandHighlight, links, primary button */
   --color-pink: #ff5db6; /* gradient top stop + hover glow */
 
+  /* neutral grey scale */
+  --color-grey-100: #eee;
+  --color-grey-150: #e6e6e6;
+  --color-grey-175: #e5e7eb;
+  --color-grey-200: #dadada;
+  --color-grey-225: #d8dada;
+  --color-grey-250: #ccc;
+  --color-grey-300: #c6c6c6;
+  --color-grey-400: #949494;
+  --color-grey-500: #6f7171;
+  --color-grey-550: #6a6a6a;
+  --color-grey-600: #5d5d5d;
+  --color-grey-700: #4a4a4a;
+  --color-grey-800: #333;
+
+  /* blue & mint tints */
+  --color-blue-100: #deecfd;
+  --color-blue-200: #b9d8fc;
+  --color-blue-300: #add1fb;
+  --color-mint-100: #c1f4ea;
+
   /* text */
   --color-ink: #1e1e1e; /* headings / UI text on light surfaces */
   --color-body-ink: #202020; /* running text */
   --color-promo-ink: #000330; /* promo strip text on cyan */
+
+  /* semantic borders, overlays & shadows */
+  --border-color: var(--color-grey-200);
+  --divider-color: rgb(0 0 0 / 20%);
+  --surface-hover: rgb(182 182 182 / 12%);
+  --surface-overlay-light: rgb(255 255 255 / 95%);
+  --overlay-dark: rgb(0 0 0 / 60%);
+  --scrim-navy-strong: rgb(5 1 47 / 50%);
+  --scrim-navy-mid: rgb(5 1 47 / 35%);
+  --scrim-navy-clear: rgb(5 1 47 / 0%);
+  --shadow-color-subtle: rgb(0 0 0 / 6%);
+  --shadow-color-soft: rgb(0 0 0 / 10%);
+  --shadow-color-medium: rgb(0 0 0 / 12%);
+  --shadow-pink-soft: rgb(255 93 182 / 25%);
 
   /* gradients */
   --gradient-blue: linear-gradient(180deg, var(--color-pink) -5%, var(--color-brand-blue) 15%, var(--color-dark-blue) 100%);
@@ -37,6 +73,7 @@
   --button-active-scale: 0.93;
   --focus-ring-width: 0.125rem;
   --focus-ring-offset: 0.125rem;
+  --focus-ring-color: var(--color-black);
   --motion-duration-short: 100ms;
   --motion-duration-medium: 250ms;
   --motion-easing: cubic-bezier(0.4, 0, 0.2, 1);

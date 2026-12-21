@@ -42,7 +42,7 @@
 
 /* keyboard focus: 1px dashed ring 2px outside the tile (source focus ring) */
 .cards-link-tile a.cards-link-tile-link:focus-visible {
-  outline: 1px dashed #000;
+  outline: 1px dashed var(--color-black);
   outline-offset: 2px;
 }
 
