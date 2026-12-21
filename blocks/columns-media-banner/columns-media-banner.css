@@ -2,7 +2,7 @@
 .columns-media-banner {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 .columns-media-banner .columns-media-banner-row {
@@ -55,46 +55,46 @@
 .columns-media-banner .columns-media-banner-text-col {
   display: flex;
   flex-direction: column;
-  padding: 32px 16px 16px;
+  padding: 2rem 1rem 1rem;
   text-align: left;
 }
 
 .columns-media-banner .columns-media-banner-text-col h2,
 .columns-media-banner .columns-media-banner-text-col h3,
 .columns-media-banner .columns-media-banner-text-col p {
-  margin: 0 0 16px;
+  margin: 0 0 1rem;
   color: inherit;
 }
 
 .columns-media-banner .columns-media-banner-text-col h2,
 .columns-media-banner .columns-media-banner-text-col h3 {
-  font-size: 24px;
+  font-size: var(--heading-font-size-l);
   font-weight: 700;
-  line-height: 32px;
+  line-height: var(--heading-line-height-l);
 }
 
 .columns-media-banner.dark .columns-media-banner-text-col h2,
 .columns-media-banner.dark .columns-media-banner-text-col h3 {
-  font-size: 30px;
-  line-height: 38px;
+  font-size: var(--heading-font-size-xl);
+  line-height: var(--heading-line-height-xl);
 }
 
 .columns-media-banner .columns-media-banner-text-col p {
-  font-size: 18px;
+  font-size: var(--lead-font-size);
   font-weight: 500;
-  line-height: 28px;
+  line-height: var(--lead-line-height);
 }
 
 /* mobile CTA group: centred, 40px below the copy and 52px above the card edge (source) */
 .columns-media-banner .columns-media-banner-text-col p.columns-media-banner-cta {
-  margin: 24px 0 36px;
+  margin: 1.5rem 0 2.25rem;
   text-align: center;
 }
 
 /* CTA: white pill on the dark card, brand-blue pill on the light tile */
 main .columns-media-banner a.button:any-link {
   border: 1px solid var(--color-brand-blue);
-  padding: 10px 22px;
+  padding: 0.625rem 1.375rem;
   background-color: var(--color-brand-blue);
   color: var(--color-white);
 }
@@ -168,28 +168,11 @@ main .columns-media-banner.dark a.button:any-link:focus-visible {
   }
 
   .columns-media-banner .columns-media-banner-text-col {
-    padding: 32px 24px 16px;
-  }
-
-  .columns-media-banner .columns-media-banner-text-col h2,
-  .columns-media-banner .columns-media-banner-text-col h3 {
-    font-size: 30px;
-    line-height: 38px;
-  }
-
-  .columns-media-banner.dark .columns-media-banner-text-col h2,
-  .columns-media-banner.dark .columns-media-banner-text-col h3 {
-    font-size: 48px;
-    line-height: 60px;
-  }
-
-  .columns-media-banner .columns-media-banner-text-col p {
-    font-size: 24px;
-    line-height: 32px;
+    padding: 2rem 1.5rem 1rem;
   }
 
   .columns-media-banner .columns-media-banner-text-col p.columns-media-banner-cta {
-    margin: 0 0 16px;
+    margin: 0 0 1rem;
     text-align: left;
   }
 }
@@ -204,13 +187,13 @@ main .columns-media-banner.dark a.button:any-link:focus-visible {
   }
 
   .columns-media-banner .columns-media-banner-text-col {
-    padding: 48px 24px 32px;
+    padding: 3rem 1.5rem 2rem;
   }
 
   .columns-media-banner .columns-media-banner-text-col h2,
   .columns-media-banner .columns-media-banner-text-col h3 {
-    font-size: 36px;
-    line-height: 44px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
   }
 }
 
@@ -305,6 +288,8 @@ main .columns-media-banner.plain a.button:any-link:is(:hover, :focus-visible) {
 
 /* highlight cell (first of two text cells): centred lines 16px apart, bold text as the figure */
 .columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight {
+  box-sizing: border-box;
+  max-width: 100%;
   align-items: center;
   text-align: center;
 }
@@ -320,7 +305,7 @@ main .columns-media-banner.plain a.button:any-link:is(:hover, :focus-visible) {
 }
 
 .columns-media-banner .columns-media-banner-has-bg .columns-media-banner-highlight strong {
-  font-size: 9rem;
+  font-size: min(9rem, 37vw); /* fits a phone when text is enlarged */
   font-weight: 700;
   line-height: 8.5rem;
 }

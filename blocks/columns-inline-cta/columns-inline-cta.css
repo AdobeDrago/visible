@@ -29,22 +29,22 @@
   margin: 0.83em 0;
   color: var(--text-color);
   font-family: var(--heading-font-family);
-  font-size: 24px;
+  font-size: var(--heading-font-size-l);
   font-weight: 700;
-  line-height: 32px;
+  line-height: var(--heading-line-height-l);
   overflow-wrap: break-word;
 }
 
 .columns-inline-cta .columns-inline-cta-text .columns-inline-cta-logo {
   flex: 0 0 auto;
-  margin: 0 24px 0 0;
+  margin: 0 1.5rem 0 0;
   line-height: 0;
 }
 
 .columns-inline-cta .columns-inline-cta-logo img {
   display: block;
   width: auto;
-  height: 75px;
+  height: 4.6875rem;
 }
 
 .columns-inline-cta .columns-inline-cta-action {
@@ -52,7 +52,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  gap: 1rem;
   max-width: 100%;
 }
 
@@ -69,14 +69,14 @@ main .columns-inline-cta .columns-inline-cta-action a:any-link {
   max-width: 100%;
   border: 0;
   border-radius: 50px;
-  padding: 11px 30px;
+  padding: 0.6875rem 1.875rem;
   background-color: var(--color-brand-blue);
   color: var(--color-white);
   font-family: var(--body-font-family);
-  font-size: 16px;
+  font-size: var(--body-font-size-m);
   font-weight: 700;
-  line-height: 32px;
-  letter-spacing: 0.5px;
+  line-height: 2rem;
+  letter-spacing: 0.0313rem;
   text-align: center;
   text-decoration: none;
   overflow-wrap: normal;
@@ -90,21 +90,21 @@ main .columns-inline-cta .columns-inline-cta-action a:hover {
 /* ---- dark-blue section: Best Buy banner (source .cta-banner) ---- */
 main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
   align-items: flex-start;
-  gap: 20px;
-  padding: 0 16px;
+  gap: 1.25rem;
+  padding: 0 1rem;
 }
 
 main .section.dark-blue .columns-inline-cta .columns-inline-cta-text h2 {
   margin: 0;
   color: var(--color-white);
-  font-size: 30px;
-  line-height: 38px;
+  font-size: 1.875rem;
+  line-height: 2.375rem;
   text-align: center;
 }
 
 main .section.dark-blue .columns-inline-cta .columns-inline-cta-action {
   align-self: stretch;
-  padding-top: 12px;
+  padding-top: 0.75rem;
 }
 
 /* source button-module primary on dark */
@@ -114,11 +114,11 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:any-lin
   justify-content: center;
   border: 1px solid var(--color-white);
   border-radius: var(--button-radius);
-  padding: 11px 23px;
+  padding: 0.6875rem 1.4375rem;
   background-color: var(--color-white);
   color: var(--color-brand-blue);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: var(--body-font-size-s);
+  line-height: var(--body-line-height-s);
   letter-spacing: normal;
 }
 
@@ -146,15 +146,10 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
     min-width: max-content;
   }
 
-  .columns-inline-cta .columns-inline-cta-text h2 {
-    font-size: 30px;
-    line-height: 38px;
-  }
-
   main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
     flex-direction: column;
-    gap: 24px;
-    max-width: 720px;
+    gap: 1.5rem;
+    max-width: 45rem;
     margin-inline: auto;
     padding: 0;
   }
@@ -175,7 +170,7 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
 @media (width >= 1024px) {
   /* desktop: heading 10/13, CTA 3/13 (source 12-col grid), content max 1232px */
   .columns-inline-cta .columns-inline-cta-row {
-    max-width: 1232px;
+    max-width: 77rem;
     margin-inline: auto;
   }
 
@@ -191,8 +186,8 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    max-width: 1184px;
+    gap: 1rem;
+    max-width: 74rem;
   }
 
   main .section.dark-blue .columns-inline-cta .columns-inline-cta-text {
