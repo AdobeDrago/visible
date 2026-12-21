@@ -1,14 +1,14 @@
 {
   "rubric": "Visible automated DragoScore v2",
-  "auditedAt": "2026-12-21T17:00:23.047Z",
+  "auditedAt": "2026-12-21T19:31:53.895Z",
   "branch": "main",
   "preview": "https://main--visible--adobedrago.aem.page",
-  "commit": "752fdf14f12e8edf368484c922c1c62330306828",
-  "scorerCommit": "752fdf14f12e8edf368484c922c1c62330306828",
+  "commit": "c84bcd2db36da1ce3b8adef3f736dc8b8d1bfe26",
+  "scorerCommit": "c84bcd2db36da1ce3b8adef3f736dc8b8d1bfe26",
   "runtimeSha256": "adbe1a5f3a5364f9dd016d20d2e1ac14f6581275a7054769a50c7c0f6265a787",
   "chromium": "151.0.7922.34",
   "qualityCheckPassed": true,
-  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50852405385",
+  "workflowRun": "https://github.com/AdobeDrago/visible/actions/runs/50881199566",
   "reference": "https://www.visible.com",
   "blockLibraries": [
     {
@@ -48,9 +48,9 @@
       "height": 844
     }
   },
-  "score": 77.63,
+  "score": 79.21,
   "scoreMaximum": 95,
-  "badgeMessage": "78/95*",
+  "badgeMessage": "79/95*",
   "coverage": {
     "desktop": 0,
     "mobile": 0,
@@ -94,7 +94,7 @@
       ]
     }
   },
-  "edsCapability": 72.63,
+  "edsCapability": 74.21,
   "pageDemonstration": 5,
   "editorialMatching": null,
   "editorial": {
@@ -233,7 +233,7 @@
     {
       "name": "Style system and design standards",
       "weight": 18.95,
-      "points": 15,
+      "points": 16.58,
       "checks": [
         {
           "name": "Shared style foundation",
@@ -267,11 +267,12 @@
         },
         {
           "name": "Semantic colors",
-          "rating": 2,
+          "rating": 3,
           "maximum": 3,
           "evidence": [
             "Stylelint configuration",
-            "Semantic background token aliases the palette"
+            "Semantic background token aliases the palette",
+            "All applicable blocks pass token color checks"
           ]
         }
       ]
@@ -464,7 +465,7 @@
       "candidate": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 379.1000000000058,
+        "loadMs": 811.2999999999956,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 226,
         "fits": true,
@@ -541,7 +542,7 @@
       "mobile": {
         "url": "https://main--visible--adobedrago.aem.page/m/home",
         "status": 200,
-        "loadMs": 97.5,
+        "loadMs": 109.89999999999418,
         "h1": "Get Visible for $19/mo for 1yr",
         "h1Top": 566,
         "fits": true,
