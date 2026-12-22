@@ -10,29 +10,29 @@
 
 .cards-plan-facts .cards-plan-facts-card {
   min-width: 0;
-  padding: 16px 0;
+  padding: 1rem 0;
 }
 
 /* intro: plan name + description, centered */
 .cards-plan-facts .cards-plan-facts-intro {
-  max-width: 386px;
-  min-height: 148px;
-  margin: 0 auto 24px;
+  max-width: 24.125rem;
+  min-height: 9.25rem;
+  margin: 0 auto 1.5rem;
   text-align: center;
 }
 
 .cards-plan-facts .cards-plan-facts-intro h3 {
-  margin: 24px 0;
+  margin: 1.5rem 0;
   color: var(--text-color);
   font-size: var(--heading-font-size-l);
   font-weight: 700;
-  line-height: 32px;
+  line-height: var(--heading-line-height-l);
 }
 
 .cards-plan-facts .cards-plan-facts-intro p {
-  margin: 16px 0;
-  font-size: 16px;
-  line-height: 24px;
+  margin: 1rem 0;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height-m);
 }
 
 /* the label: white box, 3px black border, items stacked 6px apart */
@@ -40,17 +40,17 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-width: 386px;
+  gap: 0.375rem;
+  max-width: 24.125rem;
   margin: 0 auto;
   border: 3px solid var(--color-black);
-  padding: 2px 12px;
+  padding: 0.125rem 0.75rem;
   background-color: var(--color-white);
   color: var(--color-black);
   font-family: helvetica, sans-serif;
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
-  line-height: 24px;
+  line-height: 1.5rem;
   text-align: left;
   overflow-wrap: anywhere;
 }
@@ -69,22 +69,22 @@
 
 /* "Broadband Facts" title */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-title {
-  margin: 16px 0 0;
+  margin: 1rem 0 0;
   color: var(--color-black);
   font-family: 'Helvetica Black Bold', 'Helvetica Black', helvetica, sans-serif;
-  font-size: 34px;
+  font-size: 2.125rem;
   font-weight: 700;
-  line-height: 36px;
-  letter-spacing: -1.32px;
+  line-height: 2.25rem;
+  letter-spacing: -0.0825rem;
 }
 
 /* rules: black bars, 6px gap + 6px above, 9px + 6px gap below */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-1,
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-2,
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-8 {
-  margin-top: 6px;
+  margin-top: 0.375rem;
   border-top: 2px solid var(--color-black);
-  padding-top: 15px;
+  padding-top: 0.9375rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-rule-1 {
@@ -97,48 +97,50 @@
 
 /* bold group headings (provider, plan, section names) */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-group {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 700;
-  line-height: 14px;
+  line-height: 0.875rem;
 }
 
 /* technology sub-heading ("5G / 4G LTE:") */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-subgroup {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-detail {
-  font-size: 12px;
-  line-height: 14px;
+  font-size: 0.75rem;
+  line-height: 0.875rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-note {
-  font-size: 13px;
-  line-height: 14px;
+  font-size: 0.8125rem;
+  line-height: 0.875rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-description {
-  padding-left: 24px;
-  font-size: 12px;
-  line-height: 18px;
+  padding-left: 1.5rem;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 
 /* label/value rows */
 .cards-plan-facts .cards-plan-facts-row {
   display: flex;
   justify-content: space-between;
+  column-gap: 0.5rem;
 }
 
 .cards-plan-facts .cards-plan-facts-row-value {
   font-weight: 700;
   text-align: right;
+  overflow-wrap: break-word; /* keep words whole; the label itself allows breaks anywhere */
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-row-item,
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-row-indented {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 
 .cards-plan-facts .cards-plan-facts-row-item .cards-plan-facts-row-label strong,
@@ -148,23 +150,23 @@
 
 .cards-plan-facts .cards-plan-facts-row-item .cards-plan-facts-row-value,
 .cards-plan-facts .cards-plan-facts-row-indented .cards-plan-facts-row-value {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-row-indented {
-  padding-left: 24px;
+  padding-left: 1.5rem;
 }
 
 /* headline rows: monthly price, data included, policies */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-row-head {
-  font-size: 14px;
-  line-height: 14px;
+  font-size: 0.875rem;
+  line-height: 0.875rem;
 }
 
 /* rows holding a link get 2px extra space each side so stacked links
    ("Read our Policy") sit 24px apart (WCAG 2.5.8 target spacing) */
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-row-head:has(a) {
-  padding-block: 2px;
+  padding-block: 0.125rem;
 }
 
 .cards-plan-facts .cards-plan-facts-row-head .cards-plan-facts-row-label {
@@ -175,14 +177,14 @@
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-link {
   display: flex;
   justify-content: flex-end;
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 16px;
+  line-height: 1rem;
 }
 
 .cards-plan-facts .cards-plan-facts-label .cards-plan-facts-id {
-  font-size: 10px;
-  line-height: 15px;
+  font-size: 0.625rem;
+  line-height: 0.9375rem;
 }
 
 /* authored lists inside a label */
@@ -191,22 +193,21 @@
 }
 
 .cards-plan-facts .cards-plan-facts-list li {
-  font-size: 12px;
-  line-height: 18px;
+  font-size: 0.75rem;
+  line-height: 1.125rem;
 }
 
 @media (width >= 1024px) {
   .cards-plan-facts .cards-plan-facts-cards {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr));
     align-items: start;
   }
 
   .cards-plan-facts .cards-plan-facts-card {
-    padding: 24px 12px;
+    padding: 1.5rem 0.75rem;
   }
 
   .cards-plan-facts .cards-plan-facts-intro h3 {
-    margin-top: 30px;
-    line-height: 38px;
+    margin-top: 1.875rem;
   }
 }
