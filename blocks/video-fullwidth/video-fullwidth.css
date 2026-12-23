@@ -10,14 +10,14 @@
   position: relative;
 
   /* break out of the section padding; cap at the source's 1280px and stay centred */
-  margin: 40px max(-1 * var(--content-padding), calc((100% - 1280px) / 2)) 22px;
+  margin: 2.5rem max(-1 * var(--content-padding), calc((100% - 80rem) / 2)) 1.375rem;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
 @media (width >= 1024px) {
   .video-fullwidth {
-    margin-top: 56px;
+    margin-top: 3.5rem;
   }
 }
 
@@ -64,8 +64,8 @@
 .video-fullwidth .video-fullwidth-placeholder-play button {
   position: relative;
   display: block;
-  width: 64px;
-  height: 64px;
+  width: 4rem;
+  height: 4rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -78,11 +78,11 @@
   content: '';
   position: absolute;
   top: 50%;
-  left: calc(50% + 3px);
+  left: calc(50% + 0.1875rem);
   transform: translate(-50%, -50%);
-  border-top: 12px solid transparent;
-  border-bottom: 12px solid transparent;
-  border-left: 18px solid var(--color-white);
+  border-top: 0.75rem solid transparent;
+  border-bottom: 0.75rem solid transparent;
+  border-left: 1.125rem solid var(--color-white);
 }
 
 .video-fullwidth .video-fullwidth-placeholder-play button:focus-visible {
