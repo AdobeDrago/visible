@@ -11,12 +11,20 @@ header nav {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 3rem;
   height: calc(var(--nav-height) - 1px);
-  padding: 0 16px;
+  padding: 0 1rem;
   font-family: var(--body-font-family);
-  font-size: 16px;
-  line-height: 24px;
+  font-size: var(--body-font-size-m);
+  line-height: var(--body-line-height-m);
+}
+
+/* breakpoint-exception: in em, so it follows the browser text size; keeps the logo on
+   screen when text is enlarged on a small phone */
+@media (width < 18em) {
+  header nav {
+    gap: 1.5rem;
+  }
 }
 
 /* brand */
@@ -32,7 +40,7 @@ header nav .nav-brand-link {
 
 header nav .nav-brand img {
   display: block;
-  width: 94px;
+  width: 5.875rem;
   height: auto;
   aspect-ratio: 356 / 160; /* reserve the logo's space before it loads */
 }
@@ -42,8 +50,8 @@ header nav .nav-hamburger {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 1.75rem;
+  height: 1.75rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -53,9 +61,9 @@ header nav .nav-hamburger {
 
 header nav .nav-hamburger-icon {
   display: block;
-  width: 28px;
-  height: 28px;
-  background: url('../../icons/menu.svg') center / 28px 28px no-repeat;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: url('../../icons/menu.svg') center / 1.75rem 1.75rem no-repeat;
 }
 
 header nav[aria-expanded="true"] .nav-hamburger-icon {
@@ -65,14 +73,14 @@ header nav[aria-expanded="true"] .nav-hamburger-icon {
 /* mobile bar tools (Sign in next to the hamburger) */
 header nav .nav-bar-tools {
   display: flex;
-  gap: 24px;
+  gap: 1.5rem;
 }
 
 header nav a.nav-tool-link:any-link {
   display: inline-block;
   color: var(--color-black);
   font-weight: 400;
-  line-height: 24px;
+  line-height: 1.5rem;
   text-decoration: none;
 }
 
@@ -82,7 +90,7 @@ header nav .nav-menu {
   position: fixed;
   inset: var(--nav-height) 0 0;
   box-sizing: border-box;
-  padding: 24px 16px;
+  padding: 1.5rem 1rem;
   overflow-y: auto;
   background-color: var(--color-white);
 }
@@ -100,7 +108,7 @@ header nav .nav-tool-list {
 }
 
 header nav .nav-item + .nav-item {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 header nav .nav-drop-trigger {
@@ -108,7 +116,7 @@ header nav .nav-drop-trigger {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  min-height: 26px;
+  min-height: 1.625rem;
   margin: 0;
   padding: 0;
   border: 0;
@@ -122,10 +130,10 @@ header nav .nav-drop-trigger {
 
 header nav .nav-drop-trigger::after {
   content: '';
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  background: url('../../icons/chevron-right.svg') center / 16px 16px no-repeat;
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  background: url('../../icons/chevron-right.svg') center / 1rem 1rem no-repeat;
 }
 
 /* mobile sub-panel: slides in over the menu with a back row */
@@ -139,7 +147,7 @@ header nav .nav-item.is-open .nav-drop-panel {
   inset: var(--nav-height) 0 0;
   z-index: 1;
   box-sizing: border-box;
-  padding: 0 16px 24px;
+  padding: 0 1rem 1.5rem;
   overflow-y: auto;
   background-color: var(--color-white);
   animation: nav-panel-slide-in 0.2s ease-out;
@@ -148,26 +156,26 @@ header nav .nav-item.is-open .nav-drop-panel {
 header nav .nav-drop-back {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 1rem;
   width: 100%;
-  height: 60px;
-  margin: 8px 0 18px;
+  height: 3.75rem;
+  margin: 0.5rem 0 1.125rem;
   padding: 0;
   border: 0;
   background: none;
   color: var(--color-promo-ink);
   font: inherit;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 header nav .nav-drop-back::before {
   content: '';
-  flex: 0 0 24px;
-  width: 24px;
-  height: 24px;
-  background: url('../../icons/chevron-right.svg') center / 24px 24px no-repeat;
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: url('../../icons/chevron-right.svg') center / 1.5rem 1.5rem no-repeat;
   transform: scaleX(-1);
 }
 
@@ -179,7 +187,7 @@ header nav .nav-drop-back:focus-visible {
 }
 
 header nav .nav-drop-list li + li {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 
 header nav a.nav-drop-link:any-link,
@@ -191,8 +199,8 @@ header nav a.nav-link:any-link {
 
 /* divider, then the tool links at the bottom of the mobile menu */
 header nav .nav-tools {
-  margin-top: 24px;
-  padding-top: 24px;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
   border-top: 1px solid var(--divider-color);
 }
 
@@ -215,11 +223,11 @@ body.nav-menu-open {
   header nav {
     gap: 0;
     height: var(--nav-height);
-    padding: 24px max(24px, calc((100% - 1232px) / 2));
+    padding: 1.5rem max(1.5rem, calc((100% - 77rem) / 2));
   }
 
   header nav .nav-brand img {
-    width: 120px;
+    width: 7.5rem;
   }
 
   header nav .nav-hamburger,
@@ -235,7 +243,7 @@ body.nav-menu-open {
     flex: 1;
     align-items: center;
     justify-content: space-between;
-    margin-left: 40px;
+    margin-left: 2.5rem;
     padding: 0;
     overflow: visible;
     background: none;
@@ -243,7 +251,7 @@ body.nav-menu-open {
 
   header nav .nav-list {
     display: flex;
-    gap: 32px;
+    gap: 2rem;
   }
 
   header nav .nav-item + .nav-item {
@@ -254,7 +262,7 @@ body.nav-menu-open {
     display: block;
     width: auto;
     min-height: 0;
-    padding: 1px 6px;
+    padding: 1px 0.375rem;
     border-bottom: 2px solid transparent;
     color: var(--color-black);
     font-weight: 400;
@@ -274,7 +282,7 @@ body.nav-menu-open {
     top: calc(100% - 2px);
     bottom: auto;
     z-index: auto;
-    padding: 32px 0 32px calc(max(24px, (100% - 1232px) / 2) + 160px);
+    padding: 2rem 0 2rem calc(max(1.5rem, (100% - 77rem) / 2) + 10rem);
     overflow: visible;
     background-color: var(--surface-overlay-light);
     animation: nav-drop-fade 0.2s ease-out;
