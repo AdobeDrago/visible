@@ -11,6 +11,8 @@ import { toClassName } from '../../scripts/aem.js';
  *   A single content cell is also accepted; it is split into cards at each
  *   h2-h4 heading (a paragraph directly above a heading travels with that card as its badge).
  *
+ * Option `default-tab-N`: open the Nth labeled row (counting from 1).
+ *
  * Option `grouped-features`: h4-h6 subheadings after the plan-name heading start the
  * feature area; each subheading (optional leading icon) and the list(s) after it form a
  * feature group. In a single content cell, cards are then split at h2-h3 only.
@@ -289,7 +291,7 @@ export default function decorate(block) {
   }
 
   const usedIds = new Set();
-  rows.forEach((row, i) => {
+  const tabs = rows.map((row, i) => {
     const [label, ...cells] = [...row.children];
     // ids stay unique when two tabs share a label
     let id = `${prefix}-${toClassName(label.textContent) || i}`;
@@ -301,7 +303,6 @@ export default function decorate(block) {
     panel.id = `tabpanel-${id}`;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', `tab-${id}`);
-    panel.setAttribute('aria-hidden', i !== 0);
     panel.append(...buildPanelContent(cells, grouped));
 
     const button = document.createElement('button');
@@ -310,13 +311,12 @@ export default function decorate(block) {
     button.type = 'button';
     button.setAttribute('role', 'tab');
     button.setAttribute('aria-controls', panel.id);
-    button.setAttribute('aria-selected', i === 0);
-    if (i !== 0) button.setAttribute('tabindex', '-1');
     button.textContent = label.textContent.trim();
     button.addEventListener('click', () => selectTab(block, tablist, button, panel));
 
     tablist.append(button);
     row.replaceWith(panel);
+    return { button, panel };
   });
 
   tablist.addEventListener('keydown', (e) => {
@@ -340,7 +340,9 @@ export default function decorate(block) {
   indicator.setAttribute('aria-hidden', 'true');
   tablist.prepend(indicator);
   tablist.style.setProperty('--tabs-plan-pricing-count', rows.length);
-  tablist.style.setProperty('--tabs-plan-pricing-index', 0);
 
+  const defaults = [...block.classList].filter((name) => name.startsWith('default-tab-'));
+  const initial = tabs.find((_, i) => defaults.length === 1 && defaults[0] === `default-tab-${i + 1}`) || tabs[0];
+  selectTab(block, tablist, initial.button, initial.panel);
   block.prepend(tablist);
 }

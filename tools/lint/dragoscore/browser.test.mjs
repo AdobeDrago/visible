@@ -48,7 +48,7 @@ test('preview errors or redirects cannot establish an audited page', async () =>
 
 // Exercise the actual decorators against a small authored fixture with all requests intercepted.
 const blocks = ['tabs-plan-pricing', 'tabs-coverage-map', 'cards-plan-facts', 'header'];
-const html = `<!doctype html>
+const previewHtml = (pricingOptions = '') => `<!doctype html>
 <meta name="template" content="Plan page">
 <link rel="stylesheet" href="/styles/brand.css">
 ${blocks.map((name) => `<link rel="stylesheet" href="/blocks/${name}/${name}.css">`).join('')}
@@ -56,7 +56,7 @@ ${blocks.map((name) => `<link rel="stylesheet" href="/blocks/${name}/${name}.css
 <header><div class="header"></div></header>
 <main><div class="section blue">
 <h1>Visible</h1><h2>Compare plans</h2><h2 hidden>Hidden heading</h2>
-<div class="tabs-plan-pricing">
+<div class="tabs-plan-pricing ${pricingOptions}">
   <div><div>Monthly</div><div><h3>Visible</h3><p><strong>$25</strong></p><p><a href="/m/plans">Select plan</a></p></div></div>
   <div><div>Annual</div><div><h3>Visible</h3><p><strong>$275</strong></p></div></div>
 </div>
@@ -103,9 +103,46 @@ async function servePreview(request) {
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"></svg>',
     });
   }
-  if (pathname === home) return request.fulfill({ contentType: 'text/html', body: html });
+  if (pathname === home) return request.fulfill({ contentType: 'text/html', body: previewHtml() });
   return request.fulfill({ status: 404 });
 }
+
+test('pricing defaults keep the active tab, price and indicator aligned', async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  await page.route('**/*', servePreview);
+  const pricing = page.locator('.tabs-plan-pricing');
+  const selected = pricing.getByRole('tab', { selected: true });
+  const open = async (viewport, option) => {
+    await page.setViewportSize(viewport);
+    await page.route(preview + home, (route) => route.fulfill({
+      contentType: 'text/html', body: previewHtml(`grouped-features ${option}`),
+    }), { times: 1 });
+    await page.goto(preview + home);
+    await selected.waitFor();
+  };
+  const check = async (label, price) => {
+    assert.equal(await selected.innerText(), label);
+    assert.equal(await selected.evaluate((tab) => tab.tabIndex), 0);
+    assert.equal(await pricing.getByRole('tab', { selected: false }).getAttribute('tabindex'), '-1');
+    assert.equal(await pricing.getByRole('tabpanel').locator('strong').innerText(), price);
+    const pill = await pricing.locator('.tabs-plan-pricing-indicator').boundingBox();
+    assert.ok(Math.abs(pill.x - (await selected.boundingBox()).x) < 1);
+  };
+
+  await open(sizes.desktop, 'default-tab-2');
+  await check('Annual', '$275');
+  await selected.press('ArrowRight');
+  await check('Monthly', '$25');
+  assert.ok(await selected.evaluate((tab) => tab.matches(':focus')));
+  await open(sizes.mobile, 'default-tab-2');
+  await check('Annual', '$275');
+  await pricing.getByRole('tab', { name: 'Monthly' }).click();
+  await check('Monthly', '$25');
+  await open(sizes.mobile, 'default-tab-3');
+  await check('Monthly', '$25');
+});
 
 test('Chromium measures both viewports and exercises Visible controls after capture', async () => {
   const browser = await chromium.launch();
