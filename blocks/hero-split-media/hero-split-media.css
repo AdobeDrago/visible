@@ -22,7 +22,7 @@ main > .section > .hero-split-media-wrapper {
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  max-width: 80rem;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 1rem;
 }

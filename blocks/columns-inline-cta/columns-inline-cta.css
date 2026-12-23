@@ -149,7 +149,7 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
   main .section.dark-blue .columns-inline-cta .columns-inline-cta-row {
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 45rem;
+    max-width: 720px;
     margin-inline: auto;
     padding: 0;
   }
@@ -170,7 +170,7 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
 @media (width >= 1024px) {
   /* desktop: heading 10/13, CTA 3/13 (source 12-col grid), content max 1232px */
   .columns-inline-cta .columns-inline-cta-row {
-    max-width: 77rem;
+    max-width: 1232px;
     margin-inline: auto;
   }
 
@@ -187,7 +187,7 @@ main .section.dark-blue .columns-inline-cta .columns-inline-cta-action a:focus-v
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    max-width: 74rem;
+    max-width: 1184px;
   }
 
   main .section.dark-blue .columns-inline-cta .columns-inline-cta-text {
