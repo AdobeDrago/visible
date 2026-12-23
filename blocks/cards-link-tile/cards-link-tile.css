@@ -8,12 +8,12 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 1rem;
 }
 
 /* two per row on phones (the third fills the row), three per row from 516px of block width */
 .cards-link-tile .cards-link-tile-card {
-  flex: 1 1 150px;
+  flex: 1 1 9.375rem;
   min-width: 0;
 }
 
@@ -21,11 +21,11 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: 0.5rem;
   height: 100%;
-  min-height: 123px;
+  min-height: 7.6875rem;
   box-sizing: border-box;
-  padding: 16px;
+  padding: 1rem;
   border-radius: 12px;
   background-color: var(--color-white);
   color: var(--color-ink);
@@ -52,16 +52,16 @@
 }
 
 .cards-link-tile .cards-link-tile-icon img {
-  width: 32px;
-  height: 32px;
+  width: 2rem;
+  height: 2rem;
   object-fit: contain;
 }
 
 .cards-link-tile .cards-link-tile-body {
   min-width: 0;
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 500;
-  line-height: 28px;
+  line-height: 1.75rem;
 }
 
 .cards-link-tile .cards-link-tile-body p,
@@ -77,8 +77,8 @@
 .cards-link-tile .cards-link-tile-arrow {
   flex: 0 0 auto;
   align-self: flex-end;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   background-color: currentcolor;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 21.6 21.6'%3E%3Cpath d='M10.71933,19.8l-.817-.80985,7.683-7.61765H1.8v-1.145H17.58533l-7.683-7.61765.817-.80985L19.8,10.8Z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
@@ -102,6 +102,6 @@
 
 @media (width >= 1024px) {
   .cards-link-tile .cards-link-tile-link {
-    min-height: 110px;
+    min-height: 6.875rem;
   }
 }

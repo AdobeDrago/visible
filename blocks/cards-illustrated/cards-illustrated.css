@@ -10,14 +10,14 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 1rem;
 }
 
 .cards-illustrated .cards-illustrated-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 16px 16px 24px;
+  padding: 1rem 1rem 1.5rem;
   color: var(--heading-color);
 }
 
@@ -27,7 +27,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 128px;
+  height: 8rem;
   overflow: hidden;
   line-height: 0;
 }
@@ -52,8 +52,8 @@
   flex: 1 1 0%;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
-  padding: 24px 16px 32px;
+  gap: 1rem;
+  padding: 1.5rem 1rem 2rem;
   text-align: center;
 }
 
@@ -62,46 +62,46 @@
 }
 
 .cards-illustrated .cards-illustrated-card-body :is(h2, h3, h4) {
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 32px;
+  line-height: 2rem;
   color: var(--heading-color);
 }
 
 .cards-illustrated .cards-illustrated-card-body sup {
-  font-size: 12px;
-  line-height: 6px;
+  font-size: var(--body-font-size-xxs);
+  line-height: 0.375rem;
   vertical-align: super;
 }
 
 @media (width >= 768px) {
   .cards-illustrated {
-    width: min(1184px, 100% - 32px);
+    width: min(74rem, 100% - 2rem);
     margin-inline: auto;
   }
 
   .cards-illustrated ul:has(> .cards-illustrated-card) {
     flex-direction: row;
-    gap: 24px;
+    gap: 1.5rem;
   }
 
   .cards-illustrated .cards-illustrated-card {
     flex: 1 1 0%;
-    padding: 12px 6px 28px;
+    padding: 0.75rem 0.375rem 1.75rem;
   }
 
   .cards-illustrated .cards-illustrated-card-body {
-    padding: 24px 24px 32px;
+    padding: 1.5rem 1.5rem 2rem;
   }
 }
 
 @media (width >= 1024px) {
   .cards-illustrated {
-    width: min(1184px, 100%);
+    width: min(74rem, 100%);
   }
 
   .cards-illustrated .cards-illustrated-card-body {
-    padding-bottom: 48px;
+    padding-bottom: 3rem;
   }
 }
 
