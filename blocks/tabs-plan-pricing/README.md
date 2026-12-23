@@ -12,6 +12,19 @@ Single block table. Content: One row per tab. Cell 1: tab label. Cells 2..n: one
 
 Add the option to the block name, e.g. `Tabs Plan Pricing (grouped-features)`.
 
+### Default tab
+
+Add `default-tab-2` to open the second tab on every page load. Number the tabs from 1 in display order, skipping rows with blank labels. Use `default-tab-3` for the third tab, and so on.
+
+With **Pay monthly** first and **Pay annually** second, use these block names in Document Authoring.
+
+| Page | Block name | Opens on |
+| --- | --- | --- |
+| `/m/plans` | `Tabs Plan Pricing (grouped-features)` | Pay monthly |
+| `/m/plans/annual` | `Tabs Plan Pricing (grouped-features, default-tab-2)` | Pay annually |
+
+Keep the pricing rows in the same order and preview the edited document. A missing, invalid, out-of-range or conflicting default selects the first tab.
+
 ### `grouped-features`
 
 Feature lists grouped under a subheading, optionally with a small icon (visible.com /m/plans: Network, Mobile Hotspot, International, Perks).
@@ -52,7 +65,7 @@ A block with only one row renders no toggle (the label cell is still required, b
 
 ## Behaviour and accessibility
 
-- WAI-ARIA tabs: `tablist` / `tab` / `tabpanel`, a roving tabindex, and Left/Right/Home/End arrow keys. The first tab is selected. With a single row there is no tablist and no tab roles; the cards are plain content.
+- WAI-ARIA tabs use `tablist` / `tab` / `tabpanel`, a roving tabindex, and the Left, Right, Home and End keys. A single row renders plain content without tab roles.
 - Rows whose first cell (label) is empty are dropped. A block without any labels renders nothing. Empty content cells are ignored.
 - CTA links get the plan name added to their accessible name (`Select this plan, Visible`). The visible text is unchanged.
 
